@@ -1,0 +1,193 @@
+# Architecture : 3 services découplés
+#   web  (Next.js, port public 3000) ──/api/*──▶ api (Fastify, 3001, réseau interne) ──▶ base de données
+# Les images web et api sont sans état : vous pouvez lancer N réplicas derrière un load balancer.
+# API REST publique : /api/v1 (OpenAPI : /api/v1/openapi.json).
+#
+# Variables : copiez .env.example en .env et renseignez au minimum POSTGRES_PASSWORD (ou MONGODB_*),
+# AUTH_SECRET, ADMIN_EMAILS et PUBLIC_URL.
+#
+# Configurer .env selon les recettes du README avant docker compose up -d --build :
+# PostgreSQL             : COMPOSE_PROFILES=postgres, STORE_MODE=postgres, DATABASE_URL vide
+# MongoDB replica set    : COMPOSE_PROFILES=mongo, STORE_MODE=mongodb, URI interne de mongo
+# MongoDB autonome       : COMPOSE_PROFILES=mongo-standalone, STORE_MODE=mongodb,
+#                          MONGODB_URI=mongodb://mongo-standalone:27017, MONGODB_TRANSACTIONS=false
+# Passerelle LiteLLM (optionnelle)   : ajouter --profile litellm (LITELLM_BASE_URL=http://litellm:4000)
+# Une base externe ne nécessite aucun profil de base (COMPOSE_PROFILES vide).
+
+x-arena-env: &arena-env
+  LLM_MODE: ${LLM_MODE:-mock}
+  LLM_OPENAI_BASE_URL: ${LLM_OPENAI_BASE_URL:-}
+  LLM_OPENAI_VERSION: ${LLM_OPENAI_VERSION:-v1}
+  LLM_OPENAI_API_KEY: ${LLM_OPENAI_API_KEY:-}
+  LITELLM_BASE_URL: ${LITELLM_BASE_URL:-}
+  LITELLM_API_KEY: ${LITELLM_API_KEY:-}
+  LLM_MODEL: ${LLM_MODEL:-}
+  LLM_MODEL_FAST: ${LLM_MODEL_FAST:-}
+  LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+  LLM_REASONING_EFFORT_FAST: ${LLM_REASONING_EFFORT_FAST:-}
+  LLM_TASK_TIERS: ${LLM_TASK_TIERS:-}
+  LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-}
+  LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0.7}
+  LLM_TIMEOUT_MS: ${LLM_TIMEOUT_MS:-120000}
+  LLM_JSON_MODE: ${LLM_JSON_MODE:-true}
+  LLM_FALLBACK_MOCK: ${LLM_FALLBACK_MOCK:-true}
+  LLM_USER_DAILY_TOKENS: ${LLM_USER_DAILY_TOKENS:-400000}
+  LLM_USER_DAILY_REQUESTS: ${LLM_USER_DAILY_REQUESTS:-400}
+  LLM_GLOBAL_DAILY_TOKENS: ${LLM_GLOBAL_DAILY_TOKENS:-20000000}
+  LLM_MAX_CONCURRENCY: ${LLM_MAX_CONCURRENCY:-6}
+  LLM_CIRCUIT_THRESHOLD: ${LLM_CIRCUIT_THRESHOLD:-5}
+  LLM_CIRCUIT_COOLDOWN_MS: ${LLM_CIRCUIT_COOLDOWN_MS:-60000}
+  AUTH_MODE: ${AUTH_MODE:-}
+  AUTH_SECRET: ${AUTH_SECRET:-}
+  OIDC_ISSUER: ${OIDC_ISSUER:-}
+  OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+  OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+  OIDC_SCOPES: ${OIDC_SCOPES:-openid profile email}
+  OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-}
+  OIDC_EMAIL_CLAIM: ${OIDC_EMAIL_CLAIM:-email}
+  AUTH_TRUSTED_HEADER: ${AUTH_TRUSTED_HEADER:-}
+  AUTH_TRUSTED_NAME_HEADER: ${AUTH_TRUSTED_NAME_HEADER:-}
+  AUTH_PROXY_SIGNATURE: ${AUTH_PROXY_SIGNATURE:-}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+  ADMIN_STARTER_GEMS: ${ADMIN_STARTER_GEMS:-10000}
+  ADMIN_API_KEY: ${ADMIN_API_KEY:-}
+  ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
+  ADMIN_TIME_TRAVEL: ${ADMIN_TIME_TRAVEL:-false}
+  BRAND_NAME: ${BRAND_NAME:-Arena}
+  DEFAULT_THEME: ${DEFAULT_THEME:-verdo}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+  TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
+  WEBHOOK_ALLOWED_HOSTS: ${WEBHOOK_ALLOWED_HOSTS:-}
+  WEBHOOK_ALLOW_PRIVATE: ${WEBHOOK_ALLOW_PRIVATE:-false}
+  FEATURE_QUIZ_VERIFICATION: ${FEATURE_QUIZ_VERIFICATION:-true}
+  FEATURE_TUTOR: ${FEATURE_TUTOR:-true}
+  FEATURE_LEADERBOARD: ${FEATURE_LEADERBOARD:-true}
+  FEATURE_RUNTIME_TOGGLE: ${FEATURE_RUNTIME_TOGGLE:-true}
+  FEATURE_PREFETCH: ${FEATURE_PREFETCH:-true}
+  FEATURE_THEME_SWITCH: ${FEATURE_THEME_SWITCH:-true}
+  FEATURE_REVIEW_DOJO: ${FEATURE_REVIEW_DOJO:-true}
+  FEATURE_SCENARIOS: ${FEATURE_SCENARIOS:-true}
+  FEATURE_ARENA: ${FEATURE_ARENA:-true}
+  FEATURE_CARDS: ${FEATURE_CARDS:-true}
+  FEATURE_SHOP: ${FEATURE_SHOP:-true}
+  FEATURE_TEAMS: ${FEATURE_TEAMS:-true}
+  FEATURE_PUBLIC_API: ${FEATURE_PUBLIC_API:-true}
+
+x-build-args: &build-args
+  NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org/}
+  NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-}
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      args: *build-args
+    image: arena-api:latest
+    restart: unless-stopped
+    depends_on:
+      # Seule la base du profil actif est démarrée ; les autres sont ignorées (required: false).
+      postgres: { condition: service_healthy, required: false }
+      mongo: { condition: service_healthy, required: false }
+      mongo-standalone: { condition: service_healthy, required: false }
+    environment:
+      <<: *arena-env
+      STORE_MODE: ${STORE_MODE:-postgres}
+      DATABASE_URL: ${DATABASE_URL:-postgres://arena:${POSTGRES_PASSWORD:-}@postgres:5432/arena}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/?replicaSet=rs0}
+      MONGODB_DB: ${MONGODB_DB:-arena}
+      # false : MongoDB sans replica set (verrous applicatifs au lieu des transactions).
+      MONGODB_TRANSACTIONS: ${MONGODB_TRANSACTIONS:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      API_BODY_LIMIT: ${API_BODY_LIMIT:-10485760}
+    # Exposée sur la boucle locale uniquement (diagnostic) ; le navigateur passe par le front.
+    ports:
+      - "127.0.0.1:${API_PORT:-3001}:3001"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args: *build-args
+    image: arena-web:latest
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      API_INTERNAL_URL: http://api:3001
+    ports:
+      - "127.0.0.1:${ARENA_PORT:-3000}:3000"
+
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["postgres"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: arena
+      POSTGRES_USER: arena
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+    volumes:
+      - arena-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arena -d arena"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  # MongoDB en replica set mono-nœud (transactions multi-documents). Initialisé par le healthcheck.
+  mongo:
+    image: mongo:7
+    profiles: ["mongo"]
+    restart: unless-stopped
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    volumes:
+      - arena-mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status().ok } catch (e) { rs.initiate({ _id: 'rs0', members: [{ _id: 0, host: 'mongo:27017' }] }).ok }"]
+      interval: 5s
+      timeout: 10s
+      start_period: 10s
+      retries: 20
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  # MongoDB autonome (sans replica set) : à utiliser avec MONGODB_TRANSACTIONS=false.
+  mongo-standalone:
+    image: mongo:7
+    profiles: ["mongo-standalone"]
+    restart: unless-stopped
+    command: ["--bind_ip_all"]
+    volumes:
+      - arena-mongo-standalone:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 10s
+      start_period: 10s
+      retries: 20
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    profiles: ["litellm"]
+    restart: unless-stopped
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_API_KEY:-sk-arena-local}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AZURE_API_KEY: ${AZURE_API_KEY:-}
+      AZURE_API_BASE: ${AZURE_API_BASE:-}
+    volumes:
+      - ./litellm/config.yaml:/app/config.yaml:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+
+volumes:
+  arena-db:
+  arena-mongo:
+  arena-mongo-standalone:

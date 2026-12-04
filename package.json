@@ -1,0 +1,33 @@
+{
+  "name": "arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arena — parcours d'apprentissage ludiques générés à la volée par IA (monorepo : front Next.js, API Fastify, accès aux données)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/start-local.mjs --dev",
+    "dev:local": "node scripts/start-local.mjs --dev",
+    "start:local": "node scripts/start-local.mjs",
+    "dev:api": "npm run dev -w @arena/api",
+    "dev:web": "npm run dev -w @arena/web",
+    "build": "npm run build -w @arena/api && npm run build -w @arena/web",
+    "build:api": "npm run build -w @arena/api",
+    "build:web": "npm run build -w @arena/web",
+    "start:api": "npm run start -w @arena/api",
+    "start:web": "npm run start -w @arena/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:smoke": "node scripts/smoke-api.mjs"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

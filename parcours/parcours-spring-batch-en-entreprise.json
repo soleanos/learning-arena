@@ -1,0 +1,776 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-03T15:08:29.262Z",
+  "brief": {
+    "topic": "Spring Batch",
+    "level": "debutant",
+    "goal": "Utiliser Spring Batch dans un projet professionnel",
+    "timePerDay": "15-30 minutes",
+    "isTechnical": true,
+    "codeLanguage": "java",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Spring Batch en entreprise",
+    "tagline": "Maîtrisez le traitement par lots pour automatiser vos flux de données pro.",
+    "description": "Un parcours progressif pour comprendre Spring Batch, de ses concepts fondamentaux à son déploiement en production. Vous apprendrez à concevoir des jobs robustes, gérer les erreurs et appliquer les bonnes pratiques d'entreprise.",
+    "emoji": "⚙️",
+    "color": "emerald",
+    "skills": [
+      "Concevoir un Job Spring Batch",
+      "Implémenter Reader/Processor/Writer",
+      "Gérer erreurs, retry et skip",
+      "Paramétrer et planifier des jobs",
+      "Tester et déployer en production"
+    ],
+    "estimatedMinutes": 210,
+    "modules": [
+      {
+        "title": "Introduction à Spring Batch",
+        "description": "Découvrez les concepts clés et posez les bases de votre premier job.",
+        "emoji": "🧩",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Pourquoi Spring Batch ?",
+            "summary": "Définition du traitement par lots, cas d'usage en entreprise (migrations, imports, facturation), comparaison avec traitement temps réel.",
+            "gameKind": null,
+            "content": {
+              "intro": "Minuit, une entreprise de e-commerce traite 2 millions de commandes de la journée pour générer les factures. Aucun humain ne clique sur 2 millions de boutons. Qui fait le travail ? 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🌙",
+                  "title": "Le travail de nuit des systèmes d'information",
+                  "markdown": "Pendant que vous dormez, des **milliers de traitements automatiques** tournent dans les entreprises :\n\n- Une banque calcule les intérêts de **tous ses comptes clients**.\n- Un opérateur télécom génère les **factures mensuelles** de millions d'abonnés.\n- Un site e-commerce **synchronise son stock** avec ses entrepôts.\n\nAucun de ces traitements ne peut attendre qu'un utilisateur clique sur un bouton. Ils doivent traiter **des volumes massifs de données**, de façon fiable, répétable, et souvent la nuit (quand les serveurs sont moins sollicités).\n\nC'est précisément le terrain de jeu de **Spring Batch** : un framework Java conçu pour écrire ce genre de traitements, sans réinventer la roue à chaque projet.\n\nLa question qu'on va élucider ensemble : **pourquoi ne pas simplement écrire une boucle `for` et une requête SQL ?** Spoiler : ça marche... jusqu'à ce que ça casse en production, à 3h du matin, sans personne pour réagir."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📦",
+                  "title": "Qu'est-ce que le traitement par lots (batch) ?",
+                  "markdown": "Le **traitement par lots** (ou *batch processing*) consiste à traiter un **grand volume de données** en une seule fois, sans intervention humaine, généralement de manière **planifiée** (toutes les nuits, toutes les heures, en fin de mois...).\n\nTrois caractéristiques le définissent :\n\n| Caractéristique | Explication |\n|---|---|\n| **Volume** | Des milliers, voire millions d'enregistrements traités d'un coup |\n| **Autonomie** | Pas d'utilisateur qui clique à chaque étape |\n| **Fiabilité** | Le job doit reprendre là où il s'est arrêté en cas de panne |\n\nSpring Batch fournit toute la **plomberie technique** pour ça : lecture de données, transformation, écriture, gestion des erreurs, suivi de l'exécution, reprise après échec. Sans lui, il faudrait tout coder à la main — et c'est là que les bugs subtils adorent se cacher.\n\nEn résumé : si votre tâche ressemble à *\"je dois traiter X millions de lignes, régulièrement, sans surveillance humaine\"*, vous êtes dans le monde du batch."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🏭",
+                  "title": "La chaîne de montage contre le service sur mesure",
+                  "markdown": "Imaginez deux façons de produire des voitures :\n\n**Le garagiste (traitement temps réel)** répare **une voiture à la fois**, dès qu'un client arrive. Il réagit à la demande, immédiatement, un cas à la fois. C'est exactement ce que fait une API REST : un utilisateur envoie une requête, le serveur répond **tout de suite**, pour **un seul élément**.\n\n**L'usine Renault (traitement par lots)** ne répare pas une voiture : elle en **fabrique 3000 par jour**, selon un planning fixe, en suivant toujours les mêmes étapes (carrosserie → peinture → assemblage → contrôle qualité). Personne ne surveille chaque boulon individuellement : le processus est **automatisé et surveillé globalement**.\n\nSpring Batch, c'est votre **chaîne de montage logicielle**. Chaque \"voiture\" est une ligne de données (une commande, une facture, un client). Le job avance étape par étape, lot par lot, et si une pièce défectueuse arrive (une donnée corrompue), le système sait quoi faire : la mettre de côté, réessayer, ou arrêter la chaîne proprement.\n\nLe garagiste et l'usine ne font pas le même métier — et votre code non plus ne devrait pas traiter ces deux besoins de la même façon."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💼",
+                  "title": "Trois cas d'usage très concrets en entreprise",
+                  "markdown": "Spring Batch n'est pas une curiosité théorique. On le retrouve partout dès qu'il y a de **gros volumes à traiter régulièrement** :\n\n**1. Migration de données**\nUne entreprise change de CRM. Il faut extraire 500 000 clients de l'ancien système, les transformer au nouveau format, et les insérer dans le nouveau. Une opération ponctuelle mais massive.\n\n**2. Import de fichiers**\nChaque matin, un fournisseur dépose un fichier **CSV** avec les nouveaux tarifs produits. Un job Spring Batch le lit, valide chaque ligne, et met à jour la base de données automatiquement.\n\n```\nfichier CSV (10 000 lignes)\n   → lecture ligne par ligne\n   → validation des prix\n   → mise à jour en base\n```\n\n**3. Facturation mensuelle**\nUn opérateur télécom doit générer **3 millions de factures PDF** le 1er de chaque mois, en se basant sur la consommation de chaque client. Impossible à faire manuellement, impensable en temps réel : c'est le travail parfait pour un batch planifié, découpé en petits morceaux (*chunks*) pour rester robuste.\n\nDans ces trois cas, le point commun : **volume important + traitement répétable + pas besoin de réponse instantanée**."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🕰️",
+                  "title": "Un ancêtre plus vieux que le web lui-même",
+                  "markdown": "Le traitement par lots n'est pas une invention moderne : il existe depuis les **années 1950**, à l'époque des cartes perforées et des gros ordinateurs centraux (*mainframes*) !\n\nÀ cette époque, on n'avait pas le choix : les ordinateurs ne pouvaient traiter qu'**un \"paquet\" de travail à la fois**, chargé physiquement sur bande magnétique, exécuté, puis déchargé. Pas d'interaction en direct possible.\n\nCe qui est amusant, c'est que **le besoin n'a jamais disparu**. Même avec des architectures ultra-modernes basées sur le cloud et le temps réel, les entreprises ont toujours besoin de traiter des volumes massifs de données de façon planifiée : rapprochements bancaires, calculs de paie, synchronisations de catalogues produits...\n\nSpring Batch, sorti en **2008**, a simplement modernisé ce vieux concept avec les outils Java actuels : injection de dépendances, gestion des transactions, intégration avec Spring Boot. Une technique née avec les mainframes, toujours vivante dans vos microservices d'aujourd'hui. L'histoire a de la mémoire — et visiblement, les entreprises aussi."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : confondre batch et temps réel",
+                  "markdown": "L'erreur classique en début de projet : vouloir utiliser Spring Batch pour **répondre à une requête utilisateur en direct**, ou au contraire, coder un traitement de masse avec une simple API REST appelée en boucle.\n\n**Mauvais réflexe n°1 :** \"Je vais utiliser Spring Batch pour traiter la commande que le client vient de valider sur le site.\"\n➡️ Non ! Le client attend une réponse immédiate. Il faut du **temps réel** (un contrôleur Spring MVC classique), pas un job planifié.\n\n**Mauvais réflexe n°2 :** \"Je vais faire une boucle qui appelle mon API REST 500 000 fois pour importer mes données.\"\n➡️ Non ! Chaque appel réseau a un coût. Multiplié par 500 000, c'est lent, fragile, et sans aucune gestion de reprise en cas de panne. C'est exactement le problème que Spring Batch résout nativement.\n\n**Le bon réflexe :** se poser deux questions avant de choisir son outil :\n\n| Question | Si oui → |\n|---|---|\n| L'utilisateur attend une réponse immédiate ? | Temps réel (API REST) |\n| Le volume est massif et planifiable ? | Batch (Spring Batch) |\n\nCes deux mondes **coexistent** très bien dans une même application : un site web peut avoir des contrôleurs temps réel **et** des jobs batch nocturnes. Le piège, c'est de mélanger les outils, pas de les faire cohabiter."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut retenir avant la suite",
+                  "markdown": "Avant de plonger dans l'architecture Job / Step / Chunk (prochaine étape !), assurez-vous d'avoir bien ces idées en tête :\n\n- Le **traitement par lots** gère de **gros volumes de données**, de façon **automatisée** et **planifiée**.\n- Il s'oppose au **traitement temps réel**, qui répond immédiatement à une demande unique.\n- Spring Batch existe pour éviter de **réinventer** la gestion des erreurs, des reprises et du suivi d'exécution.\n- Les cas d'usage typiques : **migrations de données**, **imports de fichiers**, **facturation en masse**.\n- Choisir le bon outil dépend d'une seule question simple : *\"Mon utilisateur attend-il une réponse immédiate, ou puis-je planifier ce traitement ?\"*\n\nLa prochaine étape vous montrera **comment Spring Batch organise concrètement ce travail** : avec des Jobs, des Steps, et des Chunks. Autrement dit, l'anatomie de votre future chaîne de montage logicielle."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle situation correspond le mieux à un besoin de traitement par lots (batch) ?",
+                  "options": [
+                    "Un client valide son panier et attend la confirmation de paiement en 2 secondes",
+                    "Une entreprise doit générer 2 millions de factures PDF chaque fin de mois, sans supervision humaine",
+                    "Un utilisateur recherche un produit et attend les résultats affichés instantanément"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La génération massive de factures, planifiée et sans intervention humaine, est l'exemple type du traitement par lots : gros volume, automatisation, pas de réponse instantanée attendue."
+                },
+                {
+                  "question": "Pourquoi utiliser Spring Batch plutôt qu'une simple boucle 'for' avec des requêtes SQL manuelles ?",
+                  "options": [
+                    "Parce que Spring Batch est plus rapide à écrire pour traiter une seule ligne de données",
+                    "Parce que Spring Batch gère nativement les erreurs, les reprises après panne et le suivi d'exécution sur de gros volumes",
+                    "Parce qu'une boucle for ne peut pas fonctionner avec une base de données"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "L'intérêt principal de Spring Batch est de fournir une infrastructure prête à l'emploi pour gérer la robustesse (erreurs, reprises, suivi) sur des volumes massifs, ce qu'une boucle manuelle ne gère pas par défaut."
+                }
+              ],
+              "keyTakeaways": [
+                "Le traitement par lots traite de gros volumes de données de façon automatisée et planifiée, sans intervention humaine.",
+                "Il s'oppose au traitement temps réel, qui répond immédiatement à une requête unique d'un utilisateur.",
+                "Spring Batch évite de réinventer la gestion des erreurs, des reprises et du suivi d'exécution sur des traitements massifs.",
+                "Les cas d'usage classiques sont les migrations de données, les imports de fichiers et la facturation en masse.",
+                "Le bon critère de choix : si l'utilisateur attend une réponse immédiate, pensez temps réel ; si le volume est massif et planifiable, pensez batch."
+              ],
+              "mnemonic": "BATCH = Beaucoup de données, Automatisé, Tard dans la nuit, Cyclique, sans Humain à chaque étape."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Architecture Job / Step / Chunk",
+            "summary": "Notions de Job, Step, chunk-oriented processing, JobRepository, JobLauncher.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imaginez une chaîne de montage automobile : des étapes précises, des lots de pièces assemblées ensemble, et un registre qui note tout ce qui a été fait. Spring Batch, c'est exactement ça pour vos données. Prêt·e à découvrir son architecture ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Un Job, une usine à traiter les données",
+                  "markdown": "Imaginez une **usine de traitement de commandes** :\n\n- Des milliers de lignes de données arrivent chaque nuit.\n- Il faut les lire, les transformer, les sauvegarder.\n- Et si la machine tombe en panne à 3h du matin, impossible de tout refaire depuis zéro !\n\nC'est précisément le problème que Spring Batch résout. Il organise le travail en **Job**, découpé en **Step**, chacun traitant les données par **petits lots** (chunks).\n\nUne question simple pour commencer : si vous deviez traiter **1 million de lignes**, préféreriez-vous :\n\n1. Tout charger en mémoire d'un coup (risque de crash) ?\n2. Traiter ligne par ligne, une transaction à chaque fois (très lent) ?\n3. Traiter par **paquets de 100 ou 1000** (équilibre parfait) ?\n\nLa réponse 3, c'est tout l'art du **chunk-oriented processing**. On va décortiquer ça ensemble. 🦉"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "Les quatre piliers de l'architecture",
+                  "markdown": "Spring Batch repose sur quatre notions essentielles :\n\n- **Job** : le traitement global. C'est la recette complète (ex : \"Facturation mensuelle\"). Un Job contient un ou plusieurs Steps.\n- **Step** : une étape indépendante du Job (ex : \"Lire les commandes\", puis \"Générer les factures\"). Chaque Step a sa propre logique et peut réussir ou échouer séparément.\n- **Chunk-oriented processing** : à l'intérieur d'un Step, les données sont traitées par **petits lots** (chunks). Pour chaque chunk :\n  1. On **lit** N éléments (ItemReader).\n  2. On les **transforme** (ItemProcessor).\n  3. On les **écrit** tous ensemble en une seule transaction (ItemWriter).\n- **JobRepository** : la mémoire du système. Il enregistre dans une base de données l'état de chaque exécution (succès, échec, où on s'est arrêté).\n- **JobLauncher** : le bouton \"Démarrer\". Il déclenche l'exécution d'un Job, avec ses paramètres.\n\nRetenez cet ordre : **Job → Step → Chunk**. C'est une poupée russe, du plus général au plus précis."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🥐",
+                  "title": "La boulangerie et les fournées de pain",
+                  "markdown": "Pensez à une **boulangerie industrielle**.\n\n- Le **Job**, c'est la commande du jour : \"Produire 10 000 baguettes pour les magasins\".\n- Les **Steps**, ce sont les étapes : \"Pétrir la pâte\", puis \"Cuire\", puis \"Emballer\".\n- Le **chunk**, c'est la taille du **plateau du four** : on ne cuit pas une baguette à la fois (trop lent), ni 10 000 d'un coup (le four exploserait). On cuit par **fournées de 50**.\n\nSi le four tombe en panne après 30 fournées, on sait exactement où reprendre : les 30 premières fournées sont déjà validées. C'est le rôle du **JobRepository** : il note \"fournée 30 terminée, succès\".\n\nEt le **boulanger qui appuie sur le bouton** du four chaque matin ? C'est le **JobLauncher**.\n\n| Boulangerie | Spring Batch |\n|---|---|\n| Commande du jour | Job |\n| Pétrir, cuire, emballer | Steps |\n| Fournée de 50 baguettes | Chunk |\n| Carnet de suivi | JobRepository |\n| Bouton du four | JobLauncher |\n\nCette image va vous suivre tout le module !"
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "À quoi ça ressemble en code ?",
+                  "markdown": "Voici la structure typique d'un Job Spring Batch (version simplifiée, Spring Batch 5 / Spring Boot 3) :\n\n```java\n@Configuration\npublic class FacturationJobConfig {\n\n    @Bean\n    public Job facturationJob(JobRepository jobRepository, Step etapeLecture) {\n        return new JobBuilder(\"facturationJob\", jobRepository)\n                .start(etapeLecture)\n                .build();\n    }\n\n    @Bean\n    public Step etapeLecture(JobRepository jobRepository,\n                              PlatformTransactionManager transactionManager) {\n        return new StepBuilder(\"etapeLecture\", jobRepository)\n                .<Commande, Facture>chunk(100, transactionManager)\n                .reader(lecteurCommandes())\n                .processor(transformateurFacture())\n                .writer(ecrivainFactures())\n                .build();\n    }\n}\n```\n\nCe qu'il faut remarquer :\n\n- `chunk(100, ...)` : chaque lot contient **100 éléments** avant d'être validé en base.\n- Le `JobRepository` est injecté partout : c'est lui qui trace l'exécution.\n- Pour **lancer** ce Job, on utilise un `JobLauncher` :\n\n```java\njobLauncher.run(facturationJob, new JobParameters());\n```\n\nSimple, non ? On détaillera Reader/Processor/Writer au module 2."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🔍",
+                  "title": "Le secret du JobRepository",
+                  "markdown": "Petite curiosité qui impressionne en entretien : le **JobRepository** n'est pas juste un concept abstrait. Par défaut, il crée dans votre base de données **plusieurs tables bien réelles** :\n\n- `BATCH_JOB_INSTANCE`\n- `BATCH_JOB_EXECUTION`\n- `BATCH_STEP_EXECUTION`\n- `BATCH_JOB_EXECUTION_PARAMS`\n- et quelques autres\n\nGrâce à ces tables, Spring Batch sait **exactement** où un Job s'est arrêté en cas de panne. Si votre Job échoue au chunk 450 sur 1000, vous pouvez le **relancer** : il reprendra au chunk 450, pas depuis le début !\n\nC'est un peu comme un jeu vidéo avec des **points de sauvegarde automatiques**. Pas besoin de refaire le niveau depuis le tout début après un \"Game Over\".\n\nCette capacité de reprise (*restart*) est l'une des raisons principales pour lesquelles les entreprises choisissent Spring Batch plutôt que d'écrire leurs propres scripts de traitement par lots."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du chunk mal calibré",
+                  "markdown": "Erreur fréquente chez les débutants : **mal choisir la taille du chunk**.\n\n- **Chunk trop petit** (ex : 1) : chaque élément déclenche sa propre transaction. Résultat : des **milliers de transactions**, des performances catastrophiques. C'est comme faire des trajets en voiture pour transporter une seule brique à chaque fois.\n- **Chunk trop grand** (ex : 1 000 000) : toutes les données sont gardées en mémoire avant le commit. Résultat : **OutOfMemoryError** possible, et en cas d'échec, on perd tout le travail du chunk entier.\n\n**La bonne pratique** : commencer avec une taille raisonnable (souvent entre 50 et 1000, selon la taille des objets), puis **mesurer** et ajuster selon les performances observées.\n\nAutre piège classique : confondre **Job** et **Step**. Un Job ne traite rien directement : c'est une **coquille** qui orchestre des Steps. Si votre code de lecture/écriture est directement dans la configuration du Job, c'est le signe qu'il manque un Step bien défini.\n\nRetenez : le Job organise, le Step exécute, le chunk découpe le travail en morceaux gérables."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Récapitulons l'architecture de Spring Batch :\n\n- **Job** : le traitement global (la recette complète).\n- **Step** : une étape du Job (une phase indépendante).\n- **Chunk-oriented processing** : à l'intérieur d'un Step, on lit/transforme/écrit par petits lots, avec un `chunk(taille, transactionManager)`.\n- **JobRepository** : la mémoire persistante, stockée en base de données, qui permet le suivi et la reprise après échec.\n- **JobLauncher** : le déclencheur qui démarre l'exécution d'un Job avec ses paramètres.\n\n```\nJob\n └── Step\n       └── Chunk (read → process → write)\n```\n\nVous avez maintenant la carte mentale complète pour comprendre n'importe quel Job Spring Batch que vous rencontrerez en entreprise. La prochaine étape : écrire votre **premier projet concret** avec du vrai code !"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Dans l'ordre hiérarchique de Spring Batch, lequel est correct ?",
+                  "options": [
+                    "Chunk → Step → Job",
+                    "Job → Step → Chunk",
+                    "Step → Job → Chunk"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le Job est le conteneur global, qui contient un ou plusieurs Steps, et chaque Step traite ses données par chunks. C'est une poupée russe du plus général au plus précis."
+                },
+                {
+                  "question": "À quoi sert principalement le JobRepository ?",
+                  "options": [
+                    "À transformer les données lues avant de les écrire",
+                    "À enregistrer l'état et l'historique des exécutions pour permettre le suivi et la reprise",
+                    "À planifier automatiquement l'heure de lancement d'un Job"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le JobRepository stocke les métadonnées d'exécution en base de données (tables BATCH_JOB_EXECUTION, etc.), ce qui permet de savoir où un Job s'est arrêté et de le relancer sans tout refaire."
+                }
+              ],
+              "keyTakeaways": [
+                "Un Job est un traitement global composé d'un ou plusieurs Steps.",
+                "Chaque Step traite ses données par chunks : lecture, transformation, écriture, puis validation en une transaction.",
+                "Le JobRepository enregistre l'état de chaque exécution en base de données, ce qui permet la reprise après échec.",
+                "Le JobLauncher est le mécanisme qui déclenche l'exécution d'un Job avec ses paramètres.",
+                "Bien calibrer la taille du chunk est essentiel : ni trop petit (lenteur), ni trop grand (risque mémoire)."
+              ],
+              "mnemonic": null
+            }
+          },
+          {
+            "type": "code",
+            "title": "Premier projet Spring Batch",
+            "summary": "Configurer dependencies Maven/Spring Boot, créer un Job minimal avec un Step Tasklet, lancer le job.",
+            "gameKind": null,
+            "content": {
+              "language": "java",
+              "mission": "## 🏭 Bienvenue à l'usine !\n\nVous venez d'intégrer l'équipe technique d'une entreprise qui doit automatiser un petit traitement nocturne. Avant de s'attaquer à la lecture de fichiers CSV (ce sera pour le module 2), votre mission est de poser **la toute première pierre** : un Job Spring Batch minimal, avec un seul Step de type **Tasklet**.\n\nUn Tasklet est la forme la plus simple d'un Step : il exécute **une seule action**, sans notion de chunk. Parfait pour un premier contact avec l'architecture Job/Step.\n\n### Votre mission\nDans le fichier `PremierJobConfig.java`, complétez la configuration pour :\n1. Créer un **Step** nommé `\"etapeBonjour\"` qui exécute un Tasklet affichant un message dans la console via `System.out.println(\"Bonjour depuis mon premier Job Spring Batch !\");`.\n2. Créer un **Job** nommé `\"premierJob\"` qui démarre avec ce Step.\n\nLe Tasklet doit retourner `RepeatStatus.FINISHED` pour indiquer que le travail est terminé (sinon, Spring Batch croira qu'il faut recommencer indéfiniment !).\n\n### Sortie attendue à l'exécution du Job\n```\nBonjour depuis mon premier Job Spring Batch !\n```",
+              "objectives": [
+                "Le Step 'etapeBonjour' est construit avec StepBuilder et contient un Tasklet valide",
+                "Le Tasklet affiche le message exact et retourne RepeatStatus.FINISHED",
+                "Le Job 'premierJob' est construit avec JobBuilder et démarre avec le Step créé",
+                "Le code compile sans erreur et respecte les signatures de méthodes imposées"
+              ],
+              "files": [
+                {
+                  "name": "PremierJobConfig.java",
+                  "content": "import org.springframework.batch.core.Job;\nimport org.springframework.batch.core.Step;\nimport org.springframework.batch.core.job.builder.JobBuilder;\nimport org.springframework.batch.core.repository.JobRepository;\nimport org.springframework.batch.core.step.builder.StepBuilder;\nimport org.springframework.batch.repeat.RepeatStatus;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.transaction.PlatformTransactionManager;\n\n@Configuration\npublic class PremierJobConfig {\n\n    @Bean\n    public Step etapeBonjour(JobRepository jobRepository,\n                              PlatformTransactionManager transactionManager) {\n        // TODO 1 : Construisez un Step nommé \"etapeBonjour\" avec StepBuilder.\n        // Il doit contenir un Tasklet (lambda) qui affiche le message demandé\n        // et retourne RepeatStatus.FINISHED.\n        // Utilisez .tasklet(tasklet, transactionManager).build()\n        return null;\n    }\n\n    @Bean\n    public Job premierJob(JobRepository jobRepository, Step etapeBonjour) {\n        // TODO 2 : Construisez un Job nommé \"premierJob\" avec JobBuilder.\n        // Il doit démarrer (.start(...)) avec le Step etapeBonjour, puis .build().\n        return null;\n    }\n}\n",
+                  "readOnly": false
+                }
+              ],
+              "tests": null,
+              "hints": [
+                "Un Tasklet se définit comme une lambda : (contribution, chunkContext) -> { ... ; return RepeatStatus.FINISHED; }",
+                "StepBuilder s'utilise ainsi : new StepBuilder(\"nom\", jobRepository).tasklet(monTasklet, transactionManager).build()",
+                "JobBuilder s'utilise ainsi : new JobBuilder(\"nom\", jobRepository).start(monStep).build()"
+              ],
+              "solution": [
+                {
+                  "name": "PremierJobConfig.java",
+                  "content": "import org.springframework.batch.core.Job;\nimport org.springframework.batch.core.Step;\nimport org.springframework.batch.core.job.builder.JobBuilder;\nimport org.springframework.batch.core.repository.JobRepository;\nimport org.springframework.batch.core.step.builder.StepBuilder;\nimport org.springframework.batch.repeat.RepeatStatus;\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.transaction.PlatformTransactionManager;\n\n@Configuration\npublic class PremierJobConfig {\n\n    @Bean\n    public Step etapeBonjour(JobRepository jobRepository,\n                              PlatformTransactionManager transactionManager) {\n        return new StepBuilder(\"etapeBonjour\", jobRepository)\n                .tasklet((contribution, chunkContext) -> {\n                    System.out.println(\"Bonjour depuis mon premier Job Spring Batch !\");\n                    return RepeatStatus.FINISHED;\n                }, transactionManager)\n                .build();\n    }\n\n    @Bean\n    public Job premierJob(JobRepository jobRepository, Step etapeBonjour) {\n        return new JobBuilder(\"premierJob\", jobRepository)\n                .start(etapeBonjour)\n                .build();\n    }\n}\n",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": "Bonjour depuis mon premier Job Spring Batch !"
+            }
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux sur les fondamentaux",
+            "summary": "Vérifier la compréhension des notions Job/Step/Chunk/JobRepository via affirmations chronométrées.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Chouette, l'usine à traitements batch ouvre ses portes : à vous de trier le vrai grain de l'ivraie en 12 secondes chrono ! 🦉",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Un Job Spring Batch peut contenir un ou plusieurs Steps, chacun avec sa propre logique.",
+                    "answer": true,
+                    "explanation": "Vrai ! Le Job est la recette complète, les Steps en sont les étapes distinctes, comme pétrir puis cuire le pain."
+                  },
+                  {
+                    "text": "Dans le chunk-oriented processing, on écrit chaque élément en base immédiatement après sa lecture.",
+                    "answer": false,
+                    "explanation": "Faux : on lit, transforme et écrit par lots (chunks), pas élément par élément, pour garder de bonnes performances."
+                  },
+                  {
+                    "text": "Le JobRepository stocke l'état des exécutions dans des tables réelles comme BATCH_JOB_EXECUTION.",
+                    "answer": true,
+                    "explanation": "Exact, c'est le carnet de suivi de la boulangerie : il sait exactement où le Job s'est arrêté."
+                  },
+                  {
+                    "text": "Spring Batch est principalement conçu pour répondre instantanément aux requêtes d'un utilisateur sur un site web.",
+                    "answer": false,
+                    "explanation": "Faux, c'est le rôle du temps réel (API REST). Spring Batch traite de gros volumes planifiés, pas une requête unique."
+                  },
+                  {
+                    "text": "Le JobLauncher est le composant qui déclenche concrètement l'exécution d'un Job.",
+                    "answer": true,
+                    "explanation": "Vrai, c'est le bouton du four dans notre boulangerie : il lance la cuisson, euh, le traitement !"
+                  },
+                  {
+                    "text": "Un chunk de taille 1 million d'éléments est généralement la meilleure pratique en production.",
+                    "answer": false,
+                    "explanation": "Faux, un chunk trop grand risque de saturer la mémoire ; on calibre plutôt autour de quelques centaines d'éléments."
+                  },
+                  {
+                    "text": "Si un Job échoue au chunk 450 sur 1000, Spring Batch peut reprendre exactement à cet endroit lors du relancement.",
+                    "answer": true,
+                    "explanation": "Vrai, c'est comme un point de sauvegarde de jeu vidéo : pas besoin de tout refaire depuis le début."
+                  },
+                  {
+                    "text": "Le traitement par lots est une invention récente, apparue avec le cloud dans les années 2010.",
+                    "answer": false,
+                    "explanation": "Faux, le batch existe depuis les années 1950 avec les cartes perforées : Spring Batch l'a simplement modernisé en 2008."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : les bases de Spring Batch",
+            "summary": "Évaluer la compréhension de l'architecture, du vocabulaire et du rôle de chaque composant.",
+            "gameKind": null,
+            "content": {
+              "intro": "Avant de construire votre premier Job, vérifions que les fondations tiennent la route : vocabulaire, architecture et bonnes pratiques de base ! 🦉",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Qu'est-ce qui caractérise le mieux le traitement par lots (batch) ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La réponse immédiate à chaque requête d'un utilisateur unique",
+                      "correct": false,
+                      "rationale": "C'est la définition du traitement temps réel, l'opposé du batch."
+                    },
+                    {
+                      "text": "L'exécution d'un seul calcul complexe en une fraction de seconde",
+                      "correct": false,
+                      "rationale": "La rapidité d'un calcul isolé n'a rien à voir avec le volume massif traité par un batch."
+                    },
+                    {
+                      "text": "Un traitement qui nécessite une validation manuelle après chaque enregistrement",
+                      "correct": false,
+                      "rationale": "Le batch est justement conçu pour fonctionner sans intervention humaine ligne par ligne."
+                    },
+                    {
+                      "text": "Le traitement d'un grand volume de données, de façon automatisée, sans intervention humaine à chaque étape",
+                      "correct": true,
+                      "rationale": "C'est exactement la définition du batch : volume, autonomie et fiabilité, souvent planifié la nuit."
+                    }
+                  ],
+                  "explanation": "Le batch, c'est la chaîne de montage de l'usine : on traite des milliers d'éléments d'un coup, de façon planifiée et autonome, contrairement au garagiste qui répond un client à la fois.",
+                  "hint": "Repensez à la comparaison entre l'usine et le garagiste.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Utiliser Spring Batch pour traiter immédiatement la commande qu'un client vient de valider sur un site e-commerce est une bonne pratique.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "C'est justement l'erreur classique citée en cours : le client attend une réponse immédiate, donc il faut du temps réel, pas un job planifié."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Exact : une réponse immédiate à un utilisateur relève du temps réel (API REST), pas du batch."
+                    }
+                  ],
+                  "explanation": "Spring Batch excelle sur les gros volumes planifiés, pas sur les réponses instantanées à un utilisateur. Le garagiste et l'usine ne font pas le même métier !",
+                  "hint": "L'utilisateur attend-il une réponse tout de suite, ou le traitement peut-il être planifié ?",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Quel composant Spring Batch joue le rôle du \"carnet de suivi\" qui enregistre l'état de chaque exécution d'un Job ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le Step",
+                      "correct": false,
+                      "rationale": "Le Step est une étape du traitement, pas le système qui mémorise l'avancement."
+                    },
+                    {
+                      "text": "Le JobLauncher",
+                      "correct": false,
+                      "rationale": "Le JobLauncher déclenche l'exécution du Job, il ne stocke pas son historique."
+                    },
+                    {
+                      "text": "Le JobRepository",
+                      "correct": true,
+                      "rationale": "C'est lui qui enregistre dans des tables (BATCH_JOB_EXECUTION, BATCH_STEP_EXECUTION...) l'état de chaque exécution, permettant la reprise après panne."
+                    },
+                    {
+                      "text": "L'ItemWriter",
+                      "correct": false,
+                      "rationale": "L'ItemWriter écrit les données traitées, mais ne gère pas le suivi global de l'exécution du Job."
+                    }
+                  ],
+                  "explanation": "Le JobRepository, c'est la mémoire de l'usine : il note précisément quelle fournée a réussi, pour permettre une reprise exacte en cas de panne, sans tout refaire depuis zéro.",
+                  "hint": "Pensez au carnet de suivi de la boulangerie : qui note \"fournée 30 terminée\" ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Dans l'architecture Spring Batch, quelle affirmation décrit correctement la relation entre Job, Step et Chunk ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Un Chunk contient plusieurs Jobs, chacun composé de Steps",
+                      "correct": false,
+                      "rationale": "C'est l'inverse : le Chunk est le niveau le plus fin, pas le plus englobant."
+                    },
+                    {
+                      "text": "Un Step contient plusieurs Jobs indépendants",
+                      "correct": false,
+                      "rationale": "Un Step ne contient jamais de Job : c'est le Job qui orchestre les Steps."
+                    },
+                    {
+                      "text": "Un Job contient un ou plusieurs Steps, et chaque Step traite ses données par chunks",
+                      "correct": true,
+                      "rationale": "C'est la structure en poupée russe enseignée : Job → Step → Chunk, du plus général au plus précis."
+                    },
+                    {
+                      "text": "Job, Step et Chunk désignent la même notion à des moments différents de l'exécution",
+                      "correct": false,
+                      "rationale": "Ce sont trois niveaux distincts et hiérarchiques, pas des synonymes."
+                    }
+                  ],
+                  "explanation": "Retenez l'ordre poupée russe : le Job est la commande du jour, les Steps sont les grandes étapes (pétrir, cuire, emballer), et le Chunk, c'est la taille d'une fournée traitée d'un coup.",
+                  "hint": "Lequel de ces trois éléments est le plus \"petit\", le plus proche du traitement concret des données ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Parmi les situations suivantes, lesquelles sont des cas d'usage typiques de Spring Batch ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Migrer 500 000 clients vers un nouveau CRM",
+                      "correct": true,
+                      "rationale": "C'est l'exemple classique de migration de données massive et ponctuelle, parfait pour un batch."
+                    },
+                    {
+                      "text": "Générer 3 millions de factures PDF le 1er du mois",
+                      "correct": true,
+                      "rationale": "Facturation de masse planifiée, découpée en chunks pour rester robuste : cas d'usage phare de Spring Batch."
+                    },
+                    {
+                      "text": "Importer chaque matin un fichier CSV de tarifs fournisseurs",
+                      "correct": true,
+                      "rationale": "Import de fichier volumineux et planifié : exactement le terrain de jeu de Spring Batch."
+                    },
+                    {
+                      "text": "Valider en direct le paiement d'un client lors du checkout",
+                      "correct": false,
+                      "rationale": "Encore une interaction immédiate avec un utilisateur unique, typique du temps réel."
+                    },
+                    {
+                      "text": "Répondre instantanément à une recherche de produit sur un site e-commerce",
+                      "correct": false,
+                      "rationale": "L'utilisateur attend une réponse immédiate : c'est du temps réel, pas du batch."
+                    }
+                  ],
+                  "explanation": "Migration, import de fichiers et facturation en masse partagent un point commun : un gros volume, traité de façon répétable, sans réponse instantanée attendue. C'est tout l'inverse d'une recherche produit ou d'un paiement en direct.",
+                  "hint": "Demandez-vous : l'utilisateur attend-il une réponse tout de suite, ou le traitement peut-il être planifié ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Dans cet extrait de configuration, que représente la valeur 100 passée à la méthode chunk() ?",
+                  "code": "@Bean\npublic Step etapeLecture(JobRepository jobRepository,\n                          PlatformTransactionManager transactionManager) {\n    return new StepBuilder(\"etapeLecture\", jobRepository)\n            .<Commande, Facture>chunk(100, transactionManager)\n            .reader(lecteurCommandes())\n            .processor(transformateurFacture())\n            .writer(ecrivainFactures())\n            .build();\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Le nombre de Steps que contient le Job",
+                      "correct": false,
+                      "rationale": "Le nombre de Steps se définit au niveau du Job, pas dans la configuration d'un Step individuel via chunk()."
+                    },
+                    {
+                      "text": "Le nombre d'éléments lus, transformés puis écrits ensemble avant la validation de la transaction",
+                      "correct": true,
+                      "rationale": "C'est la taille du chunk : le lot d'éléments traité et validé en une seule transaction, comme une fournée de 100 baguettes."
+                    },
+                    {
+                      "text": "Le délai en secondes entre deux exécutions du Job",
+                      "correct": false,
+                      "rationale": "La planification temporelle du Job n'a rien à voir avec la méthode chunk(), qui concerne la taille des lots de données."
+                    },
+                    {
+                      "text": "Le nombre maximum de tentatives de retry en cas d'erreur",
+                      "correct": false,
+                      "rationale": "Le retry est une notion distincte, liée à la gestion des erreurs, pas à la taille des lots de traitement."
+                    }
+                  ],
+                  "explanation": "Ici, 100 signifie que Spring Batch va lire, transformer puis écrire 100 éléments avant de valider la transaction, exactement comme une fournée de 100 baguettes qu'on sort du four d'un coup.",
+                  "hint": "Repensez à l'image de la fournée de pain dans la boulangerie industrielle.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Lire et écrire des données",
+        "description": "Manipulez ItemReader, ItemProcessor et ItemWriter pour traiter des données réelles.",
+        "emoji": "📦",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "ItemReader, ItemProcessor, ItemWriter",
+            "summary": "Rôle de chaque interface, implémentations fournies (FlatFileItemReader, JdbcBatchItemWriter), flux chunk-oriented.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imaginez une usine : des matières premières entrent, une machine les transforme, un camion les livre. Spring Batch fonctionne pareil avec vos données — découvrons le trio qui fait tourner cette chaîne !",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🏭",
+                  "title": "Une chaîne de production... de données",
+                  "markdown": "Chaque jour, des milliers d'entreprises traitent des fichiers CSV, des exports bancaires, des catalogues produits. **Comment transformer un fichier brut en données propres en base ?**\n\nSpring Batch répond avec un flux en trois temps, répété pour chaque **chunk** (un paquet de lignes) :\n\n1. **Lire** une donnée\n2. **Transformer** cette donnée\n3. **Accumuler** jusqu'au chunk complet, puis **écrire** le paquet entier\n\nCe flux s'appelle le **chunk-oriented processing**. Il tourne en boucle jusqu'à épuisement des données.\n\n```\nRead → Process → Read → Process → ... → Write (chunk complet)\n```\n\nTrois interfaces Java incarnent ces rôles : `ItemReader`, `ItemProcessor`, `ItemWriter`. Retenez bien ces noms : ils seront vos meilleurs amis dans **tous** vos jobs Spring Batch. 🎯\n\nLa suite de cette leçon détaille chacun d'eux, avec leurs implémentations prêtes à l'emploi."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📖",
+                  "title": "ItemReader : la porte d'entrée",
+                  "markdown": "L'**ItemReader** a un seul travail : **fournir un item à la fois**, jusqu'à ce qu'il n'y en ait plus (il renvoie alors `null`).\n\n```java\npublic interface ItemReader<T> {\n    T read() throws Exception;\n}\n```\n\nSpring Batch fournit des implémentations clé en main :\n\n| Implémentation | Usage |\n|---|---|\n| `FlatFileItemReader` | Lire un fichier CSV, TXT... |\n| `JdbcCursorItemReader` | Lire une base via curseur SQL |\n| `JsonItemReader` | Lire un fichier JSON |\n| `StaxEventItemReader` | Lire un fichier XML |\n\nExemple avec `FlatFileItemReader` pour un CSV de clients :\n\n```java\n@Bean\npublic FlatFileItemReader<Client> reader() {\n    return new FlatFileItemReaderBuilder<Client>()\n        .name(\"clientReader\")\n        .resource(new ClassPathResource(\"clients.csv\"))\n        .delimited()\n        .names(\"nom\", \"email\", \"age\")\n        .targetType(Client.class)\n        .build();\n}\n```\n\nCe lecteur sait découper chaque ligne et créer un objet `Client` automatiquement. **Zéro code de parsing manuel** : le gain de temps est réel."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍳",
+                  "title": "Le trio comme en cuisine",
+                  "markdown": "Pensez à un restaurant qui prépare des plats à emporter :\n\n- **ItemReader** = le livreur qui apporte les légumes bruts, un par un, de la réserve\n- **ItemProcessor** = le cuisinier qui épluche, coupe, assaisonne chaque légume\n- **ItemWriter** = le serveur qui emballe plusieurs plats finis ensemble et les envoie en livraison\n\nLe cuisinier (**Processor**) ne traite **qu'un item à la fois**, comme le livreur. Mais le serveur (**Writer**) attend d'avoir un **chunk complet** (disons 10 plats) avant d'envoyer la livraison groupée.\n\nPourquoi grouper ? Parce qu'envoyer un camion pour chaque plat serait absurde — autant attendre d'avoir 10 commandes et faire **une seule tournée**. C'est exactement ce que fait `JdbcBatchItemWriter` : il accumule les items transformés, puis exécute **un seul batch SQL** pour tout insérer, au lieu de 10 requêtes séparées.\n\nRésultat : moins de trajets vers la base de données, donc de meilleures performances. C'est tout l'intérêt du **chunk-oriented processing** : optimiser les écritures sans sacrifier la simplicité du code."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "⚙️",
+                  "title": "Le Processor et le Writer en action",
+                  "markdown": "L'**ItemProcessor** transforme un item en un autre (ou le filtre en renvoyant `null`) :\n\n```java\npublic interface ItemProcessor<I, O> {\n    O process(I item) throws Exception;\n}\n```\n\nExemple : on met l'email en minuscules et on filtre les mineurs.\n\n```java\n@Bean\npublic ItemProcessor<Client, Client> processor() {\n    return client -> {\n        if (client.getAge() < 18) {\n            return null; // item ignoré, non écrit\n        }\n        client.setEmail(client.getEmail().toLowerCase());\n        return client;\n    };\n}\n```\n\nL'**ItemWriter**, lui, reçoit une **liste** d'items (le chunk) :\n\n```java\npublic interface ItemWriter<T> {\n    void write(Chunk<? extends T> chunk) throws Exception;\n}\n```\n\nAvec `JdbcBatchItemWriter`, on écrit en base via une requête paramétrée :\n\n```java\n@Bean\npublic JdbcBatchItemWriter<Client> writer(DataSource ds) {\n    return new JdbcBatchItemWriterBuilder<Client>()\n        .dataSource(ds)\n        .sql(\"INSERT INTO client (nom, email, age) VALUES (:nom, :email, :age)\")\n        .beanMapped()\n        .build();\n}\n```\n\nAssemblés dans un `Step`, ces trois beans forment une chaîne complète : lire, nettoyer, sauvegarder."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "💡",
+                  "title": "Le Processor est optionnel !",
+                  "markdown": "Petite info qui surprend souvent les débutants : **l'ItemProcessor n'est pas obligatoire**.\n\nSi vos données n'ont besoin d'**aucune transformation**, vous pouvez construire un `Step` avec seulement un `Reader` et un `Writer` :\n\n```java\n@Bean\npublic Step copyStep(JobRepository jobRepository,\n                      PlatformTransactionManager tm,\n                      ItemReader<Client> reader,\n                      ItemWriter<Client> writer) {\n    return new StepBuilder(\"copyStep\", jobRepository)\n        .<Client, Client>chunk(10, tm)\n        .reader(reader)\n        .writer(writer)\n        .build();\n}\n```\n\nSpring Batch utilisera alors un **processor par défaut** qui ne fait rien (il retourne l'item tel quel).\n\nAutre détail amusant : le `ItemProcessor` peut changer de **type de sortie**. Vous lisez un `ClientCsvDto` et vous écrivez une entité JPA `Client` : le Processor fait la conversion au passage. C'est ce typage générique `<I, O>` qui rend l'interface si flexible — et qui explique pourquoi on le trouve souvent au cœur de la logique métier d'un job batch."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du 'chunk' mal compris",
+                  "markdown": "Erreur fréquente chez les débutants : croire que le **Writer** reçoit les items **un par un**, comme le Reader et le Processor.\n\n**C'est faux.** Le Writer reçoit toujours un **paquet (chunk)** entier, défini par la taille configurée dans le `StepBuilder` :\n\n```java\n.chunk(10, transactionManager) // chunk de 10 items\n```\n\nConséquence pratique : si votre job plante à l'item 7 sur un chunk de 10, **les 6 premiers items ne sont pas encore écrits** — tout le chunk est géré dans une transaction unique. Si ça casse, **tout le chunk est annulé** (rollback).\n\nAutre piège classique : oublier que **retourner `null` dans le Processor filtre silencieusement l'item**. Beaucoup de débutants cherchent pourquoi des lignes « disparaissent » alors qu'elles sont simplement filtrées volontairement (ou par erreur de condition) !\n\n**Bonne pratique** : loggez les items filtrés pendant le développement, pour éviter les mauvaises surprises en production.\n\n```java\nclient -> {\n    if (client.getAge() < 18) {\n        log.info(\"Client filtré : {}\", client.getNom());\n        return null;\n    }\n    return client;\n}\n```"
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Récapitulons le trio magique de Spring Batch :\n\n| Interface | Rôle | Reçoit / Renvoie | Exemple |\n|---|---|---|---|\n| **ItemReader** | Lire une source | Un item à la fois | `FlatFileItemReader` |\n| **ItemProcessor** | Transformer/filtrer (optionnel) | Un item → un item (ou null) | Lambda custom |\n| **ItemWriter** | Écrire la destination | Un chunk entier | `JdbcBatchItemWriter` |\n\nLe **chunk-oriented processing** orchestre tout ça : lire et traiter item par item, puis écrire par paquets pour optimiser les performances.\n\nCes trois briques, une fois assemblées dans un `Step`, forment la base de **tous** vos jobs Spring Batch — qu'il s'agisse de migrer des millions de lignes ou de synchroniser deux systèmes.\n\nDans la prochaine étape de code, vous mettrez tout ça en pratique : lire un vrai CSV et écrire en base de données, de bout en bout. 🚀"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que se passe-t-il si un ItemProcessor renvoie null pour un item ?",
+                  "options": [
+                    "L'item est écrit tel quel sans transformation",
+                    "L'item est filtré et n'est pas transmis au Writer",
+                    "Le job s'arrête immédiatement en erreur"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Renvoyer null dans un ItemProcessor signifie 'ignore cet item'. Il n'est jamais transmis au Writer, c'est une technique de filtrage volontaire."
+                },
+                {
+                  "question": "Combien d'items l'ItemWriter reçoit-il à chaque appel de sa méthode write() ?",
+                  "options": [
+                    "Un seul item, comme le Reader",
+                    "Un chunk entier d'items accumulés",
+                    "Tous les items du fichier en une fois"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le Writer travaille par paquet (chunk), dont la taille est définie dans le StepBuilder. C'est ce qui optimise les écritures en base."
+                }
+              ],
+              "keyTakeaways": [
+                "L'ItemReader fournit un item à la fois, jusqu'à renvoyer null quand la source est épuisée.",
+                "L'ItemProcessor transforme ou filtre un item (renvoyer null l'ignore), et il est optionnel dans un Step.",
+                "L'ItemWriter reçoit un chunk entier d'items et les écrit en une seule opération groupée.",
+                "FlatFileItemReader lit des fichiers plats, JdbcBatchItemWriter écrit en base via des requêtes paramétrées.",
+                "Le chunk-oriented processing alterne lecture/traitement unitaire et écriture groupée pour optimiser les performances."
+              ],
+              "mnemonic": "R-P-W comme 'Ramasse, Prépare, Wagon' : on Ramasse un item, on le Prépare, puis on remplit le Wagon (chunk) avant de l'envoyer !"
+            }
+          },
+          {
+            "type": "code",
+            "title": "Lire un CSV et écrire en base",
+            "summary": "Implémenter un Step avec FlatFileItemReader, un ItemProcessor de transformation, et un JdbcBatchItemWriter.",
+            "gameKind": null,
+            "content": {
+              "language": "java",
+              "mission": "## Contexte\nVous travaillez chez **LogistiCorp**. Chaque nuit, un fichier `clients.csv` arrive sur le serveur et doit être importé en base : il faut nettoyer les emails et ignorer les clients mineurs avant l'écriture.\n\nPour rester simple dans cet éditeur, le Reader est déjà simulé (il parse des lignes de type CSV en objets `Client`). Votre mission porte sur les deux pièces manquantes du puzzle : l'**ItemProcessor** et l'**ItemWriter**.\n\n## Ce qu'il faut faire\n\n1. Complétez `processItem(Client client)` :\n   - si `age < 18`, renvoyez `null` (l'item est filtré, comme dans un vrai Job Spring Batch) ;\n   - sinon, passez l'email en minuscules et renvoyez le client modifié.\n\n2. Complétez `writeChunk(List<Client> chunk)` pour simuler un `JdbcBatchItemWriter` : affichez un message indiquant combien de clients sont écrits **en une seule fois**, suivi de la liste.\n\nFormat attendu du message :\n```\nÉcriture du chunk de 2 client(s) : [Alice (alice@mail.com, 25), Chloe (chloe@mail.com, 30)]\n```\n\n## Rappel du flux\n\nLe `main` lit chaque ligne, applique votre `processItem`, puis accumule les items valides dans un buffer. Dès que le buffer atteint la taille du chunk (2 ici), il appelle `writeChunk` et vide le buffer — exactement comme le chunk-oriented processing vu en leçon. À la fin, s'il reste des items, ils sont écrits dans un dernier chunk incomplet.\n\nAvec les 5 clients fournis (dont 2 mineurs filtrés), vous devez obtenir **deux lignes** de sortie : un chunk de 2 clients, puis un chunk de 1 client.",
+              "objectives": [
+                "L'ItemProcessor filtre (renvoie null) les clients dont l'âge est strictement inférieur à 18 ans",
+                "L'ItemProcessor met l'email en minuscules pour les clients conservés",
+                "L'ItemWriter affiche un message groupé par chunk complet, au format \"Écriture du chunk de X client(s) : [...]\"",
+                "Le dernier chunk incomplet (moins de CHUNK_SIZE items) est bien écrit à la fin du traitement",
+                "La sortie console correspond exactement à deux lignes : un chunk de 2 clients, puis un chunk de 1 client"
+              ],
+              "files": [
+                {
+                  "name": "Client.java",
+                  "content": "public class Client {\n    private String nom;\n    private String email;\n    private int age;\n\n    public Client(String nom, String email, int age) {\n        this.nom = nom;\n        this.email = email;\n        this.age = age;\n    }\n\n    public String getNom() { return nom; }\n    public String getEmail() { return email; }\n    public void setEmail(String email) { this.email = email; }\n    public int getAge() { return age; }\n\n    @Override\n    public String toString() {\n        return nom + \" (\" + email + \", \" + age + \")\";\n    }\n}",
+                  "readOnly": true
+                },
+                {
+                  "name": "BatchExercise.java",
+                  "content": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class BatchExercise {\n\n    private static final int CHUNK_SIZE = 2;\n\n    public static void main(String[] args) {\n        // Simule les lignes d'un fichier CSV \"clients.csv\" (role du FlatFileItemReader)\n        String[] lignesCsv = {\n            \"Alice,ALICE@MAIL.COM,25\",\n            \"Bob,BOB@MAIL.COM,17\",\n            \"Chloe,CHLOE@MAIL.COM,30\",\n            \"David,DAVID@MAIL.COM,15\",\n            \"Eva,EVA@MAIL.COM,22\"\n        };\n\n        List<Client> bufferChunk = new ArrayList<>();\n\n        for (String ligne : lignesCsv) {\n            String[] champs = ligne.split(\",\");\n            Client clientBrut = new Client(champs[0], champs[1], Integer.parseInt(champs[2]));\n\n            // --- ItemProcessor : traite un item a la fois ---\n            Client clientTraite = processItem(clientBrut);\n\n            if (clientTraite == null) {\n                continue; // item filtre, non ajoute au chunk\n            }\n\n            bufferChunk.add(clientTraite);\n\n            if (bufferChunk.size() == CHUNK_SIZE) {\n                writeChunk(bufferChunk);\n                bufferChunk.clear();\n            }\n        }\n\n        // Flush du dernier chunk incomplet s'il reste des items\n        if (!bufferChunk.isEmpty()) {\n            writeChunk(bufferChunk);\n        }\n    }\n\n    // TODO : Implementez l'ItemProcessor\n    // - Si client.getAge() < 18, renvoyez null (item filtre)\n    // - Sinon, mettez l'email en minuscules et renvoyez le client\n    private static Client processItem(Client client) {\n        return null;\n    }\n\n    // TODO : Implementez l'ItemWriter\n    // Affichez : \"Ecriture du chunk de X client(s) : [liste des clients]\"\n    // (X = chunk.size(), la liste utilise le toString() de Client)\n    private static void writeChunk(List<Client> chunk) {\n    }\n}",
+                  "readOnly": false
+                }
+              ],
+              "tests": null,
+              "hints": [
+                "Repensez au trio Reader/Processor/Writer : le Processor traite un item a la fois, le Writer reçoit tout un chunk d'un coup.",
+                "Dans processItem, comparez client.getAge() avec 18 avant de transformer quoi que ce soit. N'oubliez pas client.setEmail(...) pour modifier l'email.",
+                "Utilisez exactement : client.setEmail(client.getEmail().toLowerCase()); return client; dans processItem. Et System.out.println(\"Ecriture du chunk de \" + chunk.size() + \" client(s) : \" + chunk); dans writeChunk."
+              ],
+              "solution": [
+                {
+                  "name": "Client.java",
+                  "content": "public class Client {\n    private String nom;\n    private String email;\n    private int age;\n\n    public Client(String nom, String email, int age) {\n        this.nom = nom;\n        this.email = email;\n        this.age = age;\n    }\n\n    public String getNom() { return nom; }\n    public String getEmail() { return email; }\n    public void setEmail(String email) { this.email = email; }\n    public int getAge() { return age; }\n\n    @Override\n    public String toString() {\n        return nom + \" (\" + email + \", \" + age + \")\";\n    }\n}",
+                  "readOnly": true
+                },
+                {
+                  "name": "BatchExercise.java",
+                  "content": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class BatchExercise {\n\n    private static final int CHUNK_SIZE = 2;\n\n    public static void main(String[] args) {\n        String[] lignesCsv = {\n            \"Alice,ALICE@MAIL.COM,25\",\n            \"Bob,BOB@MAIL.COM,17\",\n            \"Chloe,CHLOE@MAIL.COM,30\",\n            \"David,DAVID@MAIL.COM,15\",\n            \"Eva,EVA@MAIL.COM,22\"\n        };\n\n        List<Client> bufferChunk = new ArrayList<>();\n\n        for (String ligne : lignesCsv) {\n            String[] champs = ligne.split(\",\");\n            Client clientBrut = new Client(champs[0], champs[1], Integer.parseInt(champs[2]));\n\n            Client clientTraite = processItem(clientBrut);\n\n            if (clientTraite == null) {\n                continue;\n            }\n\n            bufferChunk.add(clientTraite);\n\n            if (bufferChunk.size() == CHUNK_SIZE) {\n                writeChunk(bufferChunk);\n                bufferChunk.clear();\n            }\n        }\n\n        if (!bufferChunk.isEmpty()) {\n            writeChunk(bufferChunk);\n        }\n    }\n\n    private static Client processItem(Client client) {\n        if (client.getAge() < 18) {\n            return null;\n        }\n        client.setEmail(client.getEmail().toLowerCase());\n        return client;\n    }\n\n    private static void writeChunk(List<Client> chunk) {\n        System.out.println(\"Ecriture du chunk de \" + chunk.size() + \" client(s) : \" + chunk);\n    }\n}",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": "Ecriture du chunk de 2 client(s) : [Alice (alice@mail.com, 25), Chloe (chloe@mail.com, 30)]\nEcriture du chunk de 1 client(s) : [Eva (eva@mail.com, 22)]"
+            }
+          },
+          {
+            "type": "game",
+            "title": "Associer composants et rôles",
+            "summary": "Relier Reader/Processor/Writer et leurs implémentations courantes à leur fonction.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "Avant d'écrire la moindre ligne de Job, testons votre mémoire sur le trio Reader/Processor/Writer ! 🦉",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "ItemReader",
+                    "b": "Fournit un item à la fois"
+                  },
+                  {
+                    "a": "ItemProcessor",
+                    "b": "Transforme ou filtre un item"
+                  },
+                  {
+                    "a": "ItemWriter",
+                    "b": "Écrit un chunk entier d'items"
+                  },
+                  {
+                    "a": "FlatFileItemReader",
+                    "b": "Lit un fichier CSV ou TXT"
+                  },
+                  {
+                    "a": "JdbcBatchItemWriter",
+                    "b": "Écrit en base via requête SQL paramétrée"
+                  },
+                  {
+                    "a": "Chunk-oriented processing",
+                    "b": "Alterne lecture unitaire et écriture groupée"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Vocabulaire Spring Batch",
+            "summary": "Réviser Job, Step, Chunk, ExecutionContext, JobInstance, JobExecution, StepExecution.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : lecture et écriture",
+            "summary": "Vérifier la maîtrise des readers/writers et du chunk-processing.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Robustesse et gestion des erreurs",
+        "description": "Rendez vos jobs résilients face aux échecs et aux données invalides.",
+        "emoji": "🛠️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Retry, skip et gestion des erreurs",
+            "summary": "Configuration de retryLimit, skipLimit, exceptions gérées, listeners d'erreurs.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Configurer retry et skip",
+            "summary": "Ajouter une politique de retry et skip sur un Step existant, tester avec des données erronées.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Repérer l'erreur de configuration",
+            "summary": "Identifier la ligne fautive dans une configuration de Step (retry/skip mal paramétrés).",
+            "gameKind": "spotbug",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Transactions et listeners",
+            "summary": "Gestion transactionnelle par chunk, JobExecutionListener, StepExecutionListener.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Ordonner le cycle d'exécution d'un Job",
+            "summary": "Remettre dans l'ordre les phases d'exécution d'un Job (launch, open, read, process, write, commit, close).",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : robustesse des jobs",
+            "summary": "Évaluer la compréhension des mécanismes de retry, skip et transactions.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Déploiement en production",
+        "description": "Paramétrez, planifiez et testez vos jobs comme un vrai projet d'entreprise.",
+        "emoji": "🚀",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Paramétrage et planification",
+            "summary": "JobParameters, JobParametersIncrementer, scheduling avec @Scheduled ou outils externes, monitoring via JobRepository.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Paramétrer un Job dynamique",
+            "summary": "Injecter des JobParameters, rendre un Job relançable, gérer l'unicité des exécutions.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Bonnes vs mauvaises pratiques",
+            "summary": "Trier des pratiques (logging, gestion mémoire, taille de chunk, tests) en bonnes ou mauvaises pratiques.",
+            "gameKind": "categorize",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Tests et intégration continue",
+            "summary": "Stratégies de tests unitaires et d'intégration pour les jobs, utilisation de bases en mémoire, JobLauncherTestUtils.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "boss",
+            "title": "Examen final : concevoir un Job complet",
+            "summary": "Concevoir et configurer un Job Spring Batch complet (reader, processor, writer, gestion d'erreurs, paramétrage) répondant à un cas d'usage professionnel.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      }
+    ]
+  }
+}

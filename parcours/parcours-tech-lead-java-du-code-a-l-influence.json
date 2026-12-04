@@ -1,0 +1,804 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-03T15:03:15.294Z",
+  "brief": {
+    "topic": "Progresser en tant que tech lead : leadership technique, décisions d'architecture, animation d'équipe et montée en compétence des développeurs",
+    "level": "intermediaire",
+    "goal": "Progresser dans le rôle de tech lead en Java : mieux guider l'équipe, améliorer les décisions techniques et renforcer la communication avec les parties prenantes",
+    "timePerDay": "15 minutes",
+    "isTechnical": true,
+    "codeLanguage": "java",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Tech Lead Java : du code à l'influence",
+    "tagline": "Passez de développeur expert à leader technique qui fait grandir son équipe et pèse dans les décisions.",
+    "description": "Un parcours conçu pour les développeurs Java confirmés qui endossent ou approfondissent le rôle de tech lead. Vous y travaillerez la posture de leadership, la rigueur dans les décisions d'architecture, l'animation d'équipe et la communication avec les parties prenantes, à travers des mises en situation concrètes et des exercices pratiques en Java.",
+    "emoji": "🧭",
+    "color": "violet",
+    "skills": [
+      "Mener une revue de code constructive",
+      "Rédiger des ADR pour documenter les décisions d'architecture",
+      "Animer des rituels d'équipe efficaces",
+      "Donner un feedback actionnable",
+      "Construire des plans de montée en compétence",
+      "Communiquer les enjeux techniques aux parties prenantes"
+    ],
+    "estimatedMinutes": 300,
+    "modules": [
+      {
+        "title": "Les fondamentaux du leadership technique",
+        "description": "Clarifier ce que signifie être tech lead et poser les premières pratiques structurantes, à commencer par la revue de code.",
+        "emoji": "🎯",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Du développeur au tech lead : redéfinir son rôle",
+            "summary": "Différence entre expertise technique et leadership technique ; les 4 casquettes du tech lead (technique, humaine, produit, organisationnelle) ; pièges fréquents (micromanagement, syndrome du héros codeur, perte de recul).",
+            "gameKind": null,
+            "content": {
+              "intro": "Vous venez d'être promu tech lead. Bravo ! Mais une question vous trotte dans la tête : faut-il continuer à être le meilleur codeur de l'équipe, ou devenir autre chose ? Spoiler : la réponse va bousculer vos habitudes 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le jour où le code ne suffit plus",
+                  "markdown": "Marc est le développeur le plus brillant de son équipe. Il résout tout, code vite, code propre. On le nomme tech lead.\n\nTrois mois plus tard, l'équipe est démotivée, les livraisons ralentissent, et Marc est épuisé. Pourquoi ?\n\nParce qu'il a continué à être **le meilleur développeur**, alors qu'on attendait de lui qu'il devienne **le meilleur multiplicateur de développeurs**.\n\nC'est toute la bascule de cette leçon : le tech lead n'est pas une récompense pour votre code. C'est un nouveau métier, avec de nouvelles responsabilités :\n\n- Avant : votre valeur se mesurait en lignes de code et en bugs résolus.\n- Après : votre valeur se mesure en **qualité des décisions, en montée en compétence de l'équipe et en clarté apportée aux parties prenantes**.\n\nGardez cette histoire en tête. On va la déconstruire ensemble, casquette par casquette."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🎩",
+                  "title": "Expertise technique vs leadership technique",
+                  "markdown": "Deux compétences bien distinctes, souvent confondues :\n\n| | Expertise technique | Leadership technique |\n|---|---|---|\n| **Objectif** | Résoudre un problème | Faire résoudre les bons problèmes par les bonnes personnes |\n| **Échelle de temps** | Aujourd'hui, ce sprint | Ce trimestre, cette année |\n| **Mesure de succès** | Code qui fonctionne | Équipe qui monte en compétence et livre de manière autonome |\n| **Posture** | Faire | Décider, cadrer, faire grandir |\n\nÊtre tech lead, c'est porter **4 casquettes** en parallèle :\n\n1. **Technique** : garantir la cohérence architecturale, challenger les choix, garder un œil sur la dette technique.\n2. **Humaine** : écouter, donner du feedback, désamorcer les tensions, protéger l'énergie de l'équipe.\n3. **Produit** : comprendre le besoin métier, traduire les enjeux techniques en impact business.\n4. **Organisationnelle** : animer les rituels, fluidifier la communication, anticiper les blocages.\n\nLe piège classique ? Ne garder que la casquette technique, celle qui est la plus confortable car la plus familière."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🧭",
+                  "title": "Le tech lead, c'est le GPS, pas le volant",
+                  "markdown": "Imaginez une voiture avec cinq passagers qui doivent tous arriver à destination.\n\nLe développeur senior classique, c'est celui qui **conduit très bien** : il connaît la route, évite les nids de poule, roule vite.\n\nLe tech lead, lui, devient le **GPS** :\n\n- Il ne tient plus le volant en permanence.\n- Il indique la direction, anticipe les bouchons (dette technique, risques d'architecture).\n- Il recalcule l'itinéraire si une route est bloquée (changement de priorité produit).\n- Il fait confiance aux autres conducteurs, même s'ils prennent parfois un virage un peu large.\n\nUn GPS qui reprend le volant à chaque virage ne forme jamais de bons conducteurs. Il finit par devoir conduire seul, épuisé, pendant que les autres restent passagers.\n\n**La bascule mentale clé** : votre valeur ne vient plus de votre capacité à conduire vite, mais de votre capacité à faire arriver **toute la voiture** à bon port, dans de bonnes conditions, et à former de futurs bons conducteurs en chemin."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "Une matinée de tech lead, en situation",
+                  "markdown": "Concrètement, à quoi ressemble une journée où les 4 casquettes s'enchaînent ?\n\n```java\n// 9h00 - Casquette technique\n// Revue d'une pull request sur le service de paiement\n// -> Vérifier la cohérence avec l'architecture existante\npublic class PaymentService {\n    // Attention : cette méthode mélange logique métier et accès BDD\n    public void processPayment(Order order) { ... }\n}\n```\n\n- **9h30 — Casquette humaine** : Léa, junior, bloque depuis deux jours sur un bug. Vous ne codez pas à sa place : vous posez des questions pour qu'elle trouve elle-même la piste.\n\n- **10h30 — Casquette produit** : le Product Owner demande si on peut livrer la fonctionnalité plus tôt. Vous expliquez, sans jargon, qu'accélérer sans tests suffisants multiplie le risque de bugs en production.\n\n- **11h00 — Casquette organisationnelle** : vous préparez le daily pour qu'il dure 15 minutes, pas 45, en recentrant l'équipe sur les blocages réels.\n\nQuatre casquettes, une seule matinée. Aucune n'implique d'écrire du code vous-même en continu."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "📊",
+                  "title": "Le code, ce n'est plus votre métier principal",
+                  "markdown": "Un constat partagé par beaucoup de tech leads expérimentés : passé un certain niveau de responsabilité, **le temps passé à coder diminue fortement**, souvent autour de 20 à 30 % du temps total, au profit de la revue de code, du mentoring et de la coordination.\n\nCe n'est pas un signe d'échec. C'est une conséquence logique : votre impact ne se multiplie que si vous **dégagez du temps pour les autres**.\n\nUne façon simple de visualiser le changement :\n\n- **Développeur** : impact = votre production individuelle.\n- **Tech lead** : impact = somme des productions de l'équipe, améliorée grâce à vos décisions et à votre accompagnement.\n\nUn tech lead qui code 80 % de son temps n'a tout simplement pas le temps de faire les revues de code sérieusement, d'accompagner les juniors ou de documenter les décisions d'architecture. Ce temps « perdu » sur le clavier est en réalité du temps gagné pour toute l'équipe.\n\nRetenez ce chiffre comme un repère, pas comme une règle absolue : chaque contexte d'équipe a ses propres équilibres."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Les trois pièges qui guettent tout nouveau tech lead",
+                  "markdown": "Trois travers reviennent presque systématiquement :\n\n**1. Le micromanagement**\nVous relisez chaque ligne de code, imposez votre façon de faire, reprenez systématiquement le travail des autres.\n→ Conséquence : l'équipe arrête de prendre des initiatives, car « le lead refera à sa façon de toute façon ».\n\n**2. Le syndrome du héros codeur**\nVous gardez pour vous les tâches les plus intéressantes ou les plus urgentes, parce que « c'est plus rapide si je le fais moi-même ».\n→ Conséquence : vous devenez le goulot d'étranglement de l'équipe, et personne ne monte en compétence sur ces sujets critiques.\n\n**3. La perte de recul**\nAbsorbé par le code au quotidien, vous ne prenez plus le temps de regarder l'architecture globale, les risques à moyen terme, ou les signaux faibles de l'équipe (fatigue, frustration).\n→ Conséquence : les problèmes explosent au lieu d'être anticipés.\n\n**Le signal d'alarme à surveiller** : si vous êtes la seule personne capable de traiter un sujet, ce n'est pas une preuve de compétence. C'est un risque pour l'équipe."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🦉",
+                  "title": "Ce qu'il faut garder en tête",
+                  "markdown": "Récapitulons les idées essentielles de cette première étape :\n\n- Devenir tech lead, c'est **changer de métier**, pas obtenir une médaille pour son code.\n- Votre rôle se décline en **4 casquettes** : technique, humaine, produit, organisationnelle.\n- Votre impact se mesure désormais à **ce que l'équipe produit grâce à vous**, pas à ce que vous produisez seul.\n- Les trois pièges à surveiller en priorité : **micromanagement**, **syndrome du héros codeur**, **perte de recul**.\n- Un tech lead efficace délègue, accompagne, anticipe — et code un peu, pas beaucoup.\n\nProchaine étape : on va plonger dans la pratique la plus concrète du tech lead technique, celle qui fait ou défait la confiance d'une équipe : **la revue de code**. De la théorie, on passe à l'action."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle affirmation décrit le mieux la différence entre expertise technique et leadership technique ?",
+                  "options": [
+                    "Le leadership technique consiste à coder plus vite et mieux que toute l'équipe",
+                    "Le leadership technique consiste à faire grandir l'équipe et à prendre de bonnes décisions, au-delà du code individuel",
+                    "Le leadership technique remplace totalement l'expertise technique, qui devient inutile"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "L'expertise technique mesure votre production individuelle. Le leadership technique mesure votre capacité à multiplier l'impact de toute l'équipe, via des décisions, de l'accompagnement et de la clarté."
+                },
+                {
+                  "question": "Marc, tech lead, reprend systématiquement le code de ses collègues sans leur laisser l'occasion de corriger eux-mêmes leurs erreurs. Quel piège illustre ce comportement ?",
+                  "options": [
+                    "La perte de recul",
+                    "Le micromanagement",
+                    "La casquette produit mal maîtrisée"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Reprendre systématiquement le travail des autres au lieu de les laisser progresser est la définition même du micromanagement : il freine l'autonomie et la montée en compétence de l'équipe."
+                }
+              ],
+              "keyTakeaways": [
+                "Devenir tech lead est un changement de métier, pas une récompense pour son excellence technique passée.",
+                "Le rôle se structure autour de 4 casquettes complémentaires : technique, humaine, produit, organisationnelle.",
+                "L'impact d'un tech lead se mesure à travers l'équipe, pas uniquement à travers son propre code.",
+                "Micromanagement, syndrome du héros codeur et perte de recul sont les trois pièges les plus fréquents à surveiller.",
+                "Déléguer et accompagner ne sont pas une perte de temps : c'est ce qui multiplie la capacité de toute l'équipe."
+              ],
+              "mnemonic": "THPO : Technique, Humaine, Produit, Organisationnelle — les 4 casquettes à enfiler chaque matin, comme un chapeau qu'on change selon la réunion."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Mener une revue de code qui fait grandir l'équipe",
+            "summary": "Objectifs d'une revue de code (qualité, partage de connaissance, montée en compétence) ; ton et formulation du feedback ; distinguer bloquant, suggestion et question ; checklist d'une revue efficace.",
+            "gameKind": null,
+            "content": {
+              "intro": "Une pull request vient d'arriver dans votre file d'attente. Vous avez deux options : la flinguer en dix commentaires secs, ou en faire un moment qui fait progresser toute l'équipe. Devinez laquelle construit votre crédibilité de tech lead ? 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le vrai objectif d'une revue de code",
+                  "markdown": "Imaginez deux tech leads qui relisent la même PR.\n\n- **Le premier** cherche des fautes, corrige en silence, merge vite. Résultat : code propre, équipe qui n'apprend rien.\n- **Le second** pose des questions, explique le \"pourquoi\", suggère des pistes. Résultat : code propre **et** équipe plus forte.\n\nUne revue de code n'est pas un contrôle qualité façon douane. C'est un **outil de leadership technique à trois vitesses** :\n\n1. **Qualité** : détecter bugs, failles, dette technique avant la prod.\n2. **Partage de connaissance** : diffuser les conventions, l'architecture, les bonnes pratiques de l'équipe.\n3. **Montée en compétence** : faire progresser l'auteur·e, pas seulement corriger son code.\n\nSi vous ne retenez qu'une chose : une revue qui ne fait que \"trouver des erreurs\" rate les deux tiers de son potentiel. Le code s'améliore une fois. L'équipe, elle, s'améliore à chaque revue bien menée."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🚦",
+                  "title": "Trois niveaux de remarques, un code couleur mental",
+                  "markdown": "Toute remarque de revue de code n'a pas le même poids. Confondre un détail de style avec un bug critique, c'est noyer l'essentiel sous le superflu. Trois catégories à distinguer clairement :\n\n| Niveau | Signification | Exemple de formulation |\n|---|---|---|\n| 🔴 **Bloquant** | Doit être corrigé avant merge (bug, faille, régression) | \"Cette boucle ne gère pas le cas null, ça va lever une NPE en prod.\" |\n| 🟡 **Suggestion** | Amélioration possible, mais pas indispensable | \"On pourrait extraire cette logique dans une méthode dédiée, plus lisible non ?\" |\n| 🔵 **Question** | Besoin de comprendre une intention, pas une critique | \"Pourquoi avoir choisi un `HashMap` plutôt qu'un `TreeMap` ici ?\" |\n\n**Pourquoi c'est crucial** : si tout est formulé sur le même ton péremptoire, l'auteur·e ne sait plus quoi prioriser. Il ou elle risque de traiter une suggestion de style comme un bug critique, ou pire, d'ignorer un vrai problème noyé dans 15 remarques cosmétiques.\n\nAstuce simple : préfixez vos commentaires. `[Bloquant]`, `[Suggestion]`, `[Question]`. Ça prend trois secondes à écrire et ça change toute la lecture de la revue."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍳",
+                  "title": "Le chef cuisinier, pas le contrôleur qualité",
+                  "markdown": "Pensez à un chef de cuisine qui goûte le plat d'un commis avant le service.\n\n- **Le contrôleur qualité** dirait : \"Trop salé, refait.\" Fin de l'échange. Le commis recommence sans comprendre pourquoi.\n- **Le chef pédagogue** dirait : \"Goûte ça. Tu sens le sel qui écrase le reste ? La prochaine fois, sale en fin de cuisson, pas au début, pour mieux doser.\"\n\nMême correction, deux résultats radicalement différents. Le premier corrige *ce plat*. Le second forme un *meilleur cuisinier*.\n\nEn revue de code, c'est pareil :\n\n- ❌ \"Cette méthode est mal fichue.\"\n- ✅ \"Cette méthode fait trois choses différentes (validation, calcul, log). On pourrait la découper pour que chaque partie soit testable indépendamment. Qu'en penses-tu ?\"\n\nLe ton change tout. Un feedback qui explique le **pourquoi** et invite au dialogue transforme une correction ponctuelle en compétence durable. Le but n'est pas de prouver que vous avez raison, c'est que l'auteur·e reparte plus compétent·e qu'avant."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "Une revue de code commentée, en vrai",
+                  "markdown": "Voici une PR Java simple, avec trois types de commentaires appliqués concrètement :\n\n```java\npublic class OrderService {\n\n    public double computeTotal(List<Order> orders) {\n        double total = 0;\n        for (int i = 0; i < orders.size(); i++) {\n            Order o = orders.get(i);\n            total += o.getPrice() * o.getQuantity();\n        }\n        return total;\n    }\n}\n```\n\nCommentaires possibles :\n\n- **[Bloquant]** : \"Si `orders` est `null`, on a une NPE directe. Peux-tu ajouter une vérification en amont ou documenter que la liste ne doit jamais être null ?\"\n- **[Suggestion]** : \"On pourrait remplacer la boucle `for` indexée par un `stream` pour plus de lisibilité : `orders.stream().mapToDouble(o -> o.getPrice() * o.getQuantity()).sum();` Pas obligatoire, juste plus idiomatique en Java moderne.\"\n- **[Question]** : \"`getPrice()` retourne-t-il déjà le prix unitaire après remise, ou faut-il appliquer une remise ici aussi ?\"\n\nRemarquez : chaque remarque a un objectif précis, un ton factuel, et laisse la porte ouverte à la discussion (sauf le bloquant, qui reste ferme sur le fond mais poli sur la forme)."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "📊",
+                  "title": "Un détail qui change (presque) tout : le timing",
+                  "markdown": "Un fait souvent sous-estimé : **le délai de retour** pèse autant que le contenu du feedback.\n\nDes études sur la pratique de revue de code en entreprise (popularisées par des équipes comme celles de Google ou dans le livre *Software Engineering at Google*) montrent qu'une revue traitée dans la journée maintient l'engagement et la motivation du développeur. Une revue qui traîne plusieurs jours produit l'effet inverse :\n\n- L'auteur·e a déjà oublié le contexte de son propre code.\n- Il ou elle a souvent commencé une autre tâche, donc revenir en arrière coûte cher mentalement.\n- Le sentiment d'être \"bloqué·e\" par la revue mine la confiance envers le tech lead.\n\n**Règle pratique simple** : viser un premier retour sous 24h, même si la revue n'est pas terminée. Un \"je regarde ça demain matin, mais à première vue ça semble bon\" vaut mieux qu'un silence de trois jours.\n\nEn tant que tech lead, votre réactivité sur les revues envoie un signal fort : elle montre que vous valorisez le travail de l'équipe autant que votre propre backlog."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du feedback flou ou du ton cassant",
+                  "markdown": "Deux erreurs tuent l'effet \"montée en compétence\" d'une revue de code :\n\n**1. Le feedback vague**\n\n- ❌ \"Ce code n'est pas propre.\"\n- Problème : l'auteur·e ne sait pas quoi corriger. Frustration garantie.\n- ✅ \"Cette classe mélange logique métier et accès base de données. Séparer les deux faciliterait les tests unitaires.\"\n\n**2. Le ton qui juge la personne plutôt que le code**\n\n- ❌ \"Tu n'as pas pensé aux cas limites ?\"\n- ✅ \"Je ne vois pas de gestion du cas où la liste est vide, c'est voulu ?\"\n\nLa nuance semble petite, elle est énorme. La première formulation attaque la compétence de la personne. La seconde interroge le code, sans présumer d'une négligence.\n\n**Check-list express avant d'envoyer un commentaire :**\n\n- [ ] Est-ce que je parle du **code**, pas de la **personne** ?\n- [ ] Ai-je précisé le niveau (bloquant / suggestion / question) ?\n- [ ] Ai-je expliqué le **pourquoi**, pas juste le **quoi** ?\n- [ ] Est-ce que je serais à l'aise de lire ce commentaire sur mon propre code ?\n\nSi la réponse est non à l'une de ces questions, reformulez avant d'envoyer."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut garder en tête",
+                  "markdown": "Une revue de code bien menée sert **trois objectifs simultanés** : qualité du code, partage de connaissance, montée en compétence de l'auteur·e. Négliger les deux derniers transforme votre rôle de tech lead en simple contrôleur.\n\n**Les réflexes à adopter :**\n\n- Préfixer vos commentaires par **[Bloquant]**, **[Suggestion]** ou **[Question]** pour clarifier la priorité.\n- Expliquer le **pourquoi**, pas seulement signaler le **quoi**.\n- Parler du **code**, jamais de la **compétence de la personne**.\n- Répondre vite : un retour sous 24h maintient la motivation et la fluidité du projet.\n\n**La checklist à garder sous le coude :**\n\n1. Mon commentaire est-il actionnable et précis ?\n2. Le niveau d'importance est-il clair ?\n3. Le ton reste-t-il factuel et respectueux ?\n4. Est-ce que je donne envie de progresser, ou juste de corriger vite pour que je me taise ?\n\nUne bonne revue de code ne se mesure pas au nombre de commentaires laissés, mais à la qualité de la relation de confiance qu'elle construit avec l'équipe."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Un commentaire de revue dit juste \"Ce code n'est pas bon.\" Quel est le principal problème de cette formulation ?",
+                  "options": [
+                    "Elle est trop longue et prend du temps à lire",
+                    "Elle ne précise ni le niveau d'importance ni l'action concrète à mener",
+                    "Elle devrait être envoyée par message privé plutôt qu'en commentaire public"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Un feedback vague laisse l'auteur·e sans piste concrète pour corriger. Préciser le niveau (bloquant, suggestion, question) et expliquer le pourquoi rend le commentaire réellement actionnable."
+                },
+                {
+                  "question": "Pourquoi un retour de revue de code donné sous 24h est-il préférable à un retour donné après plusieurs jours ?",
+                  "options": [
+                    "Parce que cela permet de merger plus de PR par jour, peu importe leur qualité",
+                    "Parce que l'auteur·e garde le contexte en tête et reste motivé·e, au lieu de perdre le fil et de se sentir bloqué·e",
+                    "Parce que les outils de revue de code suppriment automatiquement les commentaires après 48h"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Un délai court maintient l'engagement : l'auteur·e n'a pas encore oublié le contexte de son code et ne se sent pas freiné·e dans son avancement. La rapidité du retour est un signal de respect envers son travail."
+                }
+              ],
+              "keyTakeaways": [
+                "Une revue de code vise trois objectifs : qualité du code, partage de connaissance, montée en compétence de l'auteur·e.",
+                "Distinguer clairement Bloquant, Suggestion et Question évite de noyer l'essentiel sous le superflu.",
+                "Un feedback efficace explique le pourquoi, parle du code et jamais de la personne.",
+                "Répondre sous 24h maintient la motivation et la fluidité de l'équipe.",
+                "Une checklist simple avant d'envoyer un commentaire évite les formulations vagues ou cassantes."
+              ],
+              "mnemonic": "B.S.Q. comme 'Bloquant, Suggestion, Question' : avant d'écrire un commentaire, demandez-vous toujours dans quelle case il tombe."
+            }
+          },
+          {
+            "type": "code",
+            "title": "Pratiquer une revue de code structurée en Java",
+            "summary": "Analyser un extrait de code Java fourni (méthode mal nommée, duplication, gestion d'exception discutable) et rédiger des commentaires de revue classés en bloquant/suggestion/question.",
+            "gameKind": null,
+            "content": {
+              "language": "java",
+              "mission": "## Contexte\nVous êtes tech lead sur l'équipe **Paiements**. Un développeur vous soumet une classe `PaymentProcessor` en revue. Vous avez déjà identifié trois problèmes, mais il vous reste à les **classer correctement** avant de poster vos commentaires : un commentaire mal catégorisé peut faire ignorer un vrai bug, ou au contraire bloquer un merge pour un détail de style.\n\n## Le code à review (fichier `PaymentProcessor.java`, lecture seule)\n```java\npublic class PaymentProcessor {\n\n    public double doStuff(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total;\n    }\n\n    public double doStuff2(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total * 1.1;\n    }\n\n    public void saveTransaction(String id) {\n        try {\n            Database.save(id);\n        } catch (Exception e) {\n        }\n    }\n}\n```\n\n## Votre mission\nDans `CodeReview.java`, trois remarques de revue sont déjà rédigées (`remarque1`, `remarque2`, `remarque3`). Elles portent respectivement sur :\n- la gestion d'exception dans `saveTransaction`,\n- le nommage de `doStuff` / `doStuff2`,\n- la duplication du bloc de calcul entre les deux méthodes.\n\nComplétez le `main` pour afficher chaque remarque précédée du **bon tag de catégorie** : `[BLOQUANT]`, `[SUGGESTION]` ou `[QUESTION]`, une remarque par ligne, dans l'ordre `remarque1`, `remarque2`, `remarque3`.\n\n**Rappel du cours** :\n- 🔴 Bloquant = bug ou risque réel pour la prod, doit être corrigé avant merge.\n- 🟡 Suggestion = amélioration non indispensable.\n- 🔵 Question = besoin de comprendre une intention, pas une critique.\n\n## Format attendu\n```\n[TAG] message\n[TAG] message\n[TAG] message\n```",
+              "objectives": [
+                "Identifier que l'exception avalée silencieusement dans saveTransaction est un commentaire BLOQUANT",
+                "Identifier que le renommage de doStuff/doStuff2 est une SUGGESTION, pas un bloquant",
+                "Identifier que la duplication entre les deux méthodes mérite une QUESTION sur l'intention, plutôt qu'une affirmation péremptoire",
+                "Respecter exactement le format d'affichage [TAG] message, une remarque par ligne, dans l'ordre remarque1, remarque2, remarque3"
+              ],
+              "files": [
+                {
+                  "name": "PaymentProcessor.java",
+                  "content": "public class PaymentProcessor {\n\n    public double doStuff(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total;\n    }\n\n    public double doStuff2(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total * 1.1;\n    }\n\n    public void saveTransaction(String id) {\n        try {\n            Database.save(id);\n        } catch (Exception e) {\n        }\n    }\n}\n",
+                  "readOnly": true
+                },
+                {
+                  "name": "CodeReview.java",
+                  "content": "public class CodeReview {\n\n    public static void main(String[] args) {\n        String remarque1 = \"La methode saveTransaction avale silencieusement l'exception dans le catch vide : en cas d'echec de sauvegarde, on ne le saura jamais, et la transaction sera perdue sans trace.\";\n        String remarque2 = \"Les methodes doStuff et doStuff2 pourraient porter des noms plus explicites, comme computeTotalWithDiscount et computeTotalWithServiceFee.\";\n        String remarque3 = \"Le bloc de calcul du total (if amount > 1000 ...) est identique dans doStuff et doStuff2 : etait-ce voulu de dupliquer cette logique plutot que de l'extraire dans une methode commune ?\";\n\n        // TODO : affichez chaque remarque precedee du bon tag de categorie\n        // [BLOQUANT], [SUGGESTION] ou [QUESTION], une remarque par ligne,\n        // dans l'ordre remarque1, remarque2, remarque3.\n    }\n}\n",
+                  "readOnly": false
+                }
+              ],
+              "tests": null,
+              "hints": [
+                "Relisez la leçon sur les trois niveaux de remarques : un bloquant met en péril la production, une suggestion est optionnelle, une question cherche à comprendre une intention.",
+                "Qui avale une exception sans rien faire ni logger ? C'est le risque le plus grave ici : ça mérite le tag le plus sévère.",
+                "Utilisez System.out.println(\"[TAG] \" + remarqueX); pour chaque remarque, dans l'ordre 1, 2, 3, avec BLOQUANT pour remarque1, SUGGESTION pour remarque2, QUESTION pour remarque3."
+              ],
+              "solution": [
+                {
+                  "name": "PaymentProcessor.java",
+                  "content": "public class PaymentProcessor {\n\n    public double doStuff(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total;\n    }\n\n    public double doStuff2(double amount, double taxRate) {\n        double total;\n        if (amount > 1000) {\n            total = amount + (amount * taxRate) - (amount * 0.05);\n        } else {\n            total = amount + (amount * taxRate);\n        }\n        return total * 1.1;\n    }\n\n    public void saveTransaction(String id) {\n        try {\n            Database.save(id);\n        } catch (Exception e) {\n        }\n    }\n}\n",
+                  "readOnly": true
+                },
+                {
+                  "name": "CodeReview.java",
+                  "content": "public class CodeReview {\n\n    public static void main(String[] args) {\n        String remarque1 = \"La methode saveTransaction avale silencieusement l'exception dans le catch vide : en cas d'echec de sauvegarde, on ne le saura jamais, et la transaction sera perdue sans trace.\";\n        String remarque2 = \"Les methodes doStuff et doStuff2 pourraient porter des noms plus explicites, comme computeTotalWithDiscount et computeTotalWithServiceFee.\";\n        String remarque3 = \"Le bloc de calcul du total (if amount > 1000 ...) est identique dans doStuff et doStuff2 : etait-ce voulu de dupliquer cette logique plutot que de l'extraire dans une methode commune ?\";\n\n        System.out.println(\"[BLOQUANT] \" + remarque1);\n        System.out.println(\"[SUGGESTION] \" + remarque2);\n        System.out.println(\"[QUESTION] \" + remarque3);\n    }\n}\n",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": "[BLOQUANT] La methode saveTransaction avale silencieusement l'exception dans le catch vide : en cas d'echec de sauvegarde, on ne le saura jamais, et la transaction sera perdue sans trace.\n[SUGGESTION] Les methodes doStuff et doStuff2 pourraient porter des noms plus explicites, comme computeTotalWithDiscount et computeTotalWithServiceFee.\n[QUESTION] Le bloc de calcul du total (if amount > 1000 ...) est identique dans doStuff et doStuff2 : etait-ce voulu de dupliquer cette logique plutot que de l'extraire dans une methode commune ?"
+            }
+          },
+          {
+            "type": "game",
+            "title": "Mythes et réalités du tech lead",
+            "summary": "Vérifier rapidement des affirmations sur le rôle de tech lead (ex : 'le tech lead doit coder le plus possible', 'le tech lead valide toutes les décisions seul') pour démêler idées reçues et bonnes pratiques.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Enfilez votre casquette de tech lead (une des quatre, au choix) : 8 affirmations, 12 secondes chacune, et zéro place pour le syndrome du héros codeur !",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Un tech lead efficace doit coder le plus possible pour rester le meilleur développeur de l'équipe.",
+                    "answer": false,
+                    "explanation": "Faux : c'est le piège du héros codeur. Le tech lead multiplie l'impact de l'équipe, il ne code pas 80% de son temps."
+                  },
+                  {
+                    "text": "Devenir tech lead signifie changer de métier, pas recevoir une récompense pour son code.",
+                    "answer": true,
+                    "explanation": "Vrai : on passe de 'meilleur développeur' à 'meilleur multiplicateur de développeurs'. Un vrai changement de GPS, pas juste un badge en plus."
+                  },
+                  {
+                    "text": "Le tech lead porte quatre casquettes : technique, humaine, produit et organisationnelle.",
+                    "answer": true,
+                    "explanation": "Vrai, et les oublier (surtout la casquette humaine) est le meilleur raccourci vers une équipe démotivée."
+                  },
+                  {
+                    "text": "Un bon tech lead valide seul toutes les décisions d'architecture sans consulter l'équipe.",
+                    "answer": false,
+                    "explanation": "Faux : c'est du micromanagement pur jus. Résultat garanti : une équipe qui n'ose plus proposer d'initiatives."
+                  },
+                  {
+                    "text": "Le syndrome du héros codeur consiste à garder les tâches intéressantes pour soi au lieu de les déléguer.",
+                    "answer": true,
+                    "explanation": "Vrai : 'c'est plus rapide si je le fais moi-même' est la phrase qui transforme le tech lead en goulot d'étranglement."
+                  },
+                  {
+                    "text": "Une revue de code sert uniquement à détecter les bugs avant la mise en production.",
+                    "answer": false,
+                    "explanation": "Faux : elle a trois vitesses — qualité, partage de connaissance et montée en compétence. Se limiter aux bugs, c'est rater les deux tiers du jeu."
+                  },
+                  {
+                    "text": "Préfixer ses commentaires de revue par [Bloquant], [Suggestion] ou [Question] aide à prioriser le feedback.",
+                    "answer": true,
+                    "explanation": "Vrai : trois secondes à écrire, et l'auteur·e sait immédiatement s'il doit paniquer ou juste réfléchir."
+                  },
+                  {
+                    "text": "Un retour de revue de code peut attendre plusieurs jours sans conséquence sur la motivation de l'équipe.",
+                    "answer": false,
+                    "explanation": "Faux : plus le délai s'allonge, plus le contexte s'évapore et la confiance avec. Viser 24h, pas 'la semaine prochaine, promis'."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Vocabulaire clé du leadership technique",
+            "summary": "Définitions courtes des termes essentiels : feedback actionnable, dette technique, ownership, mentoring, servant leadership, trade-off.",
+            "gameKind": null,
+            "content": {
+              "intro": "Le vocabulaire du tech lead, c'est comme une boîte à outils : inutile de tout maîtriser, mais chaque mot doit être au bon endroit au bon moment ! 🦉",
+              "cards": [
+                {
+                  "front": "Feedback actionnable",
+                  "back": "Un retour précis, qui dit quoi changer et pourquoi. 'C'est pas propre' n'aide personne. 'Sépare la logique métier de l'accès BDD' fait avancer.",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "Dette technique",
+                  "back": "Les raccourcis pris aujourd'hui qui coûteront du temps demain (code peu maintenable, tests absents). Comme un emprunt : à rembourser, avec intérêts si on tarde.",
+                  "emoji": "💳"
+                },
+                {
+                  "front": "Ownership",
+                  "back": "Le sentiment de responsabilité pleine et entière sur un périmètre (code, feature, service). Celui qui a l'ownership agit sans attendre qu'on lui dise quoi faire.",
+                  "emoji": "🔑"
+                },
+                {
+                  "front": "Mentoring",
+                  "back": "Accompagner durablement une personne dans sa progression : conseils, partage d'expérience, questions qui font réfléchir plutôt que réponses toutes faites.",
+                  "emoji": "🌱"
+                },
+                {
+                  "front": "Servant leadership",
+                  "back": "Un style de leadership où le lead se met au service de l'équipe : lever les obstacles, faciliter, protéger — plutôt que commander et contrôler.",
+                  "emoji": "🤝"
+                },
+                {
+                  "front": "Trade-off",
+                  "back": "Un compromis entre deux options, chacune avec ses avantages et inconvénients (ex : rapidité de livraison vs qualité du code). Décider, c'est souvent choisir ses sacrifices.",
+                  "emoji": "⚖️"
+                },
+                {
+                  "front": "Syndrome du héros codeur",
+                  "back": "Le piège de garder pour soi les tâches intéressantes 'parce que c'est plus rapide'. Résultat : on devient le goulot d'étranglement de toute l'équipe.",
+                  "emoji": "🦸"
+                },
+                {
+                  "front": "Les 4 casquettes du tech lead",
+                  "back": "Technique, humaine, produit, organisationnelle. Porter les quatre en parallèle, sans en oublier une, c'est tout l'art du rôle.",
+                  "emoji": "🎩"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Évaluation : fondamentaux du leadership technique",
+            "summary": "Questions sur la posture du tech lead, les objectifs d'une revue de code et la formulation d'un feedback constructif.",
+            "gameKind": null,
+            "content": {
+              "intro": "Avant de passer à la pratique de l'architecture, vérifions que les bases du leadership technique sont bien ancrées : posture, revue de code et feedback.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Marc, excellent développeur, devient tech lead et s'épuise en trois mois, pendant que l'équipe ralentit. Quelle est la cause principale ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il codait trop peu et déléguait tout à son équipe.",
+                      "correct": false,
+                      "rationale": "C'est l'inverse : Marc a continué à tout faire lui-même, ce qui l'a épuisé et a freiné l'équipe."
+                    },
+                    {
+                      "text": "Il n'avait pas assez de compétences techniques pour occuper ce poste.",
+                      "correct": false,
+                      "rationale": "Au contraire, Marc est décrit comme très compétent techniquement. Ce n'est pas le problème."
+                    },
+                    {
+                      "text": "Il a continué à être le meilleur développeur individuel au lieu de devenir un multiplicateur pour l'équipe.",
+                      "correct": true,
+                      "rationale": "C'est exactement le piège décrit dans la leçon : confondre excellence technique personnelle et leadership technique."
+                    },
+                    {
+                      "text": "L'équipe refusait de suivre ses décisions d'architecture.",
+                      "correct": false,
+                      "rationale": "Rien dans la situation ne mentionne un conflit sur l'architecture. Le problème est ailleurs."
+                    }
+                  ],
+                  "explanation": "Devenir tech lead, c'est changer de métier : votre valeur ne se mesure plus à votre production individuelle, mais à celle de toute l'équipe. Marc a gardé les réflexes du développeur solo, d'où l'épuisement.",
+                  "hint": "Pensez à l'image du GPS et du volant évoquée dans la leçon.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Au-delà de détecter les bugs, quels sont les deux autres objectifs essentiels d'une revue de code selon la leçon ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La validation hiérarchique et le contrôle du temps passé par chaque développeur.",
+                      "correct": false,
+                      "rationale": "La revue de code n'est pas un outil de contrôle du temps ou de validation hiérarchique dans cette approche."
+                    },
+                    {
+                      "text": "La vérification orthographique des commentaires et la mise en forme du code.",
+                      "correct": false,
+                      "rationale": "Ce sont des détails mineurs, pas les objectifs structurants d'une revue de code efficace."
+                    },
+                    {
+                      "text": "Le partage de connaissance et la montée en compétence de l'auteur·e.",
+                      "correct": true,
+                      "rationale": "Ce sont exactement les trois vitesses décrites : qualité, partage de connaissance, montée en compétence."
+                    },
+                    {
+                      "text": "La notation individuelle des développeurs et le classement de l'équipe.",
+                      "correct": false,
+                      "rationale": "La leçon insiste au contraire sur le fait que la revue n'est pas un contrôle qualité façon douane, encore moins un classement."
+                    }
+                  ],
+                  "explanation": "Une revue de code bien menée fait trois choses à la fois : elle sécurise la qualité, diffuse les bonnes pratiques de l'équipe, et fait progresser durablement l'auteur·e du code.",
+                  "hint": "Repensez à la différence entre le tech lead « contrôleur qualité » et le tech lead « chef pédagogue ».",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q3",
+                  "kind": "multiple",
+                  "question": "Parmi ces formulations de feedback en revue de code, lesquelles respectent les bonnes pratiques vues dans la leçon ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "« Ce code n'est pas propre. »",
+                      "correct": false,
+                      "rationale": "C'est l'exemple même du feedback vague cité dans la leçon : l'auteur·e ne sait pas quoi corriger."
+                    },
+                    {
+                      "text": "« Cette méthode fait trois choses différentes, on pourrait la découper pour la rendre testable, qu'en penses-tu ? »",
+                      "correct": true,
+                      "rationale": "Le commentaire explique le pourquoi et invite au dialogue, exactement comme le chef pédagogue de l'exemple."
+                    },
+                    {
+                      "text": "« Si orders est null, on aura une NPE en prod, peux-tu ajouter une vérification ? »",
+                      "correct": true,
+                      "rationale": "C'est un feedback précis, factuel et actionnable, typique d'un commentaire bloquant bien formulé."
+                    },
+                    {
+                      "text": "« Tu n'as pas pensé aux cas limites ? »",
+                      "correct": false,
+                      "rationale": "Cette formulation juge la personne plutôt que le code, contrairement à la bonne pratique recommandée."
+                    },
+                    {
+                      "text": "« Je ne vois pas de gestion du cas où la liste est vide, c'est voulu ? »",
+                      "correct": true,
+                      "rationale": "La remarque interroge le code sans juger la personne, conformément à la check-list proposée."
+                    }
+                  ],
+                  "explanation": "Un bon feedback explique le pourquoi, reste factuel sur le code (pas sur la personne) et ouvre le dialogue. Les formulations vagues ou accusatrices ratent ces trois critères.",
+                  "hint": "Relisez la check-list : « Est-ce que je parle du code, pas de la personne ? »",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "truefalse",
+                  "question": "Un tech lead qui attend plusieurs jours avant de donner un premier retour sur une revue de code n'a aucun impact négatif sur la motivation de l'équipe, pourvu que le feedback final soit de bonne qualité.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "C'est faux : la leçon montre que le délai pèse autant que le contenu, indépendamment de sa qualité finale."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Un retour qui traîne plusieurs jours fait perdre le contexte à l'auteur·e et mine la confiance envers le tech lead, même si le contenu est excellent."
+                    }
+                  ],
+                  "explanation": "Le timing n'est pas un détail : un retour rapide, même imparfait, vaut mieux qu'un silence prolongé. La règle pratique vue en leçon est de viser 24h pour un premier retour.",
+                  "hint": "Repensez à la différence entre une revue traitée dans la journée et une revue qui traîne plusieurs jours.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Dans l'extrait Java ci-dessous, quel type de commentaire correspond à : « Si orders est null, on aura une NPE directe. Peux-tu ajouter une vérification en amont ? »",
+                  "code": "public class OrderService {\n\n    public double computeTotal(List<Order> orders) {\n        double total = 0;\n        for (int i = 0; i < orders.size(); i++) {\n            Order o = orders.get(i);\n            total += o.getPrice() * o.getQuantity();\n        }\n        return total;\n    }\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Une suggestion.",
+                      "correct": false,
+                      "rationale": "Une suggestion concerne une amélioration non indispensable, alors qu'ici un bug réel en production est en jeu."
+                    },
+                    {
+                      "text": "Une question.",
+                      "correct": false,
+                      "rationale": "Une question cherche à comprendre une intention ; ici, le commentaire pointe un risque concret et demande une correction."
+                    },
+                    {
+                      "text": "Un commentaire bloquant.",
+                      "correct": true,
+                      "rationale": "Une NullPointerException potentielle en production est un bug critique qui doit être corrigé avant le merge : c'est la définition même du bloquant."
+                    },
+                    {
+                      "text": "Un commentaire de style, sans priorité particulière.",
+                      "correct": false,
+                      "rationale": "Le risque de NPE en production n'est pas une simple question de style, mais un problème de robustesse du code."
+                    }
+                  ],
+                  "explanation": "Un risque de NullPointerException en production coche toutes les cases du bloquant : c'est un bug potentiel qui doit être traité avant que le code ne soit mergé.",
+                  "hint": "Demandez-vous : est-ce que ce problème peut casser l'application en production si on ne le corrige pas ?",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Décisions d'architecture : méthode et rigueur",
+        "description": "Structurer sa manière de prendre et documenter les décisions techniques pour qu'elles résistent au temps et à la critique.",
+        "emoji": "🏗️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les principes d'une bonne décision d'architecture",
+            "summary": "Critères de décision (coût, maintenabilité, performance, délai, compétences de l'équipe) ; notion de trade-off ; importance d'impliquer l'équipe sans perdre en efficacité de décision.",
+            "gameKind": null,
+            "content": {
+              "intro": "Deux tech leads reçoivent la même demande : ajouter une recherche full-text à l'application. Le premier choisit Elasticsearch en 10 minutes, parce que c'est ce qu'utilise la startup à la mode. Le second prend 20 minutes pour peser cinq critères. Un an plus tard, lequel dort tranquille le soir ? 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le choix qui coûte cher (ou pas)",
+                  "markdown": "Une décision d'architecture, c'est comme un **tatouage technique** : ça reste visible longtemps, et c'est pénible à effacer.\n\nPrenez cet exemple vécu dans beaucoup d'équipes Java :\n\n- Une équipe choisit **MongoDB** parce que \"c'est flexible\".\n- Six mois plus tard, elle a besoin de transactions complexes entre collections.\n- Résultat : des mois de migration vers PostgreSQL, et une équipe épuisée.\n\nLe problème n'était pas MongoDB en soi. Le problème, c'est qu'**aucun critère explicite** n'avait été posé avant de choisir.\n\nUne bonne décision d'architecture ne garantit pas l'absence de problèmes. Mais elle garantit que **vous saviez à quoi vous vous engagiez**, et pourquoi.\n\nC'est exactement ce que cette leçon va vous donner : une méthode simple pour décider avec rigueur, sans y passer des semaines. Parce qu'un tech lead qui met trois mois à choisir une base de données... finit par ne plus en avoir besoin, l'équipe aura tout codé en attendant."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧭",
+                  "title": "Les 5 critères qui structurent une décision",
+                  "markdown": "Face à un choix technique, cinq familles de critères reviennent presque toujours. Les connaître par cœur évite d'en oublier un sous le feu de l'action.\n\n| Critère | Question à se poser |\n|---|---|\n| **Coût** | Licence, infra, temps de dev, coût de sortie si on change d'avis |\n| **Maintenabilité** | Qui pourra faire évoluer ça dans 2 ans ? Est-ce documenté, simple ? |\n| **Performance** | Latence, débit, scalabilité sous charge réelle |\n| **Délai** | Peut-on livrer dans le temps imparti avec cette option ? |\n| **Compétences de l'équipe** | Sait-on déjà faire, ou faut-il monter en compétence ? |\n\nAucun de ces critères n'a de valeur absolue. Une solution rapide à livrer mais illisible dans six mois n'est pas \"meilleure\" qu'une solution plus lente à poser mais robuste. Tout dépend du **contexte** : une startup qui doit valider un marché en 3 semaines n'a pas les mêmes priorités qu'une banque qui doit tenir 10 ans.\n\nLe rôle du tech lead n'est pas de maximiser chaque critère. C'est de les **rendre visibles**, pour que le choix final soit assumé collectivement, pas subi."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🏠",
+                  "title": "Choisir une architecture, c'est choisir un logement",
+                  "markdown": "Imaginez que vous cherchez un appartement.\n\n- Un **grand espace excentré** : moins cher, mais 1h de transport chaque jour.\n- Un **studio en centre-ville** : pratique, mais trop petit si la famille s'agrandit.\n- Une **colocation** : économique tout de suite, compliquée à gérer à long terme.\n\nAucune option n'est \"la meilleure\" dans l'absolu. Chacune est un **compromis** : vous gagnez quelque chose, vous perdez autre chose ailleurs. C'est exactement ce qu'on appelle un **trade-off** en architecture logicielle.\n\nChoisir un monolithe plutôt que des microservices, c'est pareil :\n\n- **Monolithe** : déploiement simple, mais couplage fort entre modules.\n- **Microservices** : équipes autonomes, mais complexité opérationnelle (réseau, monitoring, cohérence des données).\n\nIl n'existe pas de logement parfait, ni d'architecture parfaite. Il existe des choix **cohérents avec votre situation actuelle** : taille de l'équipe, budget, deadline, compétences disponibles.\n\nLe piège classique ? Choisir le \"logement de rêve\" vu dans un article de blog, sans vérifier s'il correspond à votre réalité. Une architecture qui marche chez Netflix n'est pas forcément faite pour une équipe de 5 développeurs."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "☕",
+                  "title": "Un trade-off concret, version Java",
+                  "markdown": "Contexte : votre équipe doit ajouter du **cache** pour soulager une base de données sous pression.\n\nDeux options sur la table :\n\n```java\n// Option A : cache local en mémoire (Caffeine)\nCache<String, Produit> cache = Caffeine.newBuilder()\n    .maximumSize(10_000)\n    .expireAfterWrite(Duration.ofMinutes(10))\n    .build();\n```\n\n```java\n// Option B : cache distribué (Redis)\nRedisTemplate<String, Produit> cache = new RedisTemplate<>();\n// configuration de connexion, sérialisation, etc.\n```\n\nComparons avec nos critères :\n\n| Critère | Caffeine (local) | Redis (distribué) |\n|---|---|---|\n| Coût | Faible, rien à héberger | Infra supplémentaire à gérer |\n| Maintenabilité | Simple | Plus de pièces mobiles |\n| Performance | Ultra rapide (même JVM) | Rapide mais réseau en plus |\n| Délai | Quelques heures | Quelques jours (setup) |\n| Compétences équipe | Déjà connu | À apprendre si jamais utilisé |\n\nSi l'application tourne sur **une seule instance**, Caffeine suffit largement : pas besoin de complexifier. Si elle tourne sur **plusieurs instances**, Redis devient nécessaire pour que le cache soit cohérent partout.\n\nLe bon choix n'est pas \"le plus moderne\". C'est celui qui correspond à **votre contrainte réelle du moment**."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "📜",
+                  "title": "L'ADR n'a même pas 15 ans",
+                  "markdown": "Le concept d'**ADR** (Architecture Decision Record), que vous découvrirez en détail à l'étape suivante, a été formalisé par l'ingénieur **Michael Nygard** dans un article de blog publié en **2011**, intitulé *\"Documenting Architecture Decisions\"*.\n\nAvant cela, beaucoup d'équipes documentaient leurs choix techniques... nulle part. Résultat : six mois après une décision, plus personne ne savait pourquoi on avait choisi telle base de données ou tel framework. On refaisait le débat en boucle, parfois en revenant sur des choix déjà justifiés auparavant.\n\nL'idée de Nygard était volontairement **minimaliste** : un ADR tient sur une page, avec quelques sections fixes (contexte, décision, conséquences). Pas de documentation de 40 pages que personne ne lira.\n\nCe format léger a été adopté par de nombreuses équipes d'ingénierie dans l'industrie, précisément parce qu'il résout un problème universel : la **mémoire collective** d'une équipe technique est fragile, surtout quand les développeurs changent de poste tous les 2 ou 3 ans.\n\nRetenez ceci : documenter un choix n'est pas de la bureaucratie. C'est un **cadeau** que vous faites à la personne qui reprendra votre code dans 18 mois — peut-être vous-même."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Décider seul, ou décider à 12 : les deux pièges",
+                  "markdown": "Deux erreurs opposées guettent le tech lead sur les décisions d'architecture.\n\n**Piège n°1 : décider seul dans son coin.**\n- Vous choisissez une techno parce que vous la maîtrisez bien.\n- L'équipe la découvre au moment du code review, sans avoir été consultée.\n- Résultat : adhésion faible, questions légitimes ignorées, ressentiment silencieux.\n\n**Piège n°2 : vouloir un consensus parfait à chaque fois.**\n- Réunion de 2h avec 8 personnes pour choisir une librairie de logging.\n- Débat interminable, personne ne tranche vraiment.\n- Résultat : la décision traîne, l'équipe perd du temps, et le tech lead perd en crédibilité (\"il ne sait pas trancher\").\n\n**La bonne pratique :**\n\n| Type de décision | Qui implique-t-on ? |\n|---|---|\n| Impact faible, réversible | Vous décidez seul, vous informez après |\n| Impact fort, difficile à défaire | Vous consultez les personnes concernées, **puis vous tranchez** |\n\nImpliquer l'équipe ne veut pas dire organiser un vote démocratique sur chaque librairie. Cela veut dire : **recueillir les avis pertinents, écouter les objections sérieuses, puis assumer la décision finale**. Un tech lead qui consulte sans jamais trancher n'est pas plus utile qu'un tech lead qui tranche sans jamais consulter."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut retenir avant l'étape ADR",
+                  "markdown": "Avant de passer à la rédaction d'ADR, assurez-vous d'avoir ces réflexes en tête :\n\n- Toute décision d'architecture s'évalue avec **5 critères** : coût, maintenabilité, performance, délai, compétences de l'équipe.\n- Aucune option n'est parfaite sur tous les critères à la fois : c'est le principe du **trade-off**.\n- Le bon choix dépend du **contexte présent** (taille de l'équipe, deadline, criticité), pas de la mode technique.\n- Impliquer l'équipe améliore la qualité et l'adhésion, mais ne doit jamais remplacer une **décision tranchée**.\n- Documenter un choix (et ses raisons) protège l'équipe contre l'amnésie collective à 6 mois.\n\nLa prochaine étape vous donnera l'outil concret pour formaliser tout cela : l'**ADR**. Vous allez transformer ces réflexes mentaux en un document court, clair, et réutilisable à chaque décision future."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Une équipe choisit Redis pour son cache uniquement parce qu'un article de blog le recommande, sans regarder son contexte réel. Quel principe n'a pas été respecté ?",
+                  "options": [
+                    "Le choix doit correspondre au contexte réel (contraintes, équipe, usage), pas suivre une mode",
+                    "Redis est toujours une mauvaise option pour le cache",
+                    "Il fallait obligatoirement voter avec toute l'équipe avant de choisir"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Une bonne décision d'architecture part des critères et du contexte réel (coût, délai, compétences, usage), pas de la popularité d'une techno. Redis peut être excellent, mais seulement si le contexte le justifie."
+                },
+                {
+                  "question": "Quelle affirmation décrit le mieux la notion de trade-off en architecture ?",
+                  "options": [
+                    "Un trade-off signifie qu'on a toujours fait le mauvais choix",
+                    "Un trade-off signifie qu'on gagne sur certains critères en acceptant de perdre sur d'autres",
+                    "Un trade-off signifie qu'il faut impliquer absolument toute l'entreprise dans la décision"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Un trade-off est un compromis assumé : par exemple, un monolithe simplifie le déploiement mais augmente le couplage. Aucune solution ne maximise tous les critères à la fois."
+                }
+              ],
+              "keyTakeaways": [
+                "Une décision d'architecture s'évalue avec 5 critères : coût, maintenabilité, performance, délai, compétences de l'équipe.",
+                "Il n'existe pas de solution parfaite : chaque choix implique un trade-off, un compromis assumé entre critères.",
+                "Le bon choix dépend du contexte précis de l'équipe et du moment, pas de la tendance technologique du moment.",
+                "Impliquer l'équipe améliore la qualité et l'adhésion à la décision, mais le tech lead doit toujours trancher clairement.",
+                "Documenter les raisons d'un choix protège l'équipe contre l'oubli collectif et les débats répétés inutilement."
+              ],
+              "mnemonic": "Pour ne rien oublier : CMPDC — Coût, Maintenabilité, Performance, Délai, Compétences. Dites-vous que c'est le 'code PIN' de toute bonne décision d'architecture 🔐"
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Documenter ses choix avec les ADR",
+            "summary": "Structure d'un Architecture Decision Record (contexte, options, décision, conséquences) ; quand en rédiger un ; comment le rendre lisible pour des non-techniciens.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Rédiger un ADR pour un choix technique en Java",
+            "summary": "À partir d'un scénario (choisir entre deux approches Java pour gérer la concurrence : synchronized vs ExecutorService), produire un ADR complet avec contexte, options comparées et décision justifiée.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Trier les critères d'une décision d'architecture",
+            "summary": "Classer des éléments (coût de migration, satisfaction équipe, SLA client, dette technique existante) dans les catégories technique, business et humain.",
+            "gameKind": "categorize",
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Les étapes d'une décision d'architecture collective",
+            "summary": "Remettre dans l'ordre les étapes d'un processus de décision : identifier le problème, cadrer les options, consulter l'équipe, trancher, documenter, communiquer.",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Évaluation : décisions d'architecture",
+            "summary": "Questions sur les critères de décision, la structure d'un ADR et le bon séquençage d'un processus de décision collective.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Animer et faire grandir son équipe",
+        "description": "Passer de la gestion de tâches à l'animation réelle d'une équipe technique, feedback et mentoring au cœur de la pratique.",
+        "emoji": "👥",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Techniques d'animation d'équipe technique",
+            "summary": "Objectifs et format des rituels clés : stand-up, rétrospective, pair programming, revue d'architecture d'équipe ; comment les adapter à une petite équipe Java.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Donner un feedback constructif et actionnable",
+            "summary": "Méthode SBI (Situation, Behavior, Impact) ; différence entre feedback de performance et feedback de développement ; fréquence et contexte adaptés.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Associer rituels et objectifs",
+            "summary": "Associer chaque rituel d'équipe (stand-up, rétro, pair programming, one-to-one) à son objectif principal.",
+            "gameKind": "memory",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Mentorer via une refactorisation guidée en Java",
+            "summary": "Reprendre une classe Java peu lisible et produire une version refactorisée accompagnée de commentaires pédagogiques expliquant chaque amélioration, comme pour un mentoring écrit.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "Les clés du feedback efficace",
+            "summary": "Rappels courts sur la méthode SBI, les formulations à éviter, et les signaux montrant qu'un feedback a été bien reçu.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Repérer les erreurs dans un plan de mentoring",
+            "summary": "Identifier l'étape problématique dans un déroulé de mentoring (ex : donner la solution trop vite, absence de suivi, feedback uniquement négatif).",
+            "gameKind": "spotbug",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Évaluation : animation et feedback d'équipe",
+            "summary": "Questions sur les rituels d'équipe, la méthode SBI et les bonnes pratiques de mentoring.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Monter en compétence : du mentorat au plan de carrière",
+        "description": "Structurer la progression des développeurs de l'équipe au-delà du feedback ponctuel.",
+        "emoji": "📈",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Identifier les besoins de montée en compétence",
+            "summary": "Repérer les écarts de compétence via les revues de code, les rétrospectives et les entretiens ; distinguer compétence technique, autonomie et compétence transverse.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Construire un plan de développement individuel",
+            "summary": "Structure d'un plan de montée en compétence (objectif, actions, jalons, suivi) ; équilibrer défis techniques et accompagnement.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Retrouver les compétences clés d'un développeur senior",
+            "summary": "Reconstituer à partir de lettres mélangées des mots-clés de compétences seniors : autonomie, mentorat, architecture, communication.",
+            "gameKind": "anagram",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Concevoir un exercice Java progressif pour un junior",
+            "summary": "Écrire un petit exercice de code Java (avec consignes et critères de réussite) destiné à faire progresser un développeur junior sur un concept précis (ex : gestion des exceptions ou collections).",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Les étapes d'un parcours de montée en compétence",
+            "summary": "Remettre dans l'ordre les étapes : diagnostic des besoins, définition d'objectifs, mise en pratique encadrée, feedback, autonomisation progressive.",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Évaluation : montée en compétence",
+            "summary": "Questions sur le diagnostic des besoins, la construction d'un plan individuel et le séquençage d'un parcours de progression.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Communiquer avec les parties prenantes et piloter la stratégie technique",
+        "description": "Transformer les enjeux techniques en arguments compréhensibles et convaincants pour le produit, le management et les clients.",
+        "emoji": "🗣️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Traduire la technique en enjeux business",
+            "summary": "Reformuler dette technique, risque et performance en impact business (coût, délai, risque client) ; éviter le jargon sans perdre en précision.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Gérer les priorités et arbitrages avec le produit",
+            "summary": "Négocier entre dette technique et nouvelles fonctionnalités ; construire un argumentaire chiffré ; savoir dire non avec une alternative.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux sur la communication avec les parties prenantes",
+            "summary": "Vérifier rapidement des affirmations sur la communication avec le produit et le management (ex : 'il faut toujours tout expliquer en détail technique').",
+            "gameKind": "truefalse",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Préparer une note d'impact technique sur un choix Java",
+            "summary": "Rédiger une note courte destinée à un product manager, expliquant l'impact d'une dette technique Java identifiée (ex : absence de tests sur un module critique) en termes de risque et de coût.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "Expressions clés pour convaincre sans jargon",
+            "summary": "Formulations utiles pour parler de risque, de délai, de qualité et de dette technique à un public non technique.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "boss",
+            "title": "Examen final : simulation complète de tech lead",
+            "summary": "Mise en situation globale combinant revue de code, décision d'architecture à documenter, feedback à formuler et note d'impact à rédiger pour une partie prenante, évaluant l'ensemble des compétences du parcours.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      }
+    ]
+  }
+}

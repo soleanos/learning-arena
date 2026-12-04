@@ -1,0 +1,40 @@
+ACADEMY - EXPORT LEGER DE LA BASE
+
+academy-donnees.sql est un export SQL lisible contenant le schema et
+toutes les lignes de la base du precedent export : parcours, modules,
+etapes, contenus deja generes, utilisateurs, progressions et documents.
+Il contient des donnees personnelles. Ne le partagez qu'avec les personnes
+autorisees.
+
+RESTAURATION SUR UN NOUVEAU POSTE WINDOWS
+
+1. Installez Node.js 22 ou 24 LTS et decompressez le projet Academy.
+2. Decompressez cette archive de donnees dans un autre dossier.
+3. Dans PowerShell, placez-vous a la racine du projet Academy :
+
+   cd "C:\chemin\academy"
+   npm ci
+   node "C:\chemin\academy-donnees-leger\restaurer.mjs"
+
+Le script cree %USERPROFILE%\.academy\pglite. Par securite il refuse
+de remplacer un dossier existant : sauvegardez celui-ci avant de le
+renommer ou de choisir une autre destination. Academy doit etre arrete.
+
+4. Lancez le mode demo :
+
+   $env:STORE_MODE = "pglite"
+   $env:PGLITE_DATA_DIR = "$env:USERPROFILE\.academy\pglite"
+   $env:LLM_MODE = "mock"
+   $env:AUTH_MODE = "browser"
+   npm run start:local
+
+Attendez "Ready", puis ouvrez http://localhost:3000. Le premier lancement
+requiert Internet pour npm. Ctrl+C arrete l'application.
+
+Le parcours Kubernetes est publie dans le catalogue. Le parcours Python
+est prive et n'est pas automatiquement associe a un nouveau navigateur.
+Activez "Passer administrateur" dans Profil pour consulter les parcours
+de l'instance. Les cookies de navigateur ne sont pas inclus.
+
+Pour une autre destination de base, ajoutez son chemin absolu en argument
+apres restaurer.mjs et utilisez ce meme chemin pour PGLITE_DATA_DIR.

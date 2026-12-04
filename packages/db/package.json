@@ -1,0 +1,24 @@
+{
+  "name": "@arena/db",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Couche d'accès aux données : PostgreSQL, PGlite, MongoDB (avec ou sans replica set) et mémoire",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@arena/domain": "*",
+    "@electric-sql/pglite": "^0.5.13",
+    "mongodb": "^7.9.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0",
+    "mongodb-memory-server-core": "^11.3.0"
+  }
+}

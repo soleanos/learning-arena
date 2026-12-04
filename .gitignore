@@ -1,0 +1,42 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+*.vsix
+next-env.d.ts
+apps/web/public/monaco/
+dist/
+
+# Secrets / config locale (garder .env.example)
+.env
+.env.*
+!.env.example
+
+# Données locales (BDD, volumes Docker)
+.data/
+pgdata/
+postgres-data/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.backup
+
+# Dumps volumineux : seul le jeu léger data/academy-donnees-leger/ est versionné
+data/*
+!data/academy-donnees-leger/
+
+# Logs et temporaires
+*.log
+npm-debug.log*
+tmp/
+temp/
+.cache/
+
+# IDE / OS / outils locaux
+.idea/
+.DS_Store
+Thumbs.db
+.impeccable/

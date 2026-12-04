@@ -1,0 +1,354 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-03T15:03:10.679Z",
+  "brief": {
+    "topic": "Design patterns",
+    "level": "debutant",
+    "goal": "Améliorer la qualité du code au quotidien en appliquant des patterns pertinents",
+    "timePerDay": "30 minutes",
+    "isTechnical": true,
+    "codeLanguage": "java",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Design Patterns en Java : code propre au quotidien",
+    "tagline": "Transformez votre code en solutions élégantes et réutilisables, un pattern à la fois.",
+    "description": "Un parcours progressif pour maîtriser les design patterns essentiels en Java. Vous apprendrez à reconnaître les problèmes récurrents et à appliquer les bonnes solutions, directement dans vos projets professionnels.",
+    "emoji": "🧩",
+    "color": "violet",
+    "skills": [
+      "Identifier les patterns adaptés à un problème",
+      "Implémenter les patterns créationnels en Java",
+      "Appliquer les patterns structurels",
+      "Utiliser les patterns comportementaux",
+      "Refactoriser du code legacy avec des patterns",
+      "Écrire du code SOLID et maintenable"
+    ],
+    "estimatedMinutes": 360,
+    "modules": [
+      {
+        "title": "Les fondations : pourquoi des patterns ?",
+        "description": "Comprendre l'origine et l'utilité des design patterns avant de coder.",
+        "emoji": "🏗️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Qu'est-ce qu'un design pattern ?",
+            "summary": "Définition, origine (Gang of Four), différence entre pattern et algorithme, les 3 familles (créationnels, structurels, comportementaux).",
+            "gameKind": null,
+            "content": {
+              "intro": "Pourquoi des développeurs du monde entier résolvent-ils les mêmes problèmes avec les mêmes solutions, sans jamais se parler ? Bienvenue dans l'univers des design patterns, votre futur meilleur allié pour écrire du code que vos collègues vous remercieront d'avoir écrit 🦉.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le problème qui revient toujours",
+                  "markdown": "Imaginez : vous rejoignez une équipe. Le lead dev vous montre le code et lâche, presque fier : *« Ici, on a un Singleton pour la config, un Observer pour les notifications, et une Factory pour créer nos objets. »*\n\nVous hochez la tête... mais intérieurement, c'est le brouillard total.\n\n**Bonne nouvelle** : ces mots ne sont pas du jargon pour impressionner. Ce sont des **solutions éprouvées** à des problèmes que *tous* les développeurs rencontrent, encore et encore :\n\n- Comment créer des objets sans s'emmêler les pinceaux ?\n- Comment faire communiquer des objets sans qu'ils soient trop dépendants les uns des autres ?\n- Comment ajouter une fonctionnalité sans tout casser ?\n\nÀ la fin de cette leçon, vous saurez exactement ce qu'est un design pattern, d'où il vient, et pourquoi il va changer votre façon de coder.\n\nPrêt·e à décoder le langage secret des devs expérimentés ? C'est parti."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📖",
+                  "title": "La définition (et ses quatre parents)",
+                  "markdown": "Un **design pattern** (ou **patron de conception**) est une **solution générale et réutilisable** à un problème récurrent de conception logicielle.\n\nCe n'est pas un bout de code à copier-coller. C'est plutôt un **modèle, une structure d'organisation** que vous adaptez à votre contexte.\n\n**L'origine : le Gang of Four (GoF)**\n\nEn 1994, quatre auteurs — Erich Gamma, Richard Helm, Ralph Johnson et John Vlissides — publient *Design Patterns: Elements of Reusable Object-Oriented Software*.\n\nCe livre catalogue **23 patterns** qu'ils ont observés en analysant des logiciels orientés objet bien conçus. Leur constat : *les bons développeurs réinventent souvent les mêmes solutions, sans le savoir.*\n\nPlutôt que de laisser chacun repartir de zéro, ils ont donné un **nom** et une **structure** à ces solutions. Résultat : un vocabulaire commun.\n\n| Avant le GoF | Après le GoF |\n|---|---|\n| \"J'ai fait un truc où une classe fabrique d'autres objets\" | \"J'ai utilisé une **Factory**\" |\n\nCe vocabulaire partagé, c'est l'intérêt principal : dire *\"Observer\"* en réunion, et tout le monde visualise immédiatement la même architecture."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍳",
+                  "title": "Pattern vs algorithme : la recette contre le principe",
+                  "markdown": "On confond souvent **pattern** et **algorithme**. Pourtant, ce sont deux choses très différentes.\n\n**Un algorithme**, c'est une **recette de cuisine précise** : une suite d'étapes exactes pour arriver à un résultat déterminé.\n\n> *\"Mélanger 200g de farine avec 2 œufs, cuire 20 minutes à 180°C.\"*\n\nSuivez-la à la lettre, vous obtenez toujours le même gâteau.\n\n**Un design pattern**, c'est plutôt un **principe d'organisation de cuisine** : *\"Toujours garder les ustensiles les plus utilisés à portée de main, près du plan de travail.\"*\n\nCe principe ne vous dit pas quoi cuisiner. Il s'applique à une cuisine de restaurant, à votre cuisine, à un food truck. **Le contexte change, le principe reste.**\n\n| | Algorithme | Design pattern |\n|---|---|---|\n| **Nature** | Suite d'instructions précises | Structure de conception générale |\n| **Résultat** | Toujours identique | Varie selon le contexte |\n| **Niveau** | Résout un calcul | Organise des classes et objets |\n| **Exemple** | Tri par insertion | Singleton, Observer |\n\nUn algorithme calcule. Un pattern **organise**. Voilà la nuance essentielle à retenir."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🗂️",
+                  "title": "Les trois familles de patterns",
+                  "markdown": "Le GoF classe ses 23 patterns en **trois grandes familles**, selon le type de problème résolu :\n\n**1. Créationnels** — *\"Comment créer mes objets intelligemment ?\"*\n\n```java\n// Exemple : au lieu de \"new Connexion()\" partout,\n// une Factory centralise la création\nConnexion conn = ConnexionFactory.creer(\"PostgreSQL\");\n```\nIls évitent de disperser des `new` partout et facilitent les changements futurs.\n\n**2. Structurels** — *\"Comment assembler mes classes efficacement ?\"*\n\n```java\n// Exemple : un Adapter fait parler deux interfaces incompatibles\nPrisefrancaise prise = new AdapterPriseUS(appareilAmericain);\n```\nIls organisent les relations entre objets, comme des pièces de Lego bien pensées.\n\n**3. Comportementaux** — *\"Comment faire communiquer mes objets sans les coller entre eux ?\"*\n\n```java\n// Exemple : un Observer notifie automatiquement les abonnés\nnewsletter.ajouterAbonne(client);\nnewsletter.publier(\"Nouvelle leçon disponible !\");\n```\nIls gèrent les flux de communication et de responsabilités.\n\n**Astuce de mémorisation** : Créer → Assembler → Communiquer. C'est le cycle de vie naturel de tout objet dans une application."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🏛️",
+                  "title": "Un livre... inspiré de l'architecture",
+                  "markdown": "Petite anecdote qui éclaire tout : le concept de \"pattern\" ne vient pas de l'informatique à l'origine.\n\nIl vient de l'**architecte** Christopher Alexander, qui a écrit dans les années 1970 un livre sur les **patterns architecturaux** — des solutions récurrentes pour construire des bâtiments et des villes agréables à vivre (*\"placer les fenêtres orientées sud pour la lumière\"*, par exemple).\n\nLes quatre auteurs du GoF ont trouvé cette idée brillante et l'ont transposée au logiciel : au lieu de patterns pour des maisons, des patterns pour du code orienté objet.\n\n**Autre détail amusant** : le surnom \"Gang of Four\" n'a rien de mafieux. C'est juste un clin d'œil affectueux de la communauté dev à ces quatre auteurs devenus culte.\n\nEt depuis 1994, leur livre reste une référence absolue — même si le Java moderne (lambdas, streams) a parfois simplifié l'implémentation de certains patterns. Le **principe** derrière chaque pattern, lui, reste totalement pertinent aujourd'hui, 30 ans après.\n\nBref : vous apprenez une discipline avec une vraie histoire, pas juste une mode passagère."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du marteau universel",
+                  "markdown": "Attention à l'erreur classique du débutant enthousiaste : **vouloir caser un pattern partout**.\n\n> *\"J'ai appris le Singleton hier, je vais en mettre un peu partout dans mon projet !\"*\n\n**Mauvaise idée.** Un design pattern n'est pas une fin en soi. C'est un **outil pour un problème précis**. Sans problème réel, pas besoin de pattern.\n\nC'est comme un marteau : excellent pour planter un clou, catastrophique pour visser une ampoule.\n\n**Les symptômes du \"pattern-itis\"** :\n\n- Ajouter des couches d'abstraction inutiles\n- Rendre le code plus complexe à comprendre qu'avant\n- Appliquer un pattern \"parce que c'est dans le livre\", pas parce que le besoin existe\n\n**La bonne approche** :\n\n1. Identifiez d'abord le **problème concret** (duplication de code, objets trop couplés, création complexe...)\n2. Demandez-vous si un pattern connu résout *exactement* ce problème\n3. Appliquez-le seulement si la réponse est clairement oui\n\nRetenez cette règle d'or : **le pattern sert le code, pas l'inverse.** Un code simple sans pattern est souvent préférable à un code compliqué avec trois patterns mal utilisés."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Récapitulons les quatre piliers de cette leçon :\n\n- Un **design pattern** est une solution **réutilisable** à un problème de conception **récurrent**, pas un bout de code à copier.\n- Il vient du livre du **Gang of Four** (1994) : Gamma, Helm, Johnson et Vlissides, inspirés par l'architecture.\n- Un **algorithme** calcule un résultat précis. Un **pattern** organise la structure de votre code. Ne confondez plus les deux !\n- Les **3 familles** de patterns répondent chacune à une question : **Créationnels** (créer), **Structurels** (assembler), **Comportementaux** (communiquer).\n- Un pattern se justifie par un **vrai problème**, jamais par effet de mode.\n\nDans la prochaine leçon, on s'attaque aux **principes SOLID** — les fondations théoriques qui expliquent *pourquoi* ces patterns fonctionnent si bien. Direction : du code encore plus robuste 🚀."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle affirmation décrit le mieux un design pattern ?",
+                  "options": [
+                    "Un bout de code précis à copier-coller dans son projet",
+                    "Une solution générale et réutilisable à un problème de conception récurrent",
+                    "Une bibliothèque Java à importer pour résoudre un bug"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Un pattern n'est pas du code figé, c'est un modèle de structure que l'on adapte à son propre contexte."
+                },
+                {
+                  "question": "Quelle est la différence essentielle entre un algorithme et un design pattern ?",
+                  "options": [
+                    "L'algorithme organise les classes, le pattern calcule un résultat",
+                    "Il n'y a aucune différence, les deux termes sont synonymes",
+                    "L'algorithme suit des étapes précises pour un résultat déterminé, le pattern organise la structure du code"
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "L'algorithme est une recette précise (comme un tri), tandis que le pattern est un principe d'organisation réutilisable dans des contextes variés."
+                }
+              ],
+              "keyTakeaways": [
+                "Un design pattern est une solution réutilisable à un problème de conception récurrent, popularisée par le Gang of Four en 1994.",
+                "Un pattern organise la structure du code, un algorithme calcule un résultat précis : ne confondez pas les deux.",
+                "Les patterns se divisent en 3 familles : créationnels (créer des objets), structurels (assembler des classes), comportementaux (gérer la communication).",
+                "Un pattern n'a de valeur que s'il résout un vrai problème : ne l'appliquez jamais juste pour le principe.",
+                "Le vocabulaire des patterns facilite la communication entre développeurs : dire 'Observer' évite de longues explications."
+              ],
+              "mnemonic": "CSC comme Créer-Structurer-Communiquer : le cycle de vie de tout objet, et l'ordre des 3 familles de patterns !"
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Les principes SOLID en bref",
+            "summary": "Single Responsibility, Open/Closed, Liskov, Interface Segregation, Dependency Inversion : définitions simples avec exemples concrets Java.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "Vocabulaire des patterns",
+            "summary": "Cartes sur les termes clés : interface, abstraction, couplage, cohésion, polymorphisme, encapsulation.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Pattern ou pas pattern ?",
+            "summary": "Trier des situations de code en 'bon candidat pour un pattern' vs 'solution simple suffisante'.",
+            "gameKind": "categorize",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Repérer un code à problème",
+            "summary": "Lire une classe Java avec duplication et couplage fort, identifier les points à améliorer avant d'introduire un pattern.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : bases des patterns",
+            "summary": "Questions sur les familles de patterns, SOLID, et la détection de code à problème.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Patterns créationnels",
+        "description": "Maîtriser la création d'objets de façon flexible et maintenable.",
+        "emoji": "🏭",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Singleton et Factory Method",
+            "summary": "Singleton : instance unique, thread-safety basique. Factory Method : déléguer la création d'objets via une méthode dédiée.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Implémenter un Singleton",
+            "summary": "Coder un Singleton Java thread-safe (double-checked locking ou enum) et une Factory Method simple.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Builder et Abstract Factory",
+            "summary": "Builder : construction d'objets complexes étape par étape. Abstract Factory : familles d'objets liés.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Memory des créationnels",
+            "summary": "Associer chaque pattern créationnel (Singleton, Factory Method, Builder, Abstract Factory) à sa définition et son cas d'usage.",
+            "gameKind": "memory",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Construire avec un Builder",
+            "summary": "Implémenter un Builder Java pour un objet avec paramètres optionnels multiples (ex: configuration d'un objet Pizza ou Rapport).",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : patterns créationnels",
+            "summary": "Évaluation sur Singleton, Factory Method, Builder, Abstract Factory : reconnaissance et implémentation.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Patterns structurels",
+        "description": "Organiser les relations entre classes et objets pour plus de flexibilité.",
+        "emoji": "🧱",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Adapter et Decorator",
+            "summary": "Adapter : faire collaborer des interfaces incompatibles. Decorator : ajouter des comportements dynamiquement sans héritage.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Adapter une interface legacy",
+            "summary": "Implémenter un Adapter Java pour faire fonctionner une classe existante avec une nouvelle interface attendue.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Facade et Composite",
+            "summary": "Facade : simplifier un sous-système complexe. Composite : traiter des objets individuels et des compositions de façon uniforme.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux : structurels",
+            "summary": "Affirmations chronométrées sur Adapter, Decorator, Facade, Composite (usage correct ou piège classique).",
+            "gameKind": "truefalse",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Décorer un objet dynamiquement",
+            "summary": "Coder un Decorator Java empilable (ex: café avec options lait/sucre) sans modifier la classe de base.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : patterns structurels",
+            "summary": "Questions sur Adapter, Decorator, Facade, Composite : différences et cas d'application.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Patterns comportementaux (1/2)",
+        "description": "Gérer la communication et les responsabilités entre objets.",
+        "emoji": "🔄",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Strategy et Observer",
+            "summary": "Strategy : interchanger des algorithmes à la volée. Observer : notifier plusieurs objets d'un changement d'état.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Appliquer le pattern Strategy",
+            "summary": "Refactoriser une méthode avec if/else multiples en utilisant Strategy pour rendre le comportement interchangeable.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Command et Template Method",
+            "summary": "Command : encapsuler une requête comme objet. Template Method : squelette d'algorithme avec étapes personnalisables.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Anagramme des comportementaux",
+            "summary": "Retrouver les noms de patterns (Strategy, Observer, Command, Template) à partir de leur définition et de lettres mélangées.",
+            "gameKind": "anagram",
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Implémenter un Observer",
+            "summary": "Coder un système d'événements simple en Java avec des listeners notifiés lors d'un changement d'état.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : Strategy, Observer, Command",
+            "summary": "Évaluation sur les 4 patterns comportementaux vus : reconnaissance et petits cas d'implémentation.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Patterns comportementaux (2/2) et bilan final",
+        "description": "Compléter sa boîte à outils et valider ses acquis sur un cas pratique complet.",
+        "emoji": "🎯",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "State et Chain of Responsibility",
+            "summary": "State : changer le comportement d'un objet selon son état interne. Chain of Responsibility : chaîner des gestionnaires de requêtes.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "code",
+            "title": "Modéliser une machine à états",
+            "summary": "Implémenter le pattern State en Java pour gérer les transitions d'un objet (ex: commande avec statuts).",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Debug : repérer l'erreur de pattern",
+            "summary": "Identifier la ligne erronée dans une implémentation Java de Strategy ou State mal appliquée.",
+            "gameKind": "spotbug",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Choisir le bon pattern : synthèse",
+            "summary": "Tableau récapitulatif des patterns vus, critères de choix, pièges courants (sur-ingénierie, mauvais pattern pour le problème).",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Remettre dans l'ordre : refactoring guidé",
+            "summary": "Réordonner les étapes logiques d'un refactoring de code legacy vers un pattern adapté.",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "boss",
+            "title": "Examen final : refactoriser une application",
+            "summary": "Cas pratique complet : analyser un code Java avec plusieurs problèmes de conception et appliquer les patterns appropriés (créationnel, structurel, comportemental) pour le refactoriser.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      }
+    ]
+  }
+}

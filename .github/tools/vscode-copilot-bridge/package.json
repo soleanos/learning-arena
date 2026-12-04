@@ -1,0 +1,18 @@
+{
+  "name": "arena-copilot-bridge",
+  "displayName": "Arena Copilot Bridge",
+  "description": "Pont local sécurisé entre Arena et l'API Language Model de VS Code / GitHub Copilot.",
+  "version": "1.0.0",
+  "publisher": "arena-local",
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.96.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onCommand:arenaCopilotBridge.start", "onCommand:arenaCopilotBridge.stop"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "arenaCopilotBridge.start", "title": "Arena Copilot Bridge: démarrer" },
+      { "command": "arenaCopilotBridge.stop", "title": "Arena Copilot Bridge: arrêter" }
+    ]
+  }
+}

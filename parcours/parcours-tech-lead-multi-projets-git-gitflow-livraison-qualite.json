@@ -1,0 +1,374 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-03T15:02:43.608Z",
+  "brief": {
+    "topic": "Gestion de projets parallèles, branches Git et gitflow pour livrer avec qualité sur une API de tarification centrale, et intégration d'un tech lead dans une équipe existante",
+    "level": "intermediaire",
+    "goal": "Piloter plusieurs projets en parallèle, maîtriser les workflows de branches (gitflow, trunk-based) et les bonnes pratiques de livraison, et réussir son intégration comme tech lead dans une équipe existante",
+    "timePerDay": "30 min",
+    "isTechnical": false,
+    "codeLanguage": null,
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Tech Lead Multi-Projets : Git, Gitflow & Livraison Qualité",
+    "tagline": "Pilotez plusieurs projets, maîtrisez les workflows Git et imposez-vous comme le tech lead que l'équipe attendait.",
+    "description": "Un parcours concret pour apprendre à jongler entre plusieurs projets sans perdre le fil, comprendre les logiques de branches Git (gitflow, trunk-based) sans écrire une ligne de code, sécuriser les livraisons sur une API de tarification critique, et réussir son intégration comme tech lead dans une équipe déjà en place.",
+    "emoji": "🧭",
+    "color": "violet",
+    "skills": [
+      "Prioriser et piloter plusieurs projets simultanément",
+      "Choisir le workflow Git adapté au contexte (gitflow vs trunk-based)",
+      "Sécuriser une livraison sur une API centrale et critique",
+      "Réussir son intégration comme tech lead en moins de 90 jours",
+      "Arbitrer les décisions techniques avec légitimité",
+      "Communiquer efficacement avec une équipe existante"
+    ],
+    "estimatedMinutes": 360,
+    "modules": [
+      {
+        "title": "Piloter plusieurs projets en parallèle",
+        "description": "Poser les bases pour gérer plusieurs chantiers sans se disperser : priorisation, charge de travail, outils de suivi.",
+        "emoji": "🗂️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Le défi du multi-projet",
+            "summary": "Notions de contexte switching, coût caché du changement de tâche, matrice impact/urgence (Eisenhower), notion de charge cognitive et de capacité d'équipe.",
+            "gameKind": null,
+            "content": {
+              "intro": "Trois projets ouverts, douze notifications, une réunion qui déborde sur la suivante... Et si le vrai ennemi du tech lead n'était pas le manque de temps, mais le prix caché de passer d'un sujet à l'autre ? 🎯",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le mythe du multitâche brisé",
+                  "markdown": "Imaginez une matinée typique : vous codez une correction sur l'API de tarification, un message Slack arrive sur le projet B, puis une réunion s'invite pour le projet C.\n\nVotre cerveau a-t-il vraiment traité trois sujets « en même temps » ?\n\n**Non.** Il a juste basculé trois fois. Et chaque bascule a un coût.\n\nDes recherches en psychologie cognitive (notamment les travaux sur le *task switching*) montrent que :\n- Le cerveau ne traite pas deux tâches complexes simultanément.\n- Il alterne rapidement, mais chaque transition consomme du temps et de l'attention.\n- Plus la tâche est complexe, plus la facture est élevée.\n\nLe multitâche n'existe pas vraiment pour les tâches intellectuelles. C'est une **illusion de productivité**.\n\nEn tant que tech lead pilotant plusieurs projets, votre premier défi n'est donc pas d'en faire plus, mais de **limiter les ruptures**. C'est tout l'enjeu de cette leçon."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "Le context switching, ce voleur silencieux",
+                  "markdown": "Le **context switching** (changement de contexte), c'est l'action de quitter mentalement une tâche pour en reprendre une autre.\n\nÀ chaque bascule, trois choses se produisent :\n\n1. **Déchargement** : vous devez « ranger » l'état mental de la tâche A (variables, décisions en cours, prochaines étapes).\n2. **Rechargement** : vous devez reconstruire le contexte de la tâche B (où en était-on ? quelle était la décision précédente ?).\n3. **Réajustement** : il faut quelques minutes pour retrouver le même niveau de concentration qu'avant l'interruption.\n\nCe n'est pas instantané. Des études sur l'attention estiment qu'il faut **plusieurs minutes** pour retrouver sa pleine concentration après une interruption, parfois plus de 20 minutes selon la complexité.\n\nMultipliez ça par le nombre de bascules dans une journée de tech lead qui jongle entre revue de code, réunion produit, question d'un junior et incident en production...\n\nLe **coût caché** n'apparaît jamais sur un planning. Il grignote silencieusement votre capacité réelle, celle qui ne figure sur aucun tableau Jira."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍳",
+                  "title": "Le chef cuisinier qui jongle avec quatre casseroles",
+                  "markdown": "Pensez à un chef qui prépare quatre plats en même temps un soir de rush.\n\n**Scénario A — Le chef organisé** :\nIl prépare chaque plat par étapes groupées. Il coupe tous ses légumes d'un coup, puis lance toutes ses cuissons, puis dresse ses assiettes. Peu de « retours en arrière ».\n\n**Scénario B — Le chef dispersé** :\nIl coupe un oignon pour le plat 1, se souvient qu'il doit remuer la sauce du plat 2, repose son couteau, remue, retourne à l'oignon, oublie où il en était, vérifie le four du plat 3...\n\nLe scénario B n'est pas plus rapide. Il est **plus stressant, plus lent, et plus risqué** (un plat brûlé, un oubli).\n\nVotre équipe de projets, c'est la cuisine. Chaque bascule entre projet A, B et C ressemble au chef qui repose son couteau pour remuer une sauce.\n\n**La leçon du chef** : grouper les tâches similaires et limiter les allers-retours n'est pas de la paresse. C'est de l'intelligence opérationnelle. Un bon tech lead organise ses « fournées » de travail comme un chef organise son plan de travail."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "📊",
+                  "title": "La matrice d'Eisenhower en action",
+                  "markdown": "Face à trois projets qui réclament votre attention, comment trancher ? La **matrice d'Eisenhower** classe les tâches selon deux axes : **urgence** et **importance**.\n\n| | Urgent | Pas urgent |\n|---|---|---|\n| **Important** | 🔥 À faire maintenant | 📅 À planifier |\n| **Pas important** | 🤝 À déléguer | 🗑️ À éliminer ou reporter |\n\n**Exemple concret, tech lead multi-projets :**\n\n- *Urgent + Important* : un bug critique sur l'API de tarification qui bloque un client en production → **traité immédiatement**.\n- *Important + Pas urgent* : revoir l'architecture du projet B avant qu'il ne prenne de l'ampleur → **à planifier** dans votre semaine.\n- *Urgent + Pas important* : répondre à une question simple d'un développeur junior sur une syntaxe → **à déléguer** à un collègue senior disponible.\n- *Ni urgent ni important* : une notification sur un sujet qui n'avance plus → **à ignorer** sans culpabilité.\n\nCette matrice ne résout pas tout, mais elle évite le piège classique : confondre ce qui **crie fort** (urgent) avec ce qui **compte vraiment** (important)."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🧠",
+                  "title": "Votre cerveau a une jauge, pas une baguette magique",
+                  "markdown": "La **charge cognitive** désigne la quantité d'effort mental mobilisée pour traiter une information à un instant donné.\n\nCette charge n'est pas infinie. Elle fonctionne un peu comme la **RAM d'un ordinateur** : au-delà d'un certain seuil, tout ralentit, même les tâches simples.\n\nQuelques effets concrets observés quand la charge cognitive est saturée :\n\n- **Plus d'erreurs** : on oublie une étape, on confond deux dossiers.\n- **Décisions plus lentes** : chaque choix demande plus d'effort qu'en temps normal.\n- **Irritabilité accrue** : le cerveau fatigué régule moins bien les émotions.\n\nC'est pour cela qu'un tech lead qui supervise 5 projets en parallèle n'est pas forcément plus efficace qu'un autre qui en supervise 2 avec la même énergie disponible.\n\n**La notion de capacité d'équipe** suit la même logique, mais à l'échelle collective : une équipe a une quantité de travail absorbable par semaine, pas illimitée. Multiplier les projets simultanés sans ajuster cette capacité, c'est comme vouloir faire rentrer 5 litres dans une bouteille de 2 litres. Le débordement est juste une question de temps."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du « juste une petite pause »",
+                  "markdown": "Voici l'erreur la plus répandue chez les tech leads débutants en pilotage multi-projets :\n\n> « Je vais juste répondre à ce message de 2 minutes avant de reprendre ma tâche. »\n\nCette phrase semble anodine. Elle est en réalité l'un des plus grands pièges du context switching.\n\n**Pourquoi c'est trompeur :**\n\n- Le message prend 2 minutes, oui. Mais le **retour à la concentration initiale** prend bien plus longtemps.\n- Cette « micro-interruption » répétée 15 fois par jour détruit n'importe quel bloc de concentration profonde.\n- Elle donne une **illusion de réactivité** (« je réponds vite ! ») qui masque une vraie perte de productivité globale.\n\n**Autres pièges fréquents à éviter :**\n\n- Accepter tous les projets « urgents » sans vérifier s'ils sont vraiment **importants**.\n- Croire qu'ajouter un projet de plus à l'équipe ne coûte « presque rien » (chaque ajout grignote la capacité disponible).\n- Confondre **être occupé** et **être efficace** : une journée remplie de bascules n'est pas une journée productive.\n\nLa bonne pratique : regrouper les moments de disponibilité (messagerie, questions rapides) dans des créneaux dédiés, plutôt que de les laisser interrompre en continu les tâches complexes."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✅",
+                  "title": "Ce qu'il faut garder en tête",
+                  "markdown": "Le pilotage multi-projets ne se joue pas sur la quantité de travail abattue, mais sur la **qualité de l'attention** préservée.\n\n**Les points clés de cette leçon :**\n\n- Le **context switching** a un coût réel et invisible : chaque bascule entre projets demande du temps pour décharger, recharger et réajuster son attention.\n- Le multitâche sur des tâches complexes est une illusion : le cerveau alterne, il ne traite pas en parallèle.\n- La **matrice d'Eisenhower** (urgent/important) aide à trier objectivement les demandes plutôt que de réagir au bruit.\n- La **charge cognitive** est une ressource limitée, comme une jauge qu'on peut saturer.\n- La **capacité d'équipe** doit être prise en compte avant d'ajouter un nouveau projet, sous peine de surcharge collective.\n\nDans la suite du module, vous allez apprendre à **trier concrètement l'urgent de l'important** à travers un jeu de mise en situation, puis à construire des rituels de pilotage adaptés à cette réalité cognitive."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi le context switching a-t-il un coût caché pour un tech lead ?",
+                  "options": [
+                    "Parce qu'il faut du temps pour décharger une tâche et recharger le contexte de la suivante",
+                    "Parce que changer de projet est interdit par les méthodes agiles",
+                    "Parce que cela use le matériel informatique utilisé"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Chaque bascule entre tâches mobilise du temps mental pour « ranger » le contexte précédent et reconstruire le nouveau, ce qui ralentit la reprise effective du travail."
+                },
+                {
+                  "question": "Une tâche « urgente mais peu importante » selon la matrice d'Eisenhower devrait plutôt être :",
+                  "options": [
+                    "Traitée immédiatement en priorité absolue",
+                    "Déléguée à quelqu'un d'autre si possible",
+                    "Totalement ignorée sans aucune action"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La matrice d'Eisenhower recommande de déléguer les tâches urgentes mais peu importantes, pour réserver son attention personnelle aux sujets réellement importants."
+                }
+              ],
+              "keyTakeaways": [
+                "Le multitâche sur des tâches complexes est une illusion : le cerveau alterne, il ne traite pas en parallèle.",
+                "Chaque changement de contexte a un coût caché en temps et en concentration, appelé context switching.",
+                "La matrice d'Eisenhower (urgent/important) permet de trier objectivement les sollicitations plutôt que de réagir au bruit.",
+                "La charge cognitive individuelle et la capacité d'équipe sont des ressources limitées, à surveiller avant d'ajouter de nouveaux projets."
+              ],
+              "mnemonic": "« Pas de magie, juste de la jauge » : votre attention est une jauge qui se vide à chaque bascule, pas une baguette magique qui multiplie le temps."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Trier l'urgent de l'important",
+            "summary": "Classer des tâches types (bug critique sur l'API de tarification, demande client, dette technique, réunion) selon la matrice impact/urgence.",
+            "gameKind": "categorize",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Outils et rituels de pilotage",
+            "summary": "Roadmap partagée, tableau Kanban multi-projets, limites de travail en cours (WIP limits), points de synchronisation hebdomadaires, gestion des dépendances entre projets.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "Vocabulaire du pilotage de projets",
+            "summary": "Définitions : backlog, WIP limit, dépendance bloquante, roadmap, sprint, rituel de synchronisation, charge versus capacité.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "La chronologie d'une livraison maîtrisée",
+            "summary": "Remettre dans l'ordre les étapes d'un cycle de livraison multi-projets : cadrage, priorisation, développement, revue, validation, mise en production, suivi post-livraison.",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : les fondamentaux du multi-projet",
+            "summary": "Évaluer la compréhension de la priorisation, des rituels de pilotage et des risques du multi-tâche sur plusieurs projets.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Maîtriser les workflows Git",
+        "description": "Comprendre, sans coder, la logique des branches Git, le modèle gitflow et l'alternative trunk-based pour choisir la bonne stratégie selon le contexte.",
+        "emoji": "🌳",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les branches Git, concepts de base",
+            "summary": "Notions de commit, branche, merge, conflit de fusion, historique linéaire versus parallèle, pourquoi isoler le travail en cours dans une branche.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imaginez trois cuisiniers qui préparent le même plat dans la même cuisine, en même temps, sans se marcher sur les pieds ni se voler les ingrédients. C'est exactement le défi que Git résout avec ses branches. Prêt·e à comprendre la mécanique sans écrire une seule ligne de code ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le problème que personne n'ose avouer",
+                  "markdown": "Sur un projet comme une **API de tarification centrale**, plusieurs personnes travaillent en même temps :\n\n- Une développeuse corrige un bug sur le calcul de TVA.\n- Un autre ajoute une nouvelle règle de remise.\n- Vous, en tant que tech lead, préparez une évolution majeure.\n\n**Sans outil adapté**, tout ce monde modifierait le même fichier, au même moment, dans le même dossier. Résultat : écrasements de code, bugs fantômes, nuits blanches avant une mise en production.\n\nGit a été inventé pour une raison simple : permettre à plusieurs personnes de **travailler en parallèle sans se détruire mutuellement le travail**. Et la pièce maîtresse de ce système, c'est la **branche**.\n\nAvant de parler de gitflow ou de trunk-based (ce sera pour les prochaines étapes), il faut maîtriser trois notions : le **commit**, la **branche**, et le **merge**. Sans ces fondations, impossible de choisir une stratégie de livraison en connaissance de cause.\n\nC'est parti, on démonte la boîte noire. 🔧"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📦",
+                  "title": "Commit, branche, merge : le trio fondateur",
+                  "markdown": "Trois mots à maîtriser absolument, car toute la suite du module repose sur eux.\n\n| Notion | Définition simple | Analogie rapide |\n|---|---|---|\n| **Commit** | Une photo instantanée du code à un moment donné, avec un message expliquant le changement | Une sauvegarde nommée dans un jeu vidéo |\n| **Branche** | Une ligne de travail indépendante, qui part d'un commit et évolue à part | Un embranchement sur une route principale |\n| **Merge** | La fusion de deux branches en une seule, en réunissant leurs changements | Deux routes qui se rejoignent à un carrefour |\n\nConcrètement :\n\n1. On part toujours d'une **branche principale** (souvent appelée `main`), qui représente la version de référence du code.\n2. Pour développer une fonctionnalité sans perturber cette référence, on crée une **nouvelle branche**.\n3. On y empile des **commits** : chaque petite avancée est enregistrée.\n4. Une fois le travail terminé et validé, on **merge** la branche dans `main`.\n\nL'**historique** du projet garde la trace de tout : qui a fait quoi, quand, et pourquoi. C'est votre filet de sécurité en cas de problème sur l'API de tarification."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🛣️",
+                  "title": "Des routes parallèles qui se rejoignent",
+                  "markdown": "Pensez à une **carte routière**.\n\nLa **branche principale** (`main`), c'est l'autoroute : stable, surveillée, c'est elle qui mène en production.\n\nQuand quelqu'un veut tester une nouvelle règle de remise sans risquer de bloquer la circulation sur l'autoroute, il **sort sur une bretelle** : c'est sa propre branche. Il peut rouler à son rythme, faire des arrêts (commits), revenir en arrière si besoin, sans jamais gêner les autres conducteurs.\n\nUne fois sa route terminée, bien testée, il doit **réintégrer l'autoroute** : c'est le merge. Et c'est là que deux situations peuvent arriver :\n\n- **Fusion simple** : sa bretelle rejoint l'autoroute sans encombre, tout le monde continue de rouler.\n- **Conflit de fusion** : un autre conducteur a modifié exactement le même tronçon de route pendant son absence. Git ne sait pas qui a raison, et demande à un humain d'arbitrer.\n\nC'est exactement ce qu'on appelle un **conflit de fusion** : deux personnes ont touché la même ligne de code, et Git refuse de choisir à votre place. Il attend votre décision.\n\nPlus il y a de bretelles qui restent ouvertes longtemps sans jamais rejoindre l'autoroute, plus le risque de bouchon (conflit massif) augmente."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🧮",
+                  "title": "Un conflit concret sur l'API de tarification",
+                  "markdown": "Illustrons avec un cas réel sur une API de tarification.\n\n**Contexte :**\n- Léa crée une branche `fix-tva` pour corriger un taux de TVA erroné, ligne 42 du fichier de calcul.\n- Au même moment, Marc crée une branche `feature-remise` pour ajouter une remise fidélité, et modifie lui aussi la ligne 42 (il ajoute une condition juste avant).\n\n**Déroulé :**\n\n1. Léa termine, merge `fix-tva` dans `main`. Aucun souci, elle est la première.\n2. Marc termine ensuite et tente de merger `feature-remise`. Git détecte que la **ligne 42 a été modifiée des deux côtés depuis le point de départ commun**.\n3. Git affiche un **conflit de fusion** : il montre les deux versions de la ligne et demande à Marc de choisir (garder l'un, garder l'autre, ou fusionner les deux intelligemment).\n4. Marc relit le code, comprend les deux intentions, réécrit la ligne pour satisfaire la correction de TVA **et** la nouvelle remise, puis valide la fusion.\n\n**Le point clé** : ce conflit n'est pas un bug Git, c'est une **alerte légitime**. Sans elle, la correction de Léa aurait pu disparaître silencieusement, et l'API aurait facturé un taux de TVA faux en production. Le conflit, c'est un garde-fou, pas une punition."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : travailler à plusieurs sur la branche principale",
+                  "markdown": "L'erreur classique, surtout dans une équipe qui débute ou qui est pressée par les délais : **tout le monde code directement sur `main`**.\n\nPourquoi c'est tentant ? Pas besoin de créer de branche, pas de merge à gérer, ça va plus vite... sur le court terme.\n\nPourquoi c'est dangereux sur une **API de tarification centrale** ?\n\n- Un commit mal testé part immédiatement en production, car `main` est souvent reliée au déploiement.\n- Impossible de **revenir en arrière proprement** si plusieurs changements non liés sont mélangés dans les mêmes commits.\n- Les conflits arrivent en continu, de façon désordonnée, car personne n'isole son travail.\n- Le **client qui dépend de l'API** peut recevoir des prix erronés pendant que vous cherchez quel commit a cassé quoi.\n\n**La bonne pratique** : même pour une correction de deux minutes, créer une branche dédiée. Cela coûte dix secondes, et cela offre :\n\n- Un espace pour **tester avant de fusionner**.\n- Une **revue de code** possible avant impact sur la production.\n- Un historique **lisible**, où chaque branche raconte une intention claire.\n\nRetenez cette règle simple : si ça touche l'API de tarification, ça passe par une branche. Sans exception."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🗂️",
+                  "title": "Ce qu'il faut retenir avant d'attaquer gitflow",
+                  "markdown": "Vous avez maintenant les briques de base pour comprendre toute stratégie de branches, y compris gitflow et trunk-based dans les prochaines leçons.\n\n**Les trois piliers :**\n\n- **Commit** = une sauvegarde horodatée et commentée d'un état du code.\n- **Branche** = une ligne de travail isolée, qui permet d'avancer sans perturber les autres.\n- **Merge** = la réunion de deux branches, avec parfois un **conflit de fusion** à arbitrer manuellement.\n\n**Historique linéaire vs parallèle :**\n\n- Un historique **linéaire** avance commit après commit, sans embranchement : simple à lire, mais rigide.\n- Un historique **parallèle** (avec branches) permet plusieurs travaux simultanés, au prix d'une gestion plus fine des fusions.\n\n**Pourquoi isoler son travail dans une branche ?**\n\n1. Protéger la branche principale, souvent liée à la production.\n2. Permettre les tests et les revues avant impact réel.\n3. Garder un historique clair, où chaque branche = une intention.\n4. Limiter les dégâts si quelque chose tourne mal.\n\nLa prochaine étape plonge dans **gitflow**, un modèle structuré qui organise ces branches selon des règles précises. Vous êtes prêt·e."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que représente un conflit de fusion (merge) sur Git ?",
+                  "options": [
+                    "Un bug grave qui empêche Git de fonctionner",
+                    "Une alerte légitime quand deux branches ont modifié la même portion de code",
+                    "Une erreur qui supprime automatiquement l'un des deux changements"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le conflit de fusion n'est pas un bug : c'est Git qui signale honnêtement qu'il ne peut pas choisir seul entre deux modifications contradictoires. C'est à l'humain de trancher."
+                },
+                {
+                  "question": "Pourquoi isoler son travail dans une branche dédiée, surtout sur une API critique ?",
+                  "options": [
+                    "Pour aller plus vite et éviter de créer trop de fichiers",
+                    "Pour pouvoir tester et faire relire le code avant qu'il n'impacte la production",
+                    "Parce que Git exige une branche par personne, sans exception technique"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Isoler le travail dans une branche permet de tester, de faire relire le code, et de protéger la branche principale souvent reliée au déploiement en production. C'est une question de sécurité, pas d'obligation technique rigide."
+                }
+              ],
+              "keyTakeaways": [
+                "Un commit est une sauvegarde horodatée et commentée d'un état du code.",
+                "Une branche isole un travail en cours pour ne pas perturber les autres développeurs ni la production.",
+                "Un merge réunit deux branches, et peut provoquer un conflit de fusion quand les mêmes lignes ont été modifiées des deux côtés.",
+                "Un conflit de fusion est un garde-fou utile, pas un dysfonctionnement à craindre.",
+                "Sur une API critique, travailler directement sur la branche principale est un risque majeur à éviter systématiquement."
+              ],
+              "mnemonic": "CBM comme 'Cuisiniers Bien Managés' : Commit (la photo du plat), Branche (le plan de travail perso), Merge (le service en salle où tout se réunit sans se renverser dessus)."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Gitflow en détail",
+            "summary": "Les branches main, develop, feature, release et hotfix du modèle gitflow, leur rôle respectif, le cycle de vie d'une fonctionnalité de la création à la mise en production.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Associer branche et usage",
+            "summary": "Associer chaque type de branche gitflow (feature, release, hotfix, develop, main) à sa définition et à son cas d'usage typique.",
+            "gameKind": "memory",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Trunk-based development, l'autre stratégie",
+            "summary": "Principe du tronc unique, intégration continue fréquente, feature flags comme alternative aux branches longues, comparaison des avantages/inconvénients gitflow versus trunk-based selon la taille d'équipe et la criticité du produit.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux sur les bonnes pratiques Git",
+            "summary": "Affirmations chronométrées sur les bonnes pratiques de branches : nommage, durée de vie d'une feature branch, fréquence de merge, revue de code avant fusion.",
+            "gameKind": "truefalse",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : gitflow et trunk-based",
+            "summary": "Vérifier la capacité à distinguer les deux workflows et à choisir celui adapté à un contexte donné.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Livrer avec qualité sur une API de tarification centrale",
+        "description": "Sécuriser les mises en production d'une API critique, utilisée par de nombreux services, où la moindre erreur a un impact direct sur le métier.",
+        "emoji": "🛡️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les enjeux d'une API centrale",
+            "summary": "Notion de criticité métier, rétrocompatibilité des contrats d'API, versioning (v1/v2), impact d'une régression sur les services consommateurs de l'API de tarification.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Repérer l'étape à risque",
+            "summary": "Identifier, dans une procédure de livraison décrite étape par étape, l'action manquante ou erronée qui met en danger la qualité (ex. absence de tests de non-régression avant la mise en production).",
+            "gameKind": "spotbug",
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Stratégies de déploiement sécurisé",
+            "summary": "Feature flags, déploiement canary, rollback rapide, tests de non-régression automatisés, environnement de pré-production, plan de retour arrière.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "Vocabulaire de la livraison sécurisée",
+            "summary": "Définitions : CI/CD, feature flag, canary release, rollback, SLA, test de non-régression, versioning sémantique.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "Compléter la procédure de release",
+            "summary": "Texte à trous reconstituant les étapes clés d'une procédure de mise en production sécurisée sur une API critique.",
+            "gameKind": "fillblank",
+            "content": null
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : livrer sans casser l'API",
+            "summary": "Évaluer la maîtrise des stratégies de déploiement sécurisé et des risques propres à une API centrale.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      },
+      {
+        "title": "Réussir son intégration comme tech lead",
+        "description": "Entrer dans une équipe déjà constituée, gagner sa légitimité technique et humaine, et poser les bases d'un leadership durable.",
+        "emoji": "🤝",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les 30 premiers jours d'un tech lead",
+            "summary": "Phase d'écoute et d'observation, cartographie de l'équipe et de l'architecture existante, identification des irritants, premiers quick wins sans bousculer les habitudes.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "lesson",
+            "title": "Asseoir sa légitimité",
+            "summary": "Légitimité technique (comprendre le code et les choix d'architecture existants) versus légitimité relationnelle (écoute, respect, transparence), posture de mentorat plutôt que d'autorité imposée.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "À faire ou à éviter en intégration",
+            "summary": "Trier des comportements d'un nouveau tech lead en deux catégories : favorise l'intégration (écouter avant de réformer, valoriser les acquis de l'équipe) ou nuit à l'intégration (tout remettre en cause immédiatement, imposer ses outils sans discussion).",
+            "gameKind": "categorize",
+            "content": null
+          },
+          {
+            "type": "flashcards",
+            "title": "La posture du tech lead",
+            "summary": "Définitions : délégation, mentorat, arbitrage technique, feedback constructif, dette technique, vision produit partagée.",
+            "gameKind": null,
+            "content": null
+          },
+          {
+            "type": "game",
+            "title": "La chronologie d'une intégration réussie",
+            "summary": "Remettre dans l'ordre les étapes d'une intégration de tech lead : observation, rencontres individuelles, diagnostic technique, premiers quick wins, proposition de vision à moyen terme.",
+            "gameKind": "order",
+            "content": null
+          },
+          {
+            "type": "boss",
+            "title": "Examen final : tech lead en situation",
+            "summary": "Mise en situation globale combinant pilotage multi-projets, choix de workflow Git adapté et décisions d'intégration dans une équipe existante autour de l'API de tarification.",
+            "gameKind": null,
+            "content": null
+          }
+        ]
+      }
+    ]
+  }
+}
