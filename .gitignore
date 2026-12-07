@@ -6,6 +6,7 @@ coverage/
 *.vsix
 next-env.d.ts
 apps/web/public/monaco/
+apps/pocket/public/data/
 dist/
 
 # Secrets / config locale (garder .env.example)

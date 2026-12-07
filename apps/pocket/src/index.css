@@ -1,0 +1,69 @@
+@import "../../web/src/app/globals.css";
+
+@source "./";
+@source "../../web/src/components/steps";
+@source "../../web/src/components/companions";
+@source "../../web/src/components/ui";
+@source "../../web/src/components/Markdown.tsx";
+@source "../../web/src/components/Mascot.tsx";
+@source "../../web/src/components/Aurora.tsx";
+@source "../../../packages/domain/src/theme.ts";
+
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Ergonomie tactile mobile */
+@media (pointer: coarse) {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-success,
+  .btn-ghost {
+    min-height: 44px;
+  }
+}
+
+/* Empêche les tableaux et blocs de code Markdown de provoquer un défilement horizontal sur téléphone */
+.md {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .md table {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Évite le retour à la ligne et la troncature des contrôles de navigation d'une leçon sur petit écran */
+@media (max-width: 480px) {
+  .pocket-lesson-scope > div > div:last-child {
+    gap: 0.5rem;
+  }
+  .pocket-lesson-scope > div > div:last-child > span {
+    white-space: nowrap;
+    font-size: 0.75rem;
+  }
+  .pocket-lesson-scope > div > div:last-child > button {
+    padding-inline: 0.75rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+}
+
+/* Affiche les 4 stades du compagnon en grille 2x2 sur téléphone pour ne pas tronquer les noms */
+@media (max-width: 639px) {
+  .pocket-evo-scope ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .pocket-evo-scope ol p.truncate {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}

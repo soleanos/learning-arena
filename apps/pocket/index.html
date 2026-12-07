@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr" data-theme="verdo">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Arena Pocket — Tes parcours d'apprentissage hors-ligne sur mobile : leçons, quiz, flashcards et mini-jeux." />
+    <meta name="theme-color" content="#f2f6f4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Arena" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Arena Pocket — Apprendre partout, même hors-ligne</title>
+    <script>
+      (function () {
+        try {
+          var metaColors = {
+            academy: "#05050f",
+            synthwave: "#0a0518",
+            aurora: "#031014",
+            abysse: "#040b18",
+            braise: "#140806",
+            onyx: "#09090b",
+            matrix: "#030b05",
+            verdo: "#f2f6f4",
+            sky: "#f2f6fb",
+            horizon: "#f5f4f8",
+            sakura: "#fbf5f7"
+          };
+          var raw = localStorage.getItem("arena_pocket_v1");
+          var parsedTheme = raw ? JSON.parse(raw).preferences && JSON.parse(raw).preferences.theme : null;
+          var theme = parsedTheme || localStorage.getItem("arena_theme") || "verdo";
+          if (metaColors[theme]) {
+            document.documentElement.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", metaColors[theme]);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh font-sans">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
