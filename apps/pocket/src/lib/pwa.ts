@@ -11,6 +11,7 @@ export interface PwaStatus {
   updateAvailable: boolean;
   isStandalone: boolean;
   isIos: boolean;
+  isAndroid: boolean;
   canPromptInstall: boolean;
   promptInstall: () => Promise<boolean>;
   applyUpdate: () => void;
@@ -31,12 +32,18 @@ function detectIos(): boolean {
   return /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
 }
 
+function detectAndroid(): boolean {
+  if (typeof window === "undefined") return false;
+  return /android/i.test(window.navigator.userAgent);
+}
+
 export function usePwa(): PwaStatus {
   const [online, setOnline] = useState(() => (typeof navigator !== "undefined" ? navigator.onLine : true));
   const [offlineReady, setOfflineReady] = useState(false);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [isStandalone, setIsStandalone] = useState(detectStandalone);
   const [isIos] = useState(detectIos);
+  const [isAndroid] = useState(detectAndroid);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const registrationRef = useRef<ServiceWorkerRegistration | null>(null);
   const manualReloadRef = useRef(false);
@@ -169,6 +176,7 @@ export function usePwa(): PwaStatus {
     updateAvailable,
     isStandalone,
     isIos,
+    isAndroid,
     canPromptInstall: installPrompt !== null && !isStandalone,
     promptInstall,
     applyUpdate,

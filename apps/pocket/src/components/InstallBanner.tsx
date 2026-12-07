@@ -1,4 +1,4 @@
-import { Download, PlusSquare, Share, Smartphone, X } from "lucide-react";
+import { Download, MoreVertical, PlusSquare, Share, Smartphone, X } from "lucide-react";
 import { useState } from "react";
 import { usePocket } from "@pocket/lib/providers-bridge";
 
@@ -15,7 +15,7 @@ export function InstallBanner() {
   });
 
   if (dismissed || pwa.isStandalone) return null;
-  if (!pwa.canPromptInstall && !pwa.isIos) return null;
+  if (!pwa.canPromptInstall && !pwa.isIos && !pwa.isAndroid) return null;
 
   function dismiss() {
     setDismissed(true);
@@ -60,7 +60,7 @@ export function InstallBanner() {
                 <Download size={16} /> Installer sur mon téléphone
               </button>
             </>
-          ) : (
+          ) : pwa.isIos ? (
             <div className="mt-1 space-y-2 text-sm text-white/65">
               <p>Ajoute Arena à ton écran d&apos;accueil pour un accès direct 100 % hors-ligne sur iPhone/iPad :</p>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/85">
@@ -71,6 +71,21 @@ export function InstallBanner() {
                   2. <PlusSquare size={13} className="text-emerald-300" /> Sur l&apos;écran d&apos;accueil
                 </span>
               </div>
+            </div>
+          ) : (
+            <div className="mt-1 space-y-2 text-sm text-white/65">
+              <p>Ajoute Arena à ton écran d&apos;accueil Android pour un accès direct 100 % hors-ligne :</p>
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-white/85">
+                <span className="chip border-white/15 bg-white/5">
+                  1. Ouvre le menu <MoreVertical size={13} className="text-sky-300" /> de Chrome
+                </span>
+                <span className="chip border-white/15 bg-white/5">
+                  2. <PlusSquare size={13} className="text-emerald-300" /> Ajouter à l&apos;écran d&apos;accueil → Installer
+                </span>
+              </div>
+              <p className="text-xs text-white/50">
+                Astuce : ouvre bien cette page dans Google Chrome directement (pas depuis un navigateur intégré).
+              </p>
             </div>
           )}
         </div>

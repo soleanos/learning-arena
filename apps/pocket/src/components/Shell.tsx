@@ -75,8 +75,13 @@ export function Shell({ route, children }: { route: PocketRoute; children: React
                 </span>
               ) : (
                 pwa.offlineReady && (
-                  <span className="chip hidden border-emerald-400/30 bg-emerald-500/10 text-emerald-200 sm:inline-flex" title="Parcours enregistrés sur cet appareil">
-                    <CheckCircle2 size={12} /> Prêt hors-ligne
+                  <span
+                    className="chip inline-flex border-emerald-400/30 bg-emerald-500/10 text-emerald-200"
+                    aria-label="Parcours en cache hors-ligne"
+                    title="Parcours enregistrés sur cet appareil (mode hors-ligne prêt)"
+                  >
+                    <CheckCircle2 size={12} />
+                    <span className="hidden sm:inline">Prêt hors-ligne</span>
                   </span>
                 )
               )}

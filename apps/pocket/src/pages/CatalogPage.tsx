@@ -152,8 +152,19 @@ export function CatalogPage() {
             <Mascot size={92} float className="shrink-0" />
             <div className="min-w-0 flex-1">
               <span className="chip border-emerald-400/30 bg-emerald-500/10 text-emerald-200">
-                {pwa.online ? <Sparkles size={12} /> : <WifiOff size={12} />}
-                {pwa.online ? "Parcours publiés · 100 % autonomes" : "Mode hors-ligne actif"}
+                {!pwa.online ? (
+                  <>
+                    <WifiOff size={12} /> Mode hors-ligne actif
+                  </>
+                ) : pwa.offlineReady ? (
+                  <>
+                    <CheckCircle2 size={12} /> Prêt hors-ligne · Parcours en mémoire
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={12} /> Parcours publiés · 100 % autonomes
+                  </>
+                )}
               </span>
               <h1 className="mt-2.5 font-display text-2xl leading-tight font-bold sm:text-3xl">
                 Apprends partout, <span className="text-gradient">sans réseau</span>.
