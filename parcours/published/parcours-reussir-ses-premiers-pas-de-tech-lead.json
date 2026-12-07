@@ -1,0 +1,1865 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-07T20:59:27.119Z",
+  "published": {
+    "slug": "reussir-ses-premiers-pas-de-tech-lead",
+    "authorName": null,
+    "authorAvatar": null,
+    "publishedAt": "2026-12-07T20:55:26.194Z"
+  },
+  "brief": {
+    "topic": "bien s'integrer dans une équipe en tant que tech lead",
+    "level": "debutant",
+    "goal": "réussir son intégration et ses débuts de tech lead",
+    "timePerDay": "30 minutes",
+    "isTechnical": false,
+    "codeLanguage": null,
+    "codeExercises": "editor",
+    "language": "français",
+    "interests": "management, écoute, intégration d'équipe"
+  },
+  "plan": {
+    "title": "Réussir ses premiers pas de Tech Lead",
+    "tagline": "Prends ta place avec humilité, gagne la confiance de ton équipe et guide la technique sans rien imposer.",
+    "description": "Devenir tech lead ne consiste pas à donner des ordres, mais à créer les conditions pour que chacun donne le meilleur de lui-même. Ce parcours pratique te donne les clés pour réussir tes 90 premiers jours, observer avec bienveillance et poser une autorité naturelle et respectueuse.",
+    "emoji": "🧭",
+    "color": "emerald",
+    "skills": [
+      "Clarifier la posture et les attentes réelles du rôle de tech lead",
+      "Mener des entretiens d'intégration individuels centrés sur l'écoute",
+      "Faciliter les décisions techniques collectives sans écraser le débat",
+      "Cartographier les forces, les irritants et la dette technique d'une équipe",
+      "Construire une relation de confiance solide avec le Product Owner et le management"
+    ],
+    "estimatedMinutes": 150,
+    "modules": [
+      {
+        "title": "Observer et comprendre avant d'agir",
+        "description": "Découvre la bonne posture pour tes deux premières semaines : écouter, observer l'existant sans critiquer et cerner les attentes de chacun.",
+        "emoji": "👂",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "La posture du nouveau Tech Lead",
+            "summary": "Différence entre lead tech et chef directif, piège du héros qui veut tout réparer tout de suite, principe du silence observateur et humilité technique.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu viens de prendre tes nouvelles fonctions de tech lead, et une petite voix te souffle peut-être : « Il faut que je montre immédiatement ce que je vaux ». Respire un grand coup : ta meilleure arme pour réussir, c'est exactement l'inverse.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "L'envie de briller dès le premier matin",
+                  "markdown": "Quand on arrive sur un nouveau poste à responsabilités, le premier réflexe est souvent de vouloir **prouver sa valeur**.\n\nOn ouvre le projet, on regarde le code ou l'organisation, et on repère tout de suite ce qui ne va pas :\n* Des outils qui semblent dépassés.\n* Des méthodes de travail qui paraissent lentes.\n* Des raccourcis techniques qui font grincer des dents.\n\nLa tentation est immense de dire : *« On va tout réécrire proprement, faites-moi confiance ! »*\n\nPourtant, agir ainsi est le moyen le plus rapide de braquer tout le monde. Tes collègues sont là depuis des mois ou des années. Ce que tu vois comme un défaut est souvent le résultat de compromis bien réels qu'il te faut d'abord comprendre."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧭",
+                  "title": "Tech lead n'est pas « petit chef »",
+                  "markdown": "Le rôle de **tech lead** est souvent mal compris. Il ne s'agit pas de devenir un chef autoritaire qui distribue les bons et les mauvais points.\n\nVoici ce qui change concrètement :\n\n| Le chef directif | Le tech lead facilitateur |\n| :--- | :--- |\n| Impose ses choix techniques | Fait émerger les meilleures idées du groupe |\n| Veut avoir réponse à tout | Pose les bonnes questions pour faire réfléchir |\n| Mesure son impact au contrôle | Mesure son impact à l'autonomie de l'équipe |\n\nTon rôle n'est pas d'être la personne la plus intelligente de la pièce, mais celle qui permet à toute la pièce de réfléchir ensemble plus efficacement."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🏡",
+                  "title": "L'invité dans une maison de famille",
+                  "markdown": "Imagine que tu sois invité à passer le week-end dans une vieille maison de famille.\n\nDans le couloir, une porte grince affreusement et une cale en bois bloque un placard. Si tu arrives le premier matin avec ta boîte à outils pour raboter la porte et jeter la cale sans rien demander, tu risques une mauvaise surprise.\n\nPeut-être que cette cale empêche une fuite d'eau invisible derrière le mur, et que la porte grince exprès pour prévenir quand le chien essaie d'entrer.\n\nUne équipe, c'est exactement pareil. Avant de toucher à quoi que ce soit, **comprends pourquoi les choses ont été faites ainsi**. Rien n'a été codé par pur plaisir de mal faire : il y avait des délais, des urgences ou des contraintes passées."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du héros solitaire",
+                  "markdown": "Le plus grand danger de tes débuts s'appelle le **syndrome du super-héros**.\n\nC'est cette tentation de s'enfermer le soir pour corriger tout seul les bugs ou refaire l'architecture sans prévenir. Même si ton intention est bonne, le message envoyé à l'équipe est terrible :\n* Tu leur dis sans le vouloir : *« Vous n'êtes pas assez bons, je m'en occupe »*.\n* Tu t'épuises dès les premières semaines.\n* Tu crées une dépendance envers toi au lieu de renforcer le collectif.\n\nUn bon lead ne résout pas les problèmes à la place des autres : il donne les moyens aux autres de les résoudre ensemble."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "👂",
+                  "title": "L'art du silence observateur",
+                  "markdown": "Pendant tes premières semaines, adopte ce que l'on appelle le **silence observateur**. Cela demande une vraie dose d'humilité technique.\n\nConcrètement, comment faire ?\n1. **Écoute deux fois plus que tu ne parles** : dans les réunions, note tes idées sur un carnet au lieu de les lancer tout de suite.\n2. **Pose des questions de curiosité, jamais de jugement** : remplace *« Pourquoi vous avez fait ça ? »* par *« Peux-tu me raconter le contexte dans lequel cette décision a été prise ? »*.\n3. **Repère les forces avant les faiblesses** : félicite ce qui fonctionne bien avant de vouloir changer ce qui coince.\n\nEn faisant cela, tu montres du respect pour le travail déjà accompli. C'est ce respect qui te donnera la légitimité pour proposer des changements plus tard."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🌱",
+                  "title": "Ce qu'il faut garder en tête",
+                  "markdown": "Pour réussir ton atterrissage, garde ces repères simples :\n\n* **Observe d'abord** : les 15 premiers jours servent à comprendre, pas à réformer.\n* **Reste humble** : le code existant a une histoire, découvre-la avant de juger.\n* **Sois un guide, pas un juge** : ta mission est de faire grandir l'équipe, pas de prouver ta supériorité technique.\n\nEn prenant le temps de comprendre avant d'agir, tu transformes la méfiance naturelle d'une équipe en une solide alliance."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Tu remarques dès ton 3e jour un bout de code très mal conçu dans le projet. Quelle est la meilleure attitude ?",
+                  "options": [
+                    "Le corriger immédiatement le soir même pour montrer l'exemple à l'équipe.",
+                    "Demander calmement à un collègue quel était le contexte ou l'urgence au moment où ce code a été écrit.",
+                    "Expliquer en réunion du matin que ce code est inacceptable et qu'il faut tout refaire."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Poser des questions sur le contexte montre du respect pour l'histoire du projet et évite de juger sans savoir quelles contraintes existaient à l'époque."
+                },
+                {
+                  "question": "Quelle est la différence fondamentale entre un chef directif et un tech lead facilitateur ?",
+                  "options": [
+                    "Le tech lead prend toutes les décisions seul pour aller plus vite.",
+                    "Le tech lead aide l'équipe à trouver les solutions au lieu d'imposer les siennes.",
+                    "Le tech lead ne s'occupe plus du tout de technique et fait uniquement de l'administration."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le tech lead met son expertise au service du groupe pour faire émerger de bonnes décisions collectives, sans chercher à imposer ses vues de force."
+                }
+              ],
+              "keyTakeaways": [
+                "Le rôle du tech lead est de guider et faciliter, pas d'ordonner ni de tout contrôler.",
+                "Le piège du héros consiste à vouloir tout réparer seul en écrasant l'équipe sans s'en rendre compte.",
+                "Avant de critiquer un choix technique, il faut toujours chercher à comprendre les contraintes qui l'ont motivé.",
+                "Tes premières semaines doivent être consacrées à l'écoute, à la curiosité bienveillante et à l'observation."
+              ],
+              "mnemonic": "La règle des 3C pour démarrer : Comprendre avant de Critiquer pour mieux Construire."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Identifier les bonnes réflexions d'arrivée",
+            "summary": "Distinguer les attitudes constructives des maladresses courantes lors des premiers jours d'arrivée dans une équipe technique.",
+            "gameKind": "categorize",
+            "content": {
+              "intro": "Prendre ses marques demande du doigté : voyons ensemble si tu repères les bons réflexes pour réussir ton arrivée.",
+              "game": {
+                "kind": "categorize",
+                "prompt": "Classe chaque comportement selon qu'il renforce la confiance ou risque de braquer l'équipe dès tes débuts.",
+                "categories": [
+                  {
+                    "id": "constructif",
+                    "label": "Postures constructives",
+                    "emoji": "🌱"
+                  },
+                  {
+                    "id": "maladresse",
+                    "label": "Maladresses d'arrivée",
+                    "emoji": "⚠️"
+                  }
+                ],
+                "items": [
+                  {
+                    "text": "Demander à l'équipe l'histoire et le contexte d'un choix technique discutable",
+                    "categoryId": "constructif",
+                    "explanation": "Comprendre les contraintes passées évite de juger trop vite les décisions d'hier."
+                  },
+                  {
+                    "text": "Proposer dès la première semaine de réécrire entièrement toute l'application",
+                    "categoryId": "maladresse",
+                    "explanation": "Vouloir tout balayer d'entrée braque les personnes qui ont bâti ce projet."
+                  },
+                  {
+                    "text": "Noter ses idées d'amélioration sur un carnet pour plus tard",
+                    "categoryId": "constructif",
+                    "explanation": "Prendre des notes permet d'observer calmement avant de proposer des changements pertinents."
+                  },
+                  {
+                    "text": "Corriger seul les bugs en soirée pour soulager l'équipe rapidement",
+                    "categoryId": "maladresse",
+                    "explanation": "Jouer les héros solitaires infantilise l'équipe et t'isole du reste du groupe."
+                  },
+                  {
+                    "text": "Mettre en valeur ce qui fonctionne déjà très bien dans l'équipe",
+                    "categoryId": "constructif",
+                    "explanation": "Reconnaître le travail déjà accompli pose immédiatement une relation de respect mutuel."
+                  },
+                  {
+                    "text": "Expliquer d'emblée à chacun la méthode idéale pour bien travailler",
+                    "categoryId": "maladresse",
+                    "explanation": "Donner des leçons dès le départ sans écouter le terrain crée un rejet immédiat."
+                  },
+                  {
+                    "text": "Poser des questions ouvertes en réunion au lieu d'imposer son avis",
+                    "categoryId": "constructif",
+                    "explanation": "Faire réfléchir le groupe aide à faire émerger de meilleures solutions ensemble."
+                  },
+                  {
+                    "text": "Critiquer publiquement un vieux raccourci de code devant toute l'équipe",
+                    "categoryId": "maladresse",
+                    "explanation": "Pointer du doigt une faiblesse sans en connaître la cause blesse inutilement tes collègues."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Cartographier l'écosystème de l'équipe",
+            "summary": "Identifier les rôles clés (PO, QA, dev juniors et seniors), repérer les rituels en place et observer la dynamique de groupe sans intervenir brutalement.",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand on arrive dans une nouvelle équipe, on a souvent envie d'ouvrir le capot et de regarder le code. Pourtant, le moteur le plus complexe et précieux d'un projet, ce sont les personnes qui travaillent ensemble chaque jour.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🗺️",
+                  "title": "Voir la forêt avant les arbres",
+                  "markdown": "Tes premiers jours ressemblent à l'arrivée dans une ville inconnue. Si tu essaies de refaire le plan des rues dès le premier soir, tu risques de bloquer la circulation.\n\nAvant de proposer le moindre changement, ta mission prioritaire est de **dessiner la carte invisible** de l'équipe :\n\n* Qui fait quoi concrètement au quotidien ?\n* Comment l'information circule-t-elle d'une personne à l'autre ?\n* Quels sont les moments où le collectif se réunit et respire ?\n\nPrendre ce temps d'observation évite de bousculer des équilibres fragiles que tu ne comprends pas encore."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "Identifier les rôles clés et leurs besoins",
+                  "markdown": "Dans une équipe produit, chacun regarde le projet avec ses propres lunettes. Apprendre à les connaître t'évite bien des malentendus :\n\n* **Le Product Owner (PO)** : il porte la vision métier et la valeur client. Son angoisse principale est souvent le retard ou le manque de visibilité.\n* **L'assurance qualité (QA)** : il veille à la robustesse et protège l'expérience utilisateur. Il repère souvent les failles que personne ne veut voir.\n* **Les développeurs seniors** : ils possèdent la mémoire historique du code et des choix passés.\n* **Les développeurs juniors** : ils ont un regard neuf, mais ont besoin d'un cadre sécurisant pour oser poser leurs questions sans peur."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "☕",
+                  "title": "Comme entrer dans un café de quartier",
+                  "markdown": "Imagine que tu entres pour la première fois dans un café où tout le monde se connaît depuis dix ans.\n\nTu ne vas pas réorganiser les tables ni demander au patron de changer sa marque de café dès la première minute. D'abord, tu t'assois au comptoir. Tu regardes les habitués, tu écoutes les petites plaisanteries, tu repères qui s'assoit avec qui et comment le serveur s'organise aux heures de pointe.\n\nDans ton équipe, c'est exactement la même chose. Les rituels existants (le point du matin, la démonstration, la rétrospective) sont ces moments de vie. Ton rôle consiste d'abord à t'asseoir discrètement pour **comprendre la partition avant de vouloir la diriger**."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🔍",
+                  "title": "Ce qu'il faut guetter pendant un rituel",
+                  "markdown": "Lors de ton premier point quotidien (*daily stand-up*), laisse ton carnet de notes ouvert et observe la dynamique plutôt que le contenu technique :\n\n| Ce que tu observes | Ce que cela peut révéler |\n| :--- | :--- |\n| Tout le monde regarde le chef de projet en parlant | L'équipe fait du reporting plutôt que de collaborer |\n| Une seule personne monopolise la parole | Les autres n'osent peut-être pas exprimer leurs blocages |\n| Les temps d'échanges se prolongent sans fin | Manque de cadre clair ou besoin d'espaces dédiés aux débats |\n\nTu ne corriges rien sur le moment. Tu notes simplement ces signaux avec bienveillance pour y réfléchir plus tard."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la correction réflexe",
+                  "markdown": "Le piège le plus tentant pour un tech lead bien intentionné s'appelle **la correction immédiate**.\n\nTu remarques qu'un rituel est mal animé ou qu'un processus semble bancal ? Tu as envie d'interrompre la réunion pour dire : *« On ne devrait pas faire comme ça, voici une bien meilleure méthode »*.\n\nRetiens ce réflexe. Si un fonctionnement bizarre existe, il a souvent une explication historique : une crise passée, une contrainte technique oubliée ou une demande expresse de la direction. Si tu critiques avant de comprendre l'origine du problème, tu seras perçu comme un donneur de leçons déconnecté du terrain."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "💡",
+                  "title": "La boussole des premières semaines",
+                  "markdown": "Pour réussir ta cartographie, garde ces trois repères en tête :\n\n* **Repérer les acteurs** : cerne les attentes du PO, du QA et la sensibilité de chaque profil de dev.\n* **Comprendre les rituels** : analyse à quoi sert chaque réunion et ce qui s'y joue réellement en coulisses.\n* **Garder le silence constructif** : stocke tes idées d'amélioration pour plus tard, une fois la confiance installée.\n\nL'influence durable ne se décrète pas le premier jour : elle se construit en prouvant à l'équipe que tu la comprends vraiment."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Lors de tes premières participations aux réunions d'équipe, quelle attitude est la plus constructive ?",
+                  "options": [
+                    "Prendre la parole dès le début pour réorganiser le déroulement de la réunion.",
+                    "Observer attentivement les prises de parole, les interactions et noter tes constats sans juger.",
+                    "Pointer publiquement du doigt les mauvaises pratiques pour montrer ton niveau d'exigence."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Observer sans juger te permet de saisir les dynamiques réelles du groupe et de respecter le travail existant avant d'envisager des évolutions."
+                },
+                {
+                  "question": "Pourquoi un rituel ou une habitude d'équipe te semble-t-elle parfois inefficace au premier regard ?",
+                  "options": [
+                    "Parce que l'équipe refuse systématiquement de progresser.",
+                    "Parce qu'elle répond souvent à une contrainte passée ou un contexte que tu ne connais pas encore.",
+                    "Parce que les développeurs juniors ne savent généralement pas s'organiser seuls."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Chaque pratique a une histoire. Comprendre le contexte d'origine est indispensable avant de proposer un ajustement pertinent."
+                }
+              ],
+              "keyTakeaways": [
+                "Chaque rôle (PO, QA, juniors, seniors) a ses propres priorités et craintes : apprends à les décoder.",
+                "Les rituels d'équipe révèlent la santé relationnelle du groupe, bien au-delà des sujets techniques abordés.",
+                "Une pratique curieuse cache presque toujours une raison historique ou une contrainte passée.",
+                "Observer en silence au début n'est pas de la passivité : c'est la marque d'un respect qui bâtit ta légitimité."
+              ],
+              "mnemonic": "Pense au mot **AIR** : **A**cteurs (qui fait quoi ?), **I**ntéraction (comment ils se parlent dans les rituels ?), **R**etenue (ne rien casser avant de comprendre)."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Les pièges classiques du débutant",
+            "summary": "Mémoriser les erreurs fréquentes : refactoriser en cachette, critiquer le code historique, s'isoler ou vouloir plaire à tout le monde au détriment de la clarté.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à repérer les petits pièges qui guettent tout nouveau tech lead pour mieux les éviter ?",
+              "cards": [
+                {
+                  "front": "Le refactoring en cachette",
+                  "back": "Réécrire du code seul le soir sans prévenir. Cela exclut tes collègues, brise la confiance et sous-entend involontairement : **« vous ne codez pas assez bien »**.",
+                  "emoji": "🕵️"
+                },
+                {
+                  "front": "Critiquer le code historique",
+                  "back": "Juger l'existant sans connaître le contexte braque l'équipe. Rappelle-toi : chaque choix technique bizarre cache souvent une urgence passée ou une contrainte métier bien réelle.",
+                  "emoji": "🏚️"
+                },
+                {
+                  "front": "Le syndrome du super-héros",
+                  "back": "Vouloir résoudre tous les bugs toi-même pour prouver ta valeur. Résultat : tu t'épuises, rends l'équipe dépendante et empêches tes collègues de progresser ensemble.",
+                  "emoji": "🦸"
+                },
+                {
+                  "front": "Vouloir plaire à tout le monde",
+                  "back": "Dire « oui » à tout le monde pour te faire apprécier crée du flou. Un bon lead assume de trancher avec pédagogie, clarté et bienveillance.",
+                  "emoji": "🎭"
+                },
+                {
+                  "front": "La correction réflexe en réunion",
+                  "back": "Interrompre un rituel pour imposer ta façon de faire. Note plutôt tes remarques sur un carnet : corriger à chaud sans comprendre l'historique te fait passer pour un donneur de leçons.",
+                  "emoji": "🛑"
+                },
+                {
+                  "front": "S'isoler dans sa tour d'ivoire",
+                  "back": "Concevoir la future architecture dans ton coin sans impliquer le groupe. Ton rôle n'est pas d'avoir la réponse tout seul, mais de **faire émerger la solution ensemble**.",
+                  "emoji": "🏰"
+                },
+                {
+                  "front": "Agir en chef directif",
+                  "back": "Imposer tes préférences techniques au lieu de faciliter les débats. Ton vrai impact se mesure à **l'autonomie grandissante** de ton équipe, pas à ton contrôle.",
+                  "emoji": "📣"
+                },
+                {
+                  "front": "Ignorer les besoins du PO et du QA",
+                  "back": "Se focaliser uniquement sur la beauté du code en oubliant les contraintes métier ou les tests. Un tech lead collabore d'abord pour livrer de la valeur concrète.",
+                  "emoji": "🧭"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Valider sa posture d'observation",
+            "summary": "Évaluation sur la posture d'écoute, l'observation des rituels et les réflexes d'intégration des deux premières semaines.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt pour un petit vol d'entraînement ? Voyons ensemble si tu as bien en main les réflexes d'observation pour tes deux premières semaines !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "En quoi consiste principalement la posture d'un tech lead facilitateur ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Surveiller les horaires et noter les retards de chaque développeur.",
+                      "correct": false,
+                      "rationale": "Le tech lead n'est pas un contrôleur ou un surveillant, son impact se mesure à l'autonomie et à la sérénité du groupe."
+                    },
+                    {
+                      "text": "Résoudre tous les bugs complexes tout seul le soir pour soulager l'équipe.",
+                      "correct": false,
+                      "rationale": "C'est le piège du héros solitaire : agir ainsi déresponsabilise l'équipe et crée une dépendance malsaine."
+                    },
+                    {
+                      "text": "Imposer son architecture de prédilection dès les premières réunions.",
+                      "correct": false,
+                      "rationale": "Imposer d'autorité ses idées sans écouter l'existant correspond à l'attitude d'un chef directif, pas d'un facilitateur."
+                    },
+                    {
+                      "text": "Créer les conditions pour que toute l'équipe réfléchisse et décide ensemble.",
+                      "correct": true,
+                      "rationale": "Exactement : ton rôle est de faire grandir le collectif et de stimuler la réflexion partagée plutôt que d'imposer tes choix."
+                    }
+                  ],
+                  "explanation": "Le tech lead n'est pas là pour être la personne la plus intelligente de la pièce, mais pour permettre à toute la pièce de réfléchir plus efficacement ensemble.",
+                  "hint": "Pense à ce qui aide les autres à grandir plutôt qu'à ce qui cherche à tout contrôler.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Découvrir un code ancien ou surprenant justifie de le réécrire aussitôt sans demander l'avis de l'équipe.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Agir ainsi revient à ignorer les contraintes passées et risque de braquer ceux qui ont conçu cette solution dans l'urgence."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Tout à fait ! Comme la cale en bois dans une vieille maison, ce code a souvent une raison d'être liée à l'histoire du projet."
+                    }
+                  ],
+                  "explanation": "Avant de toucher à quoi que ce soit, cherche toujours à comprendre l'histoire du code. Rien n'a été fait par pur plaisir de mal faire : délais serrés, urgences ou limites techniques ont dicté ces compromis.",
+                  "hint": "Rappelle-toi l'image de la maison de famille et de la cale qui bloquait le placard.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Dès ta première semaine, tu repères un bug gênant. Pourquoi est-ce une mauvaise idée de rester tard le soir pour le corriger en secret ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Parce qu'il est obligatoire d'attendre 90 jours avant de soumettre une ligne de code.",
+                      "correct": false,
+                      "rationale": "Il n'existe aucune règle stricte interdisant de coder pendant 90 jours ; ce qui compte, c'est la concertation et la transparence."
+                    },
+                    {
+                      "text": "Parce qu'un tech lead n'a plus le droit de toucher au code de l'application.",
+                      "correct": false,
+                      "rationale": "Un tech lead peut continuer à coder, mais il ne doit pas le faire en cachette pour court-circuiter le collectif."
+                    },
+                    {
+                      "text": "Parce que le Product Owner refuse systématiquement toute modification technique après 18 heures.",
+                      "correct": false,
+                      "rationale": "Le problème n'est pas une règle d'horaires imposée par le PO, mais l'impact relationnel et humain sur tes coéquipiers."
+                    },
+                    {
+                      "text": "Parce que cela envoie le message implicite que l'équipe n'est pas à la hauteur et crée une dépendance envers toi.",
+                      "correct": true,
+                      "rationale": "C'est le cœur du piège du héros : même avec de bonnes intentions, tu isoles l'équipe et tu t'épuises inutilement."
+                    }
+                  ],
+                  "explanation": "Vouloir tout réparer seul donne l'impression aux autres qu'ils ne sont pas compétents. Un bon lead partage le problème pour que l'équipe apprenne à le résoudre ensemble.",
+                  "hint": "Demande-toi quel signal émotionnel et humain cette initiative solitaire renvoie à tes collègues.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Pendant le point quotidien, tu remarques que chaque développeur s'adresse uniquement au chef de projet sans jamais regarder ses pairs. Que révèle ce signal ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le projet est parfaitement cadré et ne nécessite aucune amélioration.",
+                      "correct": false,
+                      "rationale": "Ce comportement montre une dynamique en silos qui mérite d'être notée pour être assouplie plus tard."
+                    },
+                    {
+                      "text": "Les développeurs ont une confiance totale les uns envers les autres.",
+                      "correct": false,
+                      "rationale": "Au contraire, une équipe soudée échange d'abord entre pairs pour lever les blocages du jour."
+                    },
+                    {
+                      "text": "L'équipe manque cruellement de compétences techniques sur le langage utilisé.",
+                      "correct": false,
+                      "rationale": "Ce rituel reflète une habitude de communication et d'organisation humaine, pas un manque d'expertise technique."
+                    },
+                    {
+                      "text": "L'équipe fait du reporting individuel plutôt qu'une vraie collaboration entre pairs.",
+                      "correct": true,
+                      "rationale": "Bien vu ! Lorsque les regards convergent vers une seule personne d'autorité, le rituel sert à rendre des comptes plutôt qu'à s'entraider."
+                    }
+                  ],
+                  "explanation": "Les rituels en disent long sur la santé relationnelle d'une équipe. Observer vers qui se tournent les regards te montre si le groupe collabore réellement ou s'il se contente de faire son rapport à un chef.",
+                  "hint": "Observe la dynamique des échanges : s'agit-il d'une discussion d'équipe ou d'un compte rendu hiérarchique ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Durant tes deux premières semaines, quelles attitudes illustrent parfaitement la posture du « silence observateur » ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Interrompre immédiatement un rituel mal animé pour imposer la bonne méthode agile.",
+                      "correct": false,
+                      "rationale": "C'est précisément le piège de la correction réflexe, qui te ferait passer pour un donneur de leçons pressé."
+                    },
+                    {
+                      "text": "Demander avec curiosité quel était le contexte au moment où un choix technique surprenant a été fait.",
+                      "correct": true,
+                      "rationale": "Poser des questions ouvertes et bienveillantes permet de comprendre sans jamais faire de procès d'intention."
+                    },
+                    {
+                      "text": "Noter ses idées d'amélioration sur un carnet plutôt que d'interrompre les réunions.",
+                      "correct": true,
+                      "rationale": "C'est l'un des meilleurs réflexes : garder ses propositions pour le moment où la confiance sera bien établie."
+                    },
+                    {
+                      "text": "Repérer et valoriser ce qui fonctionne déjà bien avant de pointer les faiblesses.",
+                      "correct": true,
+                      "rationale": "Souligner les réussites montre ton respect pour le travail accompli et pose les bases d'une alliance solide."
+                    }
+                  ],
+                  "explanation": "Le silence observateur combine discrétion, prise de notes et curiosité sincère. Tu apprends le terrain et valorises l'existant avant de proposer le moindre ajustement.",
+                  "hint": "Cherche les comportements fondés sur l'écoute, le carnet de notes et le respect de l'historique.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Tu découvres une partie de l'architecture qui te paraît très fragile. Quelle est l'approche la plus constructive pour aborder ce sujet avec un développeur senior ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Refactoriser discrètement le module pendant le week-end pour lui montrer l'exemple.",
+                      "correct": false,
+                      "rationale": "C'est une variante du syndrome du héros qui disqualifie le travail du senior sans concertation."
+                    },
+                    {
+                      "text": "Ne jamais aborder le sujet pour ne froisser personne, même si le système risque de planter.",
+                      "correct": false,
+                      "rationale": "L'écoute n'est pas de la lâcheté : un lead doit traiter les risques, mais en choisissant le bon moment et les bons mots."
+                    },
+                    {
+                      "text": "Lui demander : « Qui a codé ça ? On voit tout de suite que ça ne tiendra pas la charge. »",
+                      "correct": false,
+                      "rationale": "Chercher un coupable braque immédiatement ton interlocuteur et détruit la sécurité psychologique."
+                    },
+                    {
+                      "text": "Lui demander : « Peux-tu me raconter le contexte et les contraintes de l'époque qui ont guidé ce choix ? »",
+                      "correct": true,
+                      "rationale": "Parfait : cette question invite au partage d'expérience sans accusation et valorise la mémoire du senior."
+                    }
+                  ],
+                  "explanation": "Les seniors détiennent la mémoire vive du projet. En leur demandant de t'expliquer l'histoire et les contraintes d'origine, tu gagnes leur confiance tout en obtenant de précieuses informations techniques.",
+                  "hint": "Choisis la formule qui privilégie la curiosité sur le contexte passé plutôt que le jugement immédiat.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Créer le lien et instaurer la confiance",
+        "description": "Apprends à mener des entretiens individuels percutants et à établir un climat de sécurité psychologique au quotidien.",
+        "emoji": "🤝",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Réussir ses premiers tête-à-tête",
+            "summary": "Structure d'un premier entretien 1-on-1 informel, questions ouvertes sur les frustrations et les envies de chacun, prise de notes discrète et écoute active.",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand on arrive comme nouveau Tech Lead, la tentation est grande de vouloir montrer ce qu'on sait faire. Pourtant, ta première vraie mission se joue en tête-à-tête, les yeux dans les yeux, en tendant l'oreille plutôt qu'en parlant.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "☕",
+                  "title": "Le rendez-vous le plus important de ton arrivée",
+                  "markdown": "Imagine la scène : tu viens d'arriver, et tu proposes à chaque développeur de l'équipe un échange de 30 minutes, un café à la main.\n\nCe premier tête-à-tête (le fameux **1-on-1**) n'est ni un entretien d'évaluation, ni un point d'avancement de projet. C'est un moment privilégié pour découvrir la personne derrière le code : comment elle vit son quotidien, ce qui la motive et ce qui lui pèse.\n\nLa première impression que tu laisses ici détermine si l'équipe te verra comme un allié ou comme un inspecteur venu tout bousculer."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🎯",
+                  "title": "La structure simple d'un premier tête-à-tête",
+                  "markdown": "Pour éviter que ce moment ressemble à un interrogatoire formel, garde un cadre léger en trois temps :\n\n1. **Poser le cadre (5 min)** : rappelle le but de l'échange. Tu es là pour comprendre son quotidien, pas pour juger son travail ni lui donner des directives.\n2. **Écouter son parcours et son ressenti (20 min)** : laisse la personne s'exprimer avec des questions ouvertes sur ce qui fonctionne bien, ses blocages et ses envies d'apprentissage.\n3. **Clôturer et remercier (5 min)** : résume en une phrase ce que tu retiens, demande-lui si elle a des questions pour toi, et remercie-la pour sa franchise.\n\nLa règle d'or ? Tu ne devrais pas parler plus de **20 % du temps**."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🧭",
+                  "title": "Comme un guide de haute montagne qui découvre sa cordée",
+                  "markdown": "Pense à un guide qui rejoint un groupe de randonneurs déjà en route.\n\nS'il arrive en disant : *« Vos sacs sont mal faits, vos chaussures ne conviennent pas et nous allons changer de sommet »*, la cordée va se braquer immédiatement.\n\nAu lieu de ça, il s'assoit avec chacun lors de la première pause. Il demande : *« Comment vont tes jambes ? Le sac n'est pas trop lourd ? Qu'est-ce qui te ferait plaisir de voir sur le chemin ? »*\n\nEn tant que Tech Lead, tu n'es pas là pour imposer un nouveau sentier dès le premier jour, mais pour comprendre les forces et les cailloux dans la chaussure de chaque coéquipier."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💬",
+                  "title": "Les bonnes questions à poser",
+                  "markdown": "Pour libérer la parole sans mettre de pression, privilégie les questions ouvertes et tournées vers le vécu :\n\n* **Sur les victoires et le plaisir** : *« Qu'est-ce qui marche super bien aujourd'hui dans l'équipe et qu'on ne devrait surtout pas changer ? »*\n* **Sur les irritants** : *« Si tu avais une baguette magique pour effacer une seule corvée ou galère dans ta semaine, ce serait quoi ? »*\n* **Sur l'avenir** : *« Quels sont les sujets ou technos sur lesquels tu as envie de monter en compétences cette année ? »*\n* **Sur ta posture** : *« De quoi as-tu le plus besoin de ma part pour bien travailler ? »*\n\nNote ces éléments sur un carnet discret, sans te cacher derrière un écran d'ordinateur qui fait barrière."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Les deux pièges qui coupent la confiance",
+                  "markdown": "Deux erreurs courantes guettent le Tech Lead débutant lors de ce premier rendez-vous :\n\n* **Vouloir résoudre le problème immédiatement** : si un développeur te parle d'une usine à gaz dans le code, ne dis pas *« Je vais refaire l'architecture la semaine prochaine »*. Contente-toi d'accueillir l'information : *« Je vois à quel point c'est pénible, merci de me le partager »*.\n* **Le syndrome du greffier** : taper frénétiquement sur ton clavier le regard fixé sur l'écran détruit tout lien humain. Préfère un calepin posé à côté, où tu notes seulement 2 ou 3 mots-clés pendant qu'il parle, puis complète tes notes juste après."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🌱",
+                  "title": "Ce qu'il faut retenir pour tes débuts",
+                  "markdown": "Ce premier tête-à-tête pose les fondations de ta relation de travail avec chaque équipier.\n\n* **Posture** : bienveillance, curiosité sincère et zéro jugement.\n* **Temps de parole** : 80 % pour lui ou elle, 20 % pour toi.\n* **Outil** : un carnet discret plutôt qu'un écran d'ordinateur.\n* **Objectif** : comprendre les irritants actuels et les aspirations de chacun pour pouvoir, plus tard, les aider à grandir."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Lors de ton premier tête-à-tête avec un développeur, quelle attitude privilégies-tu ?",
+                  "options": [
+                    "Tu écoutes ses ressentis et ses blocages pendant l'essentiel du temps, sans chercher à tout régler tout de suite.",
+                    "Tu lui présentes en détail ta vision technique pour les six prochains mois afin de le rassurer.",
+                    "Tu ouvres son dernier code sur ton écran pour évaluer son niveau technique."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Ce premier échange sert à créer du lien et à comprendre le quotidien de la personne. Tu dois passer 80 % du temps à écouter, sans évaluer ni chercher à corriger immédiatement les problèmes."
+                },
+                {
+                  "question": "Pourquoi vaut-il mieux éviter de taper sur son ordinateur portable pendant un 1-on-1 informel ?",
+                  "options": [
+                    "Parce que les ordinateurs ne permettent pas d'enregistrer des notes correctement.",
+                    "Parce que cela crée une barrière physique, donne l'impression d'un audit et casse le contact visuel.",
+                    "Parce que le Tech Lead ne doit garder aucune trace écrite de ses échanges."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "L'écran agit comme un mur entre toi et ton interlocuteur. Un carnet posé sur la table permet de garder le contact visuel et de maintenir une ambiance de discussion chaleureuse."
+                }
+              ],
+              "keyTakeaways": [
+                "Le premier tête-à-tête sert à faire connaissance et à comprendre le quotidien, pas à juger ni à diriger.",
+                "Laisse 80 % du temps de parole à ton interlocuteur grâce à des questions ouvertes et bienveillantes.",
+                "Accueille les frustrations sans chercher à promettre une solution magique instantanée.",
+                "Préfère un carnet discret à un ordinateur portable pour préserver le lien humain et l'écoute active."
+              ],
+              "mnemonic": "Règle des 80/20 : 80 % d'écoute avec les yeux et le cœur, 20 % de questions pour guider la marche."
+            }
+          },
+          {
+            "type": "game",
+            "title": "L'art de poser les bonnes questions",
+            "summary": "Remettre en ordre la trame d'un échange individuel réussi avec un développeur de l'équipe pour briser la glace en confiance.",
+            "gameKind": "order",
+            "content": {
+              "intro": "À toi de jouer : un premier tête-à-tête suit une progression naturelle pour mettre en confiance et libérer la parole en douceur ! 🦉",
+              "game": {
+                "kind": "order",
+                "prompt": "Remets dans l'ordre chronologique les étapes d'un premier échange individuel réussi.",
+                "items": [
+                  "Poser un cadre rassurant en précisant qu'il s'agit d'un échange d'écoute, sans évaluation ni directives",
+                  "Demander ce qui fonctionne bien aujourd'hui dans l'équipe et qu'il faut absolument préserver",
+                  "Explorer les irritants et les blocages du quotidien à l'aide de la question de la « baguette magique »",
+                  "Aborder les envies d'apprentissage et les sujets techniques sur lesquels la personne veut grandir",
+                  "Demander ce dont la personne a le plus besoin de ta part pour bien travailler au quotidien",
+                  "Résumer les points clés retenus, lui laisser la parole pour ses questions et la remercier pour sa franchise"
+                ],
+                "explanation": "Voici pourquoi cette progression fonctionne si bien :\n\n1. **Le cadre d'abord** : lever immédiatement la peur de l'interrogatoire détend l'atmosphère.\n2. **Le positif ensuite** : valoriser les réussites montre que tu n'arrives pas pour tout casser.\n3. **Les irritants** : une fois la confiance posée, la personne ose partager ses vraies difficultés.\n4. **L'avenir** : parler de sa progression montre que son épanouissement t'importe.\n5. **Ton rôle** : te positionner en soutien discret (« comment puis-je t'aider ? ») plutôt qu'en chef directif.\n6. **La clôture** : boucler sur un résumé clair et des remerciements scelle l'alliance."
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Instaurer la sécurité psychologique",
+            "summary": "Définition simple de la sécurité psychologique, droit à l'erreur, posture bienveillante en code review et valorisation des idées des développeurs plus discrets.",
+            "gameKind": null,
+            "content": {
+              "intro": "As-tu déjà hésité à poser une question en réunion par peur d'avoir l'air bête ? Si cela t'est déjà arrivé, tu sais exactement pourquoi la sécurité psychologique est vitale dans une équipe technique.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🤫",
+                  "title": "Le silence qui coûte cher",
+                  "markdown": "Imagine une mise en production importante. Un développeur remarque un détail bizarre dans le code, mais il n'ose rien dire. Il se dit : *« Si je pose la question, on va penser que je ne comprends rien. »*\n\nRésultat ? Le bug part en ligne, le service tombe, et toute l'équipe passe sa soirée à réparer les dégâts en urgence.\n\nQuand les gens ont peur d'être jugés, ils se taisent. Et dans le développement logiciel, les non-dits se transforment presque toujours en incidents techniques coûteux."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🛡️",
+                  "title": "C'est quoi, la sécurité psychologique ?",
+                  "markdown": "La **sécurité psychologique**, c'est simplement le sentiment partagé que personne ne sera puni, moqué ou rabaissé pour :\n\n- Poser une question naïve.\n- Proposer une idée différente.\n- Signaler un problème ou admettre une erreur.\n\nAttention au piège : cela ne veut pas dire être mou ou éviter les exigences de qualité. C'est exactement l'inverse. C'est parce que le climat est sain et sûr qu'on peut parler franchement des vrais problèmes techniques, sans filtre et sans agressivité."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🎪",
+                  "title": "Le filet sous le trapèze",
+                  "markdown": "Pense à des trapézistes de cirque. S'ils s'entraînent sans filet au-dessus du sol dur, ils ne tenteront jamais de nouvelles figures. Ils répéteront indéfiniment les mouvements les plus basiques pour éviter la chute mortelle.\n\nLe rôle de Tech Lead, c'est de tendre ce filet.\n\nQuand un membre de l'équipe sait qu'une erreur de code sera interceptée par les tests, comprise lors de la revue et corrigée ensemble sans blâme, il ose innover. Il prend des initiatives. L'équipe progresse parce qu'elle ose tester."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "👀",
+                  "title": "Deux moments clés pour l'incarner",
+                  "markdown": "En tant que Tech Lead, la confiance se gagne sur deux terrains quotidiens :\n\n**1. Les revues de code bienveillantes**\n- Au lieu de : *« Pourquoi tu as fait ça comme ça ? C'est n'importe quoi. »*\n- Préfère : *« Qu'est-ce qui t'a guidé vers ce choix ? J'ai peur qu'on ait un souci de performance ici, qu'en penses-tu ? »*\nOn critique le code, jamais la personne.\n\n**2. L'espace pour les plus discrets**\nEn réunion de conception, certains prennent toute la place. N'hésite pas à réguler doucement : *« Julie, tu as travaillé sur ce module le mois dernier, quel est ton avis sur cette piste ? »* Donner la parole explicitement protège les personnalités réservées."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le réflexe toxique : chercher un coupable",
+                  "markdown": "Le plus grand danger lors d'un incident, c'est la chasse au responsable. Demander *« Qui a poussé ce commit cassé ? »* détruit des semaines de confiance en dix secondes.\n\nRemplace toujours le *qui* par le *comment* :\n- *« Qu'est-ce qui a manqué dans notre processus pour que ce bug passe inaperçu ? »*\n- *« Avons-nous besoin d'un test automatisé en plus ? »*\n\nEt montre l'exemple : quand toi, Tech Lead, tu fais une boulette, dis-le ouvertement avec le sourire. Rien ne libère plus une équipe qu'un leader qui assume ses propres failles."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🌱",
+                  "title": "Ce qu'il faut garder en tête",
+                  "markdown": "Pour installer durablement la sécurité psychologique :\n\n- **Dédramatise l'erreur** : traite chaque bogue comme un défaut du système ou des tests, jamais comme une faute personnelle.\n- **Adopte une relecture constructive** : questionne avec curiosité au lieu de juger frontalement.\n- **Fais de la place aux voix calmes** : sollicite directement mais avec douceur les collègues plus discrets.\n- **Sois le premier à douter** : dire *« Je ne sais pas, vérifions ensemble »* renforce ton autorité au lieu de l'affaiblir."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Un développeur junior introduit un bug critique en production. Quelle est la meilleure réaction pour le Tech Lead ?",
+                  "options": [
+                    "Lui demander pourquoi il n'a pas été plus attentif avant de fusionner sa branche.",
+                    "Analyser ensemble comment les tests ont laissé passer ce cas pour renforcer la sécurité globale.",
+                    "Reprendre immédiatement le code en main soi-même pour corriger sans lui en parler."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "En cherchant comment le système a failli plutôt qu'en pointant une personne, on apprend de l'erreur sans créer de climat de peur."
+                },
+                {
+                  "question": "Lors d'un atelier d'architecture, deux personnes monopolisent tout le temps de parole. Que faire ?",
+                  "options": [
+                    "Laisser faire, car ce sont probablement les plus compétents sur le sujet.",
+                    "Interrompre le débat et trancher seul pour faire gagner du temps à l'équipe.",
+                    "Inviter calmement les personnes silencieuses en leur demandant leur éclairage précis."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Valoriser les avis plus discrets permet d'exploiter toute l'intelligence de l'équipe et montre que chaque voix compte."
+                }
+              ],
+              "keyTakeaways": [
+                "La sécurité psychologique permet d'aborder les vrais problèmes sans craindre le ridicule ou la sanction.",
+                "On attaque les problèmes et le code, jamais la personne qui l'a écrit.",
+                "Quand un bug arrive, on se demande « comment le système l'a permis » plutôt que « qui a fait l'erreur ».",
+                "Montrer ses propres doutes et assumer ses erreurs de Tech Lead est le moyen le plus rapide d'installer la confiance."
+              ],
+              "mnemonic": "Pense au mot SOIN : Sécurité pour oser, Observer le système, Interroger avec bienveillance, Nourrir les voix discrètes."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux sur la confiance d'équipe",
+            "summary": "Tester rapidement ses réflexes managériaux face à des situations concrètes de tension ou d'incompréhension dans l'équipe.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Prêt à tester tes réflexes de leader bienveillant ? 12 secondes par affirmation pour faire les bons choix avec ton équipe !",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "En cas de panne en production, la priorité du Tech Lead est d'identifier le développeur coupable pour lui faire corriger son erreur.",
+                    "answer": false,
+                    "explanation": "Chercher un coupable détruit la confiance. Le bon réflexe est d'analyser le système pour comprendre comment le bogue a pu passer."
+                  },
+                  {
+                    "text": "Lors d'un premier entretien individuel, il est conseillé de laisser l'autre personne parler environ 80 % du temps.",
+                    "answer": true,
+                    "explanation": "Exactement ! Ce rendez-vous sert avant tout à découvrir son quotidien, ses blocages et ses envies, pas à lui faire un exposé."
+                  },
+                  {
+                    "text": "Avouer à son équipe qu'on ne sait pas répondre à une question technique fait perdre toute crédibilité en tant que Tech Lead.",
+                    "answer": false,
+                    "explanation": "Bien au contraire ! Dire avec humilité « je ne sais pas, vérifions ensemble » montre l'exemple et autorise chacun à avoir des doutes."
+                  },
+                  {
+                    "text": "En revue de code, poser des questions ouvertes sur l'intention du développeur est plus constructif que d'imposer brutalement sa solution.",
+                    "answer": true,
+                    "explanation": "Tout à fait ! En interrogeant le choix technique plutôt qu'en jugeant la personne, tu ouvres un dialogue d'apprentissage sans braquer l'autre."
+                  },
+                  {
+                    "text": "Pour créer un climat de sécurité psychologique, il faut baisser les exigences techniques et fermer les yeux sur les erreurs.",
+                    "answer": false,
+                    "explanation": "C'est tout l'inverse : la sécurité psychologique permet d'être très exigeant sur la qualité, précisément parce qu'on peut parler des défauts sans crainte."
+                  },
+                  {
+                    "text": "Pour encourager la prise de parole en réunion de conception, le Tech Lead peut inviter directement les personnes plus silencieuses à s'exprimer.",
+                    "answer": true,
+                    "explanation": "C'est une excellente pratique ! Cela régule les échanges et fait émerger de très bonnes idées souvent retenues par discrétion."
+                  },
+                  {
+                    "text": "Quand un développeur partage une frustration lors du premier tête-à-tête, le Tech Lead doit immédiatement lui promettre une solution technique.",
+                    "answer": false,
+                    "explanation": "Attention au piège ! Il faut d'abord accueillir l'irritant avec écoute et recul, sans faire de promesses irréalistes dès le premier jour."
+                  },
+                  {
+                    "text": "Prendre des notes sur un calepin papier lors d'un tête-à-tête préserve mieux le contact humain qu'un écran d'ordinateur ouvert.",
+                    "answer": true,
+                    "explanation": "Tout juste ! Un écran forme une barrière visuelle et donne l'impression d'un interrogatoire, alors qu'un carnet reste discret."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Valider la création de liens solides",
+            "summary": "Validation des acquis sur la conduite des 1-on-1s, l'écoute active et la gestion de la sécurité psychologique.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à mesurer tes réflexes relationnels ? Voyons comment tu crées ce climat de confiance indispensable à une équipe soudée !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Lors d'un premier entretien individuel (1-on-1) avec un développeur, quelle répartition idéale du temps de parole devrais-tu viser ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Prendre 80 % du temps pour présenter en détail ta vision technique.",
+                      "correct": false,
+                      "rationale": "Monopoliser la parole transforme l'échange en monologue directif et freine la prise de confiance."
+                    },
+                    {
+                      "text": "Garder un silence total pendant 100 % de l'entretien.",
+                      "correct": false,
+                      "rationale": "Il te faut tout de même poser le cadre, relancer la conversation avec bienveillance et remercier ton collègue."
+                    },
+                    {
+                      "text": "Lui laisser environ 80 % du temps de parole et parler 20 % du temps.",
+                      "correct": true,
+                      "rationale": "Ce premier rendez-vous sert avant tout à écouter son vécu, ses besoins et ses blocages sans monopoliser l'échange."
+                    },
+                    {
+                      "text": "Parler 50 % du temps pour équilibrer parfaitement le dialogue.",
+                      "correct": false,
+                      "rationale": "Si tu parles la moitié du temps, tu risques d'orienter la discussion au lieu de vraiment découvrir la personne."
+                    }
+                  ],
+                  "explanation": "La règle d'or d'un premier tête-à-tête est le **80/20** : 80 % d'écoute active pour lui, et 20 % de guidage pour toi. Tu es là pour comprendre son quotidien, pas pour faire une conférence !",
+                  "hint": "Pense à la métaphore du guide de montagne : il écoute d'abord l'état de fatigue de ses marcheurs avant de parler du sommet.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Instaurer la sécurité psychologique signifie baisser son niveau d'exigence technique pour éviter de froisser les équipiers.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "C'est une idée reçue fréquente : la bienveillance ne s'oppose jamais à la rigueur technique."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "C'est précisément parce que l'environnement est sécurisant qu'on peut parler franchement des vrais défis et viser l'excellence."
+                    }
+                  ],
+                  "explanation": "C'est tout le contraire ! La **sécurité psychologique** crée le climat serein indispensable pour aborder les sujets difficiles sans détour. Quand la peur du ridicule disparaît, l'équipe ose regarder la qualité technique en face.",
+                  "hint": "Demande-toi si un trapéziste s'entraîne moins sérieusement parce qu'il y a un filet sous lui.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Pendant un tête-à-tête, un équipier te confie qu'un outil interne lui fait perdre deux heures par semaine. Quelle est la meilleure attitude immédiate ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Lui promettre de reprogrammer cet outil toi-même dès la semaine prochaine.",
+                      "correct": false,
+                      "rationale": "Vouloir tout réparer tout de suite crée des attentes irréalistes et t'écarte de ton rôle d'observateur."
+                    },
+                    {
+                      "text": "Lui demander d'arrêter d'utiliser l'outil sur-le-champ sans concertation.",
+                      "correct": false,
+                      "rationale": "Prendre une décision impulsive sans cartographier l'impact global risque de désorganiser le travail de tous."
+                    },
+                    {
+                      "text": "Accueillir son ressenti avec empathie, noter le point et le remercier pour son partage.",
+                      "correct": true,
+                      "rationale": "Tu montres que sa parole a de la valeur sans faire de promesses intenables dès le premier jour."
+                    },
+                    {
+                      "text": "Minimiser le souci en lui expliquant que d'autres équipes s'en sortent très bien avec.",
+                      "correct": false,
+                      "rationale": "Balayer sa frustration coupe net la relation de confiance naissante."
+                    }
+                  ],
+                  "explanation": "Le piège classique du nouveau Tech Lead est de vouloir enfiler le costume de sauveur en promettant une solution magique. En phase de découverte, ton rôle est d'**accueillir** le caillou dans la chaussure, de le consigner et de remercier pour la franchise.",
+                  "hint": "Cherche la réponse qui valorise l'écoute sincère plutôt que l'action précipitée.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles attitudes favorisent concrètement la sécurité psychologique au sein de l'équipe ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Inviter avec délicatesse les personnes plus silencieuses à partager leur vision en réunion.",
+                      "correct": true,
+                      "rationale": "Cela garantit que les bonnes idées ne restent pas étouffées par les personnalités plus expansives."
+                    },
+                    {
+                      "text": "Critiquer le code en restant focalisé sur la logique technique, jamais sur la personne.",
+                      "correct": true,
+                      "rationale": "Distinguer le travail de l'identité de l'auteur évite que la relecture soit vécue comme une attaque personnelle."
+                    },
+                    {
+                      "text": "Reconnaître ouvertement ses propres erreurs ou doutes en tant que Tech Lead.",
+                      "correct": true,
+                      "rationale": "Montrer sa propre vulnérabilité dédramatise l'imperfection et autorise les autres à être honnêtes."
+                    },
+                    {
+                      "text": "Interpeller publiquement le développeur qui a introduit une anomalie pour faire un exemple.",
+                      "correct": false,
+                      "rationale": "Le blâme public installe la terreur et pousse l'équipe à dissimuler les futurs problèmes."
+                    }
+                  ],
+                  "explanation": "La confiance s'installe par des actes simples : **dissocier l'auteur de son code**, réguler la parole pour inclure tout le monde et montrer l'exemple en assumant ses propres faux pas. Chercher des coupables détruit ce travail en un instant.",
+                  "hint": "Plusieurs options illustrent le respect et l'entraide, tandis qu'une seule relève de la punition publique.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Un bug critique bloque l'application en production. Quelle question permet d'analyser la situation tout en préservant la confiance ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "« Comment as-tu pu laisser passer une anomalie aussi évidente ? »",
+                      "correct": false,
+                      "rationale": "Le jugement condescendant détruit immédiatement la sécurité psychologique de l'ensemble du groupe."
+                    },
+                    {
+                      "text": "« Qui est la dernière personne à avoir modifié ce fichier avant la mise en ligne ? »",
+                      "correct": false,
+                      "rationale": "Chercher un responsable individuel génère du stress et incite à dissimuler les bévues."
+                    },
+                    {
+                      "text": "« Pourquoi n'as-tu pas fait relire ton code plus attentivement hier soir ? »",
+                      "correct": false,
+                      "rationale": "Cette question accusatrice cible une personne au lieu d'interroger la solidité de la procédure de relecture."
+                    },
+                    {
+                      "text": "« Qu'a-t-il manqué dans nos tests et notre système pour que ce cas de figure passe inaperçu ? »",
+                      "correct": true,
+                      "rationale": "Cette formulation déplace l'attention de l'individu vers les garde-fous collectifs du système."
+                    }
+                  ],
+                  "explanation": "Face à un incident, le bon réflexe est de remplacer le **« qui »** par le **« comment »**. Un bug qui arrive jusqu'aux utilisateurs révèle toujours une faille dans les filets de sécurité (tests, automatisation, processus), jamais la seule maladresse d'un individu.",
+                  "hint": "Choisis la phrase qui interroge les processus collectifs plutôt que la responsabilité d'un collègue.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "multiple",
+                  "question": "Pour préserver une écoute active et sincère lors d'un premier échange individuel, que devrais-tu privilégier ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Utiliser un petit carnet discret plutôt qu'un écran d'ordinateur ouvert entre vous.",
+                      "correct": true,
+                      "rationale": "L'écran d'ordinateur crée une barrière visuelle et donne une impression froide d'interrogatoire."
+                    },
+                    {
+                      "text": "Taper l'intégralité des propos de ton collègue mot à mot sur ton clavier en temps réel.",
+                      "correct": false,
+                      "rationale": "Le syndrome du greffier coupe le regard et empêche une véritable connexion humaine."
+                    },
+                    {
+                      "text": "Poser des questions ouvertes sur ce qui fonctionne bien et sur les irritants du quotidien.",
+                      "correct": true,
+                      "rationale": "Les questions ouvertes invitent au récit libre et permettent de détecter les vrais leviers de motivation."
+                    },
+                    {
+                      "text": "Terminer la discussion en résumant l'essentiel et en remerciant chaleureusement ton équipier.",
+                      "correct": true,
+                      "rationale": "Clôturer sur une note positive et reconnaissante ancre solidement la relation de confiance."
+                    }
+                  ],
+                  "explanation": "L'écoute active repose sur une présence totale : préférer le carnet à l'écran évite la barrière technologique, les questions ouvertes stimulent l'expression libre, et un mot de remerciement final valorise la parole donnée.",
+                  "hint": "Pense à ce qui facilite le contact visuel et encourage la franchise sans transformer l'échange en procès-verbal.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Guider la technique sans imposer",
+        "description": "Passe de l'observation à l'action en accompagnant les choix d'architecture et les bonnes pratiques de façon collaborative.",
+        "emoji": "🛠️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Prendre des décisions collégiales",
+            "summary": "Utilisation des RFC et ADR (comptes-rendus de choix techniques), animation d'un débat technique sans trancher seul, recherche de consensus.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu viens de passer plusieurs semaines à observer et à écouter ton équipe. Maintenant, un vrai défi t'attend : comment faire des choix techniques structurants sans te transformer en petit chef ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le piège de la décision solitaire",
+                  "markdown": "Quand un choix technique important se présente, la tentation est grande de s'enfermer dans son coin, de concevoir la solution idéale et de dire au reste du groupe : *« Voilà ce qu'on va faire »*.\n\nLe résultat ? Même si ton idée est brillante sur le papier, l'équipe risque de se sentir mise à l'écart. Les développeurs appliqueront la consigne sans enthousiasme, voire avec de la rancœur. \n\nEn tant que tech lead, ton rôle n'est pas d'avoir réponse à tout, mais de **garantir que la meilleure décision émerge du collectif**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📝",
+                  "title": "Deux outils simples : la RFC et l'ADR",
+                  "markdown": "Pour éviter les débats sans fin à la machine à café, on utilise deux documents très courts :\n\n* **La RFC (Request for Comments)** : c'est un appel à discussion. Avant de trancher, quelqu'un rédige le problème rencontré, propose une ou deux pistes, et invite l'équipe à donner son avis par écrit.\n* **L'ADR (Architecture Decision Record)** : c'est le compte-rendu final. Une fois le choix arrêté, on consigne en une page : le contexte, la décision retenue, et les conséquences (positives comme négatives).\n\nCes écrits restent dans le code du projet. Six mois plus tard, tout le monde sait exactement **pourquoi** ce choix a été fait."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🧭",
+                  "title": "L'arbitre de montagne plutôt que le général",
+                  "markdown": "Imagine une randonnée en groupe face à un sentier bloqué par un éboulement.\n\n* **Le général** regarde sa carte tout seul et ordonne : *« Suivez-moi par la crête »*. Si le chemin est dangereux ou épuisant, tout le monde lui en veut.\n* **Le guide de montagne** rassemble le groupe : *« La route est bloquée. On peut passer par la crête, c'est plus rapide mais escarpé. Ou contourner par la forêt, c'est plat mais plus long. Qu'en pensez-vous avec votre niveau de fatigue ? »*.\n\nTu es ce guide. Tu poses le cadre, tu exposes les options, mais le chemin est choisi ensemble."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💬",
+                  "title": "Animer le débat sans imposer",
+                  "markdown": "Voici comment animer une réunion de décision technique en 4 temps clairs :\n\n1. **Poser le problème** : *« Nos temps de réponse dépassent 2 secondes sur la recherche, nos utilisateurs s'impatientent. »*\n2. **Faire parler les plus discrets d'abord** : donne la parole aux juniors avant les seniors pour éviter qu'une voix n'écrase les autres.\n3. **Comparer les compromis** : chaque solution a un coût (temps de dev, complexité, coût serveur). Notez-les au tableau.\n4. **Chercher le consentement plutôt que l'unanimité parfaite** : demande *« Quelqu'un a-t-il une objection majeure contre cette option ? »*. Si personne n'est bloqué, avancez."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Confondre consensus et paralysie",
+                  "markdown": "Vouloir que 100 % de l'équipe soit ravie à 100 % est une illusion dangereuse.\n\nSi le débat tourne en rond pendant trois réunions, ton rôle de lead reprend ses droits :\n* Rappelle l'objectif et la date limite.\n* Synthétise les deux meilleures options.\n* Tranche en expliquant tes critères : *« Pour cette version, la simplicité prime sur la performance ultime. On part sur l'option A, et on réévalue dans deux mois. »*\n\nTrancher n'est pas un premier réflexe, c'est ton **dernier recours** pour débloquer l'équipe."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "💡",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Faire des choix collégiaux repose sur un équilibre simple :\n\n* **Écris d'abord** : une RFC lance la réflexion, un ADR ancre la décision.\n* **Écoute activement** : fais émerger les avis divergents et liste les compromis.\n* **Débloque si besoin** : tranche uniquement quand la discussion tourne en rond, toujours en expliquant le « pourquoi »."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "À quoi sert principalement un document ADR (Architecture Decision Record) ?",
+                  "options": [
+                    "À mémoriser le contexte, le choix technique retenu et ses conséquences pour l'équipe",
+                    "À lister les bugs rencontrés par les développeurs pendant la semaine",
+                    "À imposer les règles d'architecture sans consulter l'équipe"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "L'ADR sert de mémoire collective : il résume le problème, la solution choisie et les compromis acceptés pour que l'équipe comprenne ce choix dans le futur."
+                },
+                {
+                  "question": "Que faire si l'équipe hésite entre deux solutions et que le débat s'enlise ?",
+                  "options": [
+                    "Attendre indéfiniment que tout le monde soit enfin d'accord à l'unanimité",
+                    "Trancher en expliquant clairement les critères retenus et fixer un point d'étape pour réévaluer",
+                    "Laisser chaque développeur coder avec la solution de son choix de son côté"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le rôle du tech lead est d'éviter la paralysie. Si le consensus n'arrive pas, tu tranches avec pédagogie et proposes de mesurer les résultats plus tard."
+                }
+              ],
+              "keyTakeaways": [
+                "La RFC sert à ouvrir le débat par écrit ; l'ADR sert à consigner la décision finale et ses compromis.",
+                "Donne la parole aux membres les plus discrets en premier pour enrichir le débat.",
+                "Cherche le consentement ('est-ce que quelqu'un a une objection majeure ?') plutôt que l'unanimité absolue.",
+                "Trancher seul n'est jamais le point de départ, c'est le dernier recours pour éviter la paralysie."
+              ],
+              "mnemonic": "R.A.C.E. : Rédiger la question (RFC), Analyser ensemble, Choisir sans bloquer, Enregistrer l'accord (ADR)."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Gérer la dette et les priorités avec le PO",
+            "summary": "Traduire les enjeux techniques en valeur métier, négocier du temps pour la qualité de code avec le Product Owner sans créer de conflit.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu as repéré du code fragile ou obsolète, mais ton Product Owner réclame sans cesse de nouvelles fonctionnalités ? Pas de panique : la clé n'est pas d'entrer en guerre, mais d'apprendre à parler la même langue.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le grand malentendu",
+                  "markdown": "Quand un développeur dit : *« Il faut absolument refactorer le module de facturation, l'architecture est dégueulasse »*, que comprend le Product Owner (PO) ?\n\nIl entend souvent : *« On va bloquer l'équipe pendant un mois pour un plaisir d'ingénieur, et nos utilisateurs ne verront aucune différence. »*\n\nLe résultat ? Un blocage immédiat. Ton rôle de Tech Lead n'est pas de convaincre par la force technique, mais de **rendre visible l'impact concret** de ce chantier sur le produit et sur l'utilisateur."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "Traduire la technique en langage métier",
+                  "markdown": "Pour obtenir du temps sur la qualité, oublie le jargon d'ingénierie et concentre-toi sur les conséquences réelles pour l'entreprise.\n\nVoici comment transformer une alerte technique en enjeu partagé :\n\n* **Au lieu de parler de « dette technique »** : parle de **vitesse de livraison future**. Moins le code est propre, plus chaque nouvelle fonctionnalité coûtera cher et prendra du retard.\n* **Au lieu de parler de « refactorisation »** : parle de **stabilité et de risque d'interruption de service** pour les clients payants.\n* **Au lieu de parler de « tests automatisés manquants »** : parle de **confiance pour déployer rapidement sans casser l'existant**."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🚗",
+                  "title": "La vidange de la voiture de course",
+                  "markdown": "Imagine une écurie de Formule 1. Le pilote et le stratège (le PO) veulent rouler à fond sans jamais s'arrêter aux stands.\n\nEn tant que chef mécanicien (Tech Lead), tu ne dis pas : *« J'adore changer l'huile par passion pour la mécanique »*. Tu dis : *« Si on ne s'arrête pas 5 secondes maintenant pour changer les pneus et vérifier l'huile, le moteur casse dans trois tours et la course est perdue. »*\n\nLa dette technique fonctionne exactement pareil : ce n'est pas du perfectionnisme, c'est **l'entretien indispensable pour continuer à rouler vite demain**."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🤝",
+                  "title": "La règle des 20 % négociés",
+                  "markdown": "Comment intégrer concrètement ces chantiers dans le quotidien sans négocier chaque ligne de code ?\n\nPlutôt que d'attendre le *« grand soir »* où l'équipe réclame un mois complet de refonte (ce qui n'arrive jamais), propose un accord récurrent avec ton PO :\n\n* **La règle des 80/20** : consacrer 80 % de l'effort aux fonctionnalités métier, et réserver sanctuarisé 20 % à la santé du produit (mises à jour, nettoyage, outillage).\n* **La règle du boy-scout** : laisser le code un peu plus propre qu'on ne l'a trouvé à chaque tâche livrée.\n\nLe PO garde ainsi le contrôle de ses objectifs, et l'équipe maintient sa base saine."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la posture d'affrontement",
+                  "markdown": "Le piège le plus fréquent est de voir le Product Owner comme un adversaire qui ne comprend rien à la technique.\n\nN'oublie jamais que le PO porte une responsabilité lourde : satisfaire les utilisateurs, respecter des dates d'engagement et satisfaire la direction. Si tu lui demandes de sacrifier ses priorités sans lui donner d'arguments chiffrés ou concrets, tu le mets en danger.\n\nDeviens son **allié stratégique**. Quand tu lui dis : *« Si on prend deux jours pour nettoyer cette partie, la prochaine fonctionnalité nous prendra trois jours au lieu de dix »*, il n'a plus de raison de refuser."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "💡",
+                  "title": "Ce qu'il faut retenir pour tes échanges",
+                  "markdown": "La négociation technique réussie repose sur trois piliers simples :\n\n1. **Zéro jargon d'ingénieur** : exprime chaque problème technique en risques métier, en coûts ou en retards potentiels.\n2. **De petits pas continus** : préfère un temps fixe dédié à chaque sprint (par exemple 20 %) plutôt qu'une grande refonte irréaliste.\n3. **Une alliance bienveillante** : montre au PO que ton travail sur la qualité sert directement son objectif de livrer vite et sereinement."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Comment présenter efficacement un chantier technique à un Product Owner sceptique ?",
+                  "options": [
+                    "En insistant sur l'élégance de l'architecture et les dernières technologies à la mode.",
+                    "En expliquant comment ce chantier évitera de futurs bugs coûteux et accélérera les prochaines livraisons.",
+                    "En menaçant d'arrêter les développements si la refonte n'est pas acceptée immédiatement."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le PO est guidé par la valeur délivrée au produit. Lier un chantier technique à la vitesse de livraison et à la stabilité est le meilleur moyen de trouver un accord."
+                },
+                {
+                  "question": "Quelle approche permet d'entretenir le code régulièrement sans bloquer les nouveautés ?",
+                  "options": [
+                    "Sanctuariser une part constante d'effort (ex. 20 %) à chaque cycle pour la qualité.",
+                    "Attendre que l'application plante complètement pour négocier un mois entier de refonte.",
+                    "Cacher discrètement le travail technique au PO sans jamais lui en parler."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Sanctuariser un budget temps régulier (comme 20 %) permet d'assainir le produit en continu sans jamais paralyser les sorties de nouvelles fonctionnalités."
+                }
+              ],
+              "keyTakeaways": [
+                "Le PO n'est pas un rival, mais un allié qui a besoin de comprendre tes contraintes en termes de risques et de valeur.",
+                "Exprime toujours la dette technique par ses conséquences : perte de vitesse, pannes potentielles ou coûts accrus.",
+                "Privilégie un entretien régulier et négocié (ex. 20 % par sprint) plutôt que des refontes monstres et anxiogènes."
+              ],
+              "mnemonic": "Pense à l'acronyme **V.I.E.** : pour négocier un sujet technique, parle de **Vitesse** future, d'**Impact** utilisateur et d'**Entretien** régulier."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Trouver les termes de l'alignement technique",
+            "summary": "Compléter un schéma de communication type pour présenter un compromis technique clair et persuasif aux parties prenantes.",
+            "gameKind": "fillblank",
+            "content": {
+              "intro": "À toi de jouer : remets de l'ordre dans les mots pour aligner technique et produit sans faire de vagues !",
+              "game": {
+                "kind": "fillblank",
+                "text": "Pour convaincre ton Product Owner sans jargon, tu dois relier chaque choix technique à la réalité du produit. Tout commence par une [[RFC]] pour ouvrir la discussion par écrit avec l'équipe. Lors de l'échange, plutôt qu'une unanimité parfaite, tu cherches le [[consentement]] en vérifiant l'absence d'objections bloquantes. Face au PO, tu traduis la dette technique en perte de [[vitesse]] de livraison future. Une fois l'accord trouvé, tu graves l'arbitrage dans un [[ADR]] et tu négocies un temps dédié pour préserver la [[stabilité]] du produit.",
+                "distractors": [
+                  "unanimité",
+                  "autorité",
+                  "refactorisation"
+                ],
+                "explanation": "Pour obtenir l'alignement de tous, la méthode est limpide : tu lances l'échange écrit avec une **RFC**, tu vises le **consentement** de l'équipe sans chercher l'unanimité absolue, puis tu parles au PO de **vitesse** et de **stabilité** plutôt que de code pur. Enfin, consigner le résultat dans un **ADR** évite de réécrire l'histoire six mois plus tard."
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Outils de facilitation technique",
+            "summary": "Notions clés autour des ADR, des critères de 'Done', de la mesure de la dette technique et des revues de code constructives.",
+            "gameKind": null,
+            "content": {
+              "intro": "Voici huit cartes mémo pour guider la technique avec finesse et outiller ton équipe au quotidien.",
+              "cards": [
+                {
+                  "front": "Qu'est-ce qu'un ADR (Architecture Decision Record) ?",
+                  "back": "C'est une fiche courte qui note le contexte d'un choix technique, la solution retenue et ses compromis. Elle évite d'oublier, six mois plus tard, le « pourquoi » d'une décision.",
+                  "emoji": "📝"
+                },
+                {
+                  "front": "À quoi sert une RFC par rapport à un ADR ?",
+                  "back": "La RFC lance la discussion écrite et recueille les avis de l'équipe avant de choisir. L'ADR, lui, immortalise la décision finale une fois le débat clos.",
+                  "emoji": "💬"
+                },
+                {
+                  "front": "Qu'appelle-t-on la « Definition of Done » (DoD) ?",
+                  "back": "C'est la liste d'exigences partagées (tests passés, documentation, revue validée) qu'une tâche doit impérativement respecter pour être considérée comme réellement terminée.",
+                  "emoji": "✅"
+                },
+                {
+                  "front": "Pourquoi la Definition of Done évite-t-elle les conflits ?",
+                  "back": "Elle rend les règles explicites et collectives. Tu n'as plus à juger au cas par cas : l'équipe s'auto-évalue selon des critères objectifs convenus ensemble.",
+                  "emoji": "🤝"
+                },
+                {
+                  "front": "Comment rendre la dette technique visible pour le Product Owner ?",
+                  "back": "En traduisant le code bancal en impacts concrets : ralentissement des livraisons futures, risque d'interruption de service ou pannes pour les clients payants.",
+                  "emoji": "🔍"
+                },
+                {
+                  "front": "En quoi consiste la règle des 80/20 négociée avec le PO ?",
+                  "back": "Allouer 80 % de l'effort aux fonctionnalités métier et sanctuariser 20 % pour l'entretien régulier du code, évitant ainsi les refontes géantes et anxiogènes.",
+                  "emoji": "⚖️"
+                },
+                {
+                  "front": "Quelle est la règle d'or d'une revue de code constructive ?",
+                  "back": "Critiquer le code, jamais la personne. Pose des questions ouvertes (« Que penses-tu de simplifier ici ? ») plutôt que des ordres péremptoires pour faire progresser ton collègue.",
+                  "emoji": "👓"
+                },
+                {
+                  "front": "Qu'est-ce que la « règle du boy-scout » en équipe ?",
+                  "back": "Laisser chaque zone de code un peu plus propre qu'on ne l'a trouvée en intervenant dessus. Un réflexe continu qui assainit le projet sans bloquer les livraisons.",
+                  "emoji": "🏕️"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Valider le leadership technique partagé",
+            "summary": "Contrôle des connaissances sur les choix d'architecture concertés et le dialogue constructif avec le produit.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à vérifier tes réflexes de Tech Lead ? C'est le moment de tester comment guider les choix techniques et dialoguer d'égal à égal avec le produit !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Quel est le rôle principal d'un document ADR (Architecture Decision Record) dans une équipe ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Lancer un appel à commentaires pour ouvrir un premier débat technique.",
+                      "correct": false,
+                      "rationale": "C'est le rôle de la RFC (Request for Comments), qui intervient avant la décision finale."
+                    },
+                    {
+                      "text": "Remplacer les revues de code pour accélérer les déploiements.",
+                      "correct": false,
+                      "rationale": "L'ADR formalise une orientation globale ; il ne remplace absolument pas la relecture du code au quotidien."
+                    },
+                    {
+                      "text": "Détailler le planning et les dates de livraison des prochains sprints.",
+                      "correct": false,
+                      "rationale": "L'ADR se concentre sur les choix d'architecture technique, pas sur la gestion de planning de projet."
+                    },
+                    {
+                      "text": "Consigner par écrit le choix technique retenu, son contexte et ses compromis.",
+                      "correct": true,
+                      "rationale": "C'est exactement sa mission : garder une trace courte et claire du « pourquoi » pour toute l'équipe dans la durée."
+                    }
+                  ],
+                  "explanation": "L'ADR sert de mémoire collective. En consignant le contexte, la solution retenue et ses conséquences sur une simple page, tu permets à l'équipe de comprendre six mois plus tard pourquoi ce choix précis a été fait.",
+                  "hint": "Pense à un document qui fait office de compte-rendu définitif après une discussion.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Pour faire accepter une décision technique, le rôle du Tech Lead est de concevoir la solution idéale seul dans son coin avant de l'annoncer au groupe.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Décider seul isole l'équipe, freine son adhésion et prive le projet des idées enrichissantes des autres développeurs."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Le rôle du lead est d'animer la réflexion collective pour faire émerger la meilleure solution avec l'équipe."
+                    }
+                  ],
+                  "explanation": "Imposer une solution toute faite suscite souvent de la résistance ou du désengagement, même si l'idée est brillante. Ton rôle ressemble à celui d'un guide de montagne : tu poses le cadre et les options, mais la route se choisit ensemble.",
+                  "hint": "Demande-toi si l'autorité naturelle repose sur l'ordre unilatéral ou sur l'écoute.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Tu constates qu'un module devient instable et ralentit les développements. Quelle formulation auprès de ton Product Owner favorise un accord rapide ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "« Ce code est mal écrit, nous devons bloquer les livraisons pendant un mois entier pour tout réécrire proprement. »",
+                      "correct": false,
+                      "rationale": "Cette demande anxiogène bloque le produit sans expliquer les gains concrets pour les utilisateurs."
+                    },
+                    {
+                      "text": "« Nous devons migrer vers un framework plus élégant car notre pile technique actuelle commence à dater. »",
+                      "correct": false,
+                      "rationale": "Un argument d'esthétique ou de mode technique ne prouve aucune valeur pour le produit ni pour l'entreprise."
+                    },
+                    {
+                      "text": "« L'équipe refuse d'ajouter de nouvelles fonctionnalités tant qu'on n'a pas refait l'architecture de fond en comble. »",
+                      "correct": false,
+                      "rationale": "Poser un ultimatum crée un rapport de force stérile au lieu de bâtir une alliance avec le produit."
+                    },
+                    {
+                      "text": "« Si on prend deux jours pour assainir cette partie, on évitera des pannes et la prochaine fonctionnalité prendra trois jours au lieu de dix. »",
+                      "correct": true,
+                      "rationale": "Tu traduis la technique en bénéfices métier directs : moins de risques et une livraison ultérieure bien plus rapide."
+                    }
+                  ],
+                  "explanation": "Le Product Owner n'est pas un adversaire : il a des engagements à tenir envers les utilisateurs. En chiffrant l'impact du nettoyage sur la stabilité et la vitesse future, tu l'aides à justifier cet investissement auprès des parties prenantes.",
+                  "hint": "Mets-toi à la place de quelqu'un qui gère la valeur métier : quel argument protège ses objectifs ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles approches concrètes permettent de traiter la dette technique sans paralyser la livraison des fonctionnalités ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Sanctualiser un temps récurrent (par exemple 20 % de l'effort par sprint) dédié à la santé du code.",
+                      "correct": true,
+                      "rationale": "Cette règle permet un entretien constant et prévisible, sans nécessiter d'interruption brutale de l'activité."
+                    },
+                    {
+                      "text": "Appliquer la règle du boy-scout en nettoyant légèrement le code rencontré lors de chaque tâche livrée.",
+                      "correct": true,
+                      "rationale": "De petites améliorations continues évitent l'accumulation de dégradations sans alourdir le calendrier."
+                    },
+                    {
+                      "text": "Masquer les chantiers de nettoyage dans les estimations sans jamais en parler au Product Owner.",
+                      "correct": false,
+                      "rationale": "Le manque de transparence finit toujours par briser le lien de confiance indispensable entre tech et produit."
+                    },
+                    {
+                      "text": "Attendre un incident majeur en production pour justifier une refonte complète auprès du management.",
+                      "correct": false,
+                      "rationale": "La politique du pire dégrade la confiance de toute l'entreprise et met inutilement les utilisateurs en danger."
+                    },
+                    {
+                      "text": "Exprimer chaque chantier technique en termes de risques de panne ou de gains de vitesse future.",
+                      "correct": true,
+                      "rationale": "Traduire la technique en langage métier facilite l'arbitrage conjoint des priorités avec le PO."
+                    }
+                  ],
+                  "explanation": "Pour éviter l'illusion du « grand soir » où l'on s'arrêterait un mois complet, l'entretien régulier est la clé. En combinant la règle des 20 % négociés, la discipline quotidienne du boy-scout et un dialogue transparent, la base de code reste saine sans conflit.",
+                  "hint": "Pense à des habitudes préventives et transparentes, plutôt qu'à des réactions d'urgence ou secrètes.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "truefalse",
+                  "question": "Dans une décision d'équipe, chercher le consentement consiste à vérifier que personne n'a d'objection majeure, plutôt qu'à attendre que 100 % du groupe soit totalement enthousiaste.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "Le consentement permet d'avancer sereinement sans rester coincé dans la quête illusoire d'une unanimité parfaite."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "Exiger l'adhésion totale de chacun mène directement à la paralysie et à des discussions sans fin."
+                    }
+                  ],
+                  "explanation": "L'unanimité parfaite est un piège : attendre que chacun soit conquis à 100 % bloque souvent les projets. Poser la question « Quelqu'un a-t-il une objection bloquante contre cette option ? » permet de respecter les réserves de chacun tout en gardant une équipe en mouvement.",
+                  "hint": "Demande-toi si l'absence d'objection grave suffit pour avancer ensemble.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Un débat technique sur un choix de composant s'éternise depuis trois réunions sans accord. Quelle est la bonne posture pour le Tech Lead ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Laisser les réunions se poursuivre jusqu'à ce qu'un développeur finisse par céder par épuisement.",
+                      "correct": false,
+                      "rationale": "Cette inaction use l'énergie collective et crée des frustrations durables au sein du groupe."
+                    },
+                    {
+                      "text": "Adopter immédiatement la solution du développeur le plus ancien pour clore le débat sans justification.",
+                      "correct": false,
+                      "rationale": "S'en remettre à l'ancienneté décourage les autres membres et ignore les compromis techniques réels."
+                    },
+                    {
+                      "text": "Supprimer définitivement le besoin technique pour ne mécontenter personne dans l'équipe.",
+                      "correct": false,
+                      "rationale": "Éviter le problème ne le résout pas et pénalise directement la qualité finale du produit."
+                    },
+                    {
+                      "text": "Rappeler l'objectif, synthétiser les deux meilleures options et trancher en explicitant les critères du choix.",
+                      "correct": true,
+                      "rationale": "Trancher en dernier recours avec des critères transparents débloque l'équipe tout en valorisant les échanges passés."
+                    }
+                  ],
+                  "explanation": "Trancher n'est jamais le point de départ d'un bon Tech Lead, mais c'est son dernier recours indispensable pour éviter l'enlisement. En posant des critères clairs (comme la simplicité ou la réévaluation à deux mois), tu assumes ta responsabilité tout en restant transparent.",
+                  "hint": "Le Tech Lead doit savoir mettre fin à la paralysie collective en expliquant le « pourquoi » de son arbitrage.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Pérenniser son rôle et dresser le premier bilan",
+        "description": "Fais le bilan de tes 90 premiers jours, rends ton équipe autonome et ancre ta légitimité sur la durée.",
+        "emoji": "🎯",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Le bilan des 90 premiers jours",
+            "summary": "Auto-évaluation de son intégration, feedback croisé avec l'équipe et son manager, ajustement de ses objectifs de lead pour les mois suivants.",
+            "gameKind": null,
+            "content": {
+              "intro": "Trois mois se sont écoulés depuis ton arrivée. C'est le moment idéal pour poser tes outils, prendre du recul et vérifier que tu avances dans la bonne direction.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le cap des trois mois",
+                  "markdown": "Trois mois, c'est le temps qu'il faut pour cesser d'être « le nouveau » ou « la nouvelle » et faire pleinement partie du collectif.\n\nAu début, tu as surtout observé, écouté et posé des questions. Aujourd'hui, l'équipe attend que tu t'affirmes un peu plus. Mais avant d'accélérer, tu as besoin d'un état des lieux honnête.\n\nCe bilan des **90 premiers jours** n'est pas un examen de passage scolaire. C'est une conversation sincère avec toi-même, ton équipe et ton responsable pour vérifier que vous regardez tous dans la même direction."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🪞",
+                  "title": "L'auto-évaluation en trois miroirs",
+                  "markdown": "Avant de demander l'avis des autres, commence par faire le point seul, au calme. Tu peux évaluer ton intégration sous **trois angles simples** :\n\n- **Toi et ton énergie** : te sens-tu à ta place ? Est-ce que tu prends du plaisir ou as-tu l'impression de t'épuiser à tout contrôler ?\n- **L'équipe** : le dialogue est-il fluide ? Les décisions se prennent-elles plus sereinement qu'à ton arrivée ?\n- **Le produit et la technique** : as-tu une vision claire de la dette technique et des priorités des prochaines semaines ?\n\nNote tes victoires, même modestes, mais aussi les sujets sur lesquels tu te sens encore hésitant. La lucidité est ta meilleure alliée."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🧭",
+                  "title": "La boussole du feedback croisé",
+                  "markdown": "Imagine un bateau en mer. Pour savoir où tu es, regarder ta propre carte ne suffit pas : il te faut le point de vue de l'équipage et la météo du port d'attache.\n\nLe **feedback croisé**, c'est exactement ça :\n\n1. **Avec l'équipe** : profite d'un point individuel ou d'un atelier d'équipe pour poser une question directe et simple : *« Qu'est-ce qui fonctionne bien depuis mon arrivée, et sur quoi devrais-je changer de posture ? »*\n2. **Avec ton manager** : présente tes constats d'abord, puis demande-lui : *« Est-ce que mes priorités correspondent toujours à ce que tu attends de mon rôle ? »*\n\nCroiser ces regards t'évite d'avancer à l'aveugle en te basant sur de simples suppositions."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du silence poli",
+                  "markdown": "Beaucoup de leads débutants tombent dans le même piège : ils demandent si tout va bien, on leur répond « oui, nickel », et ils s'arrêtent là.\n\nPar politesse ou pudeur, les collègues osent rarement critiquer spontanément leur lead. Si tu poses une question fermée comme *« Ça va avec moi ? »*, tu n'obtiendras rien d'utile.\n\nPour avoir de vrais retours, pose des questions précises qui invitent à la nuance :\n- *« Y a-t-il une décision récente où tu aurais aimé qu'on s'y prenne autrement ? »*\n- *« Qu'est-ce que je fais qui te fait perdre du temps ? »*"
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🚀",
+                  "title": "Ajuster ses objectifs pour la suite",
+                  "markdown": "Grâce à ces échanges, tu peux maintenant définir ta feuille de route pour les 3 à 6 mois qui viennent.\n\nTu quittes la posture d'observation pour devenir un véritable **facilitateur du quotidien** :\n\n- **Choisis un ou deux chantiers techniques majeurs** (par exemple, fiabiliser les déploiements ou documenter l'architecture essentielle).\n- **Identifie un point d'amélioration relationnel** (comme laisser plus d'espace aux plus discrets en réunion).\n- **Valide ces priorités avec ton responsable** pour être sûr d'avoir le temps et le soutien nécessaires.\n\nUn bon bilan ne se termine pas par une note, mais par une vision claire de la prochaine étape."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi est-il déconseillé de demander simplement « Est-ce que tout va bien ? » lors de son bilan de 90 jours ?",
+                  "options": [
+                    "Parce que la politesse pousse souvent les gens à répondre « oui » sans partager leurs vrais blocages.",
+                    "Parce que le rôle de tech lead interdit de demander l'avis de ses collègues.",
+                    "Parce qu'il vaut mieux attendre la fin de l'année pour recueillir des avis."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Une question fermée et vague incite à une réponse polie. Pour progresser, il vaut mieux inviter aux détails avec des questions ouvertes et bienveillantes."
+                },
+                {
+                  "question": "Quelle est la première étape recommandée pour réussir son bilan des 90 jours ?",
+                  "options": [
+                    "Attendre que le manager vienne spontanément fixer tous les objectifs.",
+                    "Faire une auto-évaluation lucide de son intégration avant de solliciter les retours extérieurs.",
+                    "Changer immédiatement tous les outils de l'équipe pour marquer son territoire."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Prendre un temps pour analyser soi-même ses réussites et ses doutes permet d'aborder les échanges avec l'équipe et le manager de façon claire et constructive."
+                }
+              ],
+              "keyTakeaways": [
+                "Le cap des 90 jours marque la transition entre la phase d'observation et l'action assumée.",
+                "L'auto-évaluation lucide permet d'aborder les échanges sans posture défensive.",
+                "Le feedback croisé (équipe et manager) évite de naviguer sur de simples impressions.",
+                "Poser des questions précises et ouvertes permet de dépasser les réponses polies mais creuses."
+              ],
+              "mnemonic": "Rappelle-toi du mot **CAP** : **C**onstat personnel (s'auto-évaluer), **A**vis croisés (écouter équipe et manager), **P**riorités ajustées (fixer la suite)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Associer défis et leviers d'action",
+            "summary": "Relier chaque situation complexe de fin d'intégration (démotivation, désaccord persistant, surcharge) au bon levier managérial ou organisationnel.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "Retrouve pour chaque défi de fin d'intégration le levier d'action qui débloque la situation !",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "Surcharge du lead",
+                    "b": "Déléguer des responsabilités techniques aux membres de l'équipe"
+                  },
+                  {
+                    "a": "Silence poli en équipe",
+                    "b": "Poser des questions précises invitant à la nuance"
+                  },
+                  {
+                    "a": "Désaccord technique persistant",
+                    "b": "Animer un atelier de décision collective structuré"
+                  },
+                  {
+                    "a": "Démotivation d'un développeur",
+                    "b": "Organiser un tête-à-tête pour écouter ses irritants"
+                  },
+                  {
+                    "a": "Doutes sur les priorités",
+                    "b": "Valider les attentes lors d'un point avec son manager"
+                  },
+                  {
+                    "a": "Dette technique envahissante",
+                    "b": "Cibler un ou deux chantiers majeurs pour le semestre"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Déléguer pour faire grandir l'équipe",
+            "summary": "Savoir déléguer des chantiers techniques majeurs, accompagner les juniors vers l'autonomie et éviter de devenir un point de blocage unique.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu as pris tes marques et l'équipe te fait confiance. Pourtant, un nouveau danger te guette : vouloir tout résoudre toi-même.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🤹",
+                  "title": "Le piège du super-héros solitaire",
+                  "markdown": "Quand on devient tech lead, le réflexe naturel face à un problème complexe est souvent : *« Je vais le coder moi-même, ça ira plus vite. »*\n\nSur le moment, c'est rassurant. Mais quelques semaines plus tard, le résultat est cruel :\n- Tu es débordé et tu passes tes soirées à éteindre des feux.\n- Ton équipe attend tes instructions pour la moindre décision.\n- Tu deviens le **goulot d'étranglement** du projet.\n\nÊtre un bon tech lead, ce n'est pas être la personne qui code le plus. C'est faire en sorte que l'équipe puisse avancer même si tu n'es pas là."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🌱",
+                  "title": "Déléguer n'est pas abandonner",
+                  "markdown": "Déléguer fait parfois peur parce qu'on confond souvent deux choses très différentes :\n\n- **Se débarrasser d'une corvée** : donner une tâche sans contexte ni accompagnement et espérer que tout se passe bien.\n- **Déléguer pour faire grandir** : confier la responsabilité d'un sujet en restant disponible pour guider sans faire à la place.\n\nQuand tu délègues un chantier important, tu transmets du pouvoir de décision. Tu définis clairement **l'objectif final** et **le cadre**, mais tu laisses la personne libre du chemin à emprunter."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🚲",
+                  "title": "L'apprentissage du vélo",
+                  "markdown": "Pense à la manière dont on apprend à faire du vélo sans les petites roues :\n\n1. Au tout début, tu tiens fermement le guidon et la selle (tu montres l'exemple en binôme).\n2. Puis, tu gardes une main légère sur le dos du cycliste (tu relis ses plans, tu fais des points réguliers).\n3. Enfin, tu restes sur le trottoir et tu regardes (tu réponds à ses questions s'il t'appelle).\n\nSi tu t'assieds sur le vélo à sa place, la personne n'apprendra jamais à rouler. Ton rôle de lead est d'ajuster ta présence au niveau d'autonomie de ton équipier."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛠️",
+                  "title": "Confier une refonte à un profil junior",
+                  "markdown": "Imaginons que l'équipe doive moderniser le module de facturation. Tu pourrais le faire en trois jours, mais tu choisis de le confier à Thomas, développeur junior.\n\nVoici comment organiser cette délégation avec succès :\n\n- **Le cadrage partagé** : vous passez une heure ensemble devant un tableau blanc pour définir le problème et les critères de succès.\n- **La proposition autonome** : Thomas rédige une courte note technique avec la solution qu'il envisage.\n- **La relecture bienveillante** : tu lui poses des questions ouvertes (*« Qu'est-ce qui se passe si l'API externe ne répond pas ? »*) au lieu de corriger directement.\n- **La célébration** : lors de la mise en production, c'est Thomas qui présente le travail à l'équipe."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la micro-gestion",
+                  "markdown": "Le risque numéro un quand on délègue, c'est de reprendre la main au premier faux pas.\n\nSi tu surveilles chaque ligne de code en temps réel ou si tu réécris en cachette le travail le soir, tu envoies un message destructeur : *« Je ne te fais pas confiance. »*\n\nAccepte que la solution retenue soit différente de celle que tu aurais codée. Tant qu'elle respecte les standards de qualité, de sécurité et de lisibilité, c'est une victoire pour l'autonomie de l'équipe."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Le cap vers l'autonomie durable",
+                  "markdown": "Pour réussir à déléguer sereinement :\n\n- **Évalue la charge mentale** : si tu es indispensable sur chaque pull request ou chaque décision, délègue un domaine complet à un pair.\n- **Fixe le « quoi », libère le « comment »** : clarifie le résultat attendu et laisse l'équipier proposer sa démarche.\n- **Mets en place des garde-fous** : des points d'étape courts et convenus d'avance rassurent tout le monde sans étouffer.\n\nTa plus belle réussite de tech lead ? Voir ton équipe livrer sereinement un gros chantier pendant que tu es en vacances."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle est la meilleure réaction si un développeur propose une solution technique différente de celle que tu aurais choisie ?",
+                  "options": [
+                    "L'accepter avec bienveillance si elle remplit les objectifs et respecte les standards de qualité.",
+                    "Réécrire le code soi-même en soirée pour s'assurer que c'est parfait.",
+                    "Lui imposer ta propre solution, car le tech lead a toujours le dernier mot sur l'implémentation."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Déléguer implique d'accepter d'autres manières de faire. Si la solution est robuste et maintenable, laisser l'équipier choisir son approche développe son autonomie et sa confiance."
+                },
+                {
+                  "question": "Pourquoi le tech lead ne doit-il pas prendre systématiquement les tâches les plus complexes ?",
+                  "options": [
+                    "Pour pouvoir passer ses journées uniquement en réunion de cadrage.",
+                    "Pour éviter de devenir un point de blocage unique et permettre à l'équipe de monter en compétences.",
+                    "Parce que les tech leads ne sont plus censés toucher au code du projet."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Si tu es la seule personne capable de résoudre les problèmes critiques, l'équipe stagne et le projet s'arrête dès que tu t'absentes."
+                }
+              ],
+              "keyTakeaways": [
+                "Déléguer ne veut pas dire abandonner : c'est donner un objectif clair avec un filet de sécurité bienveillant.",
+                "Définis le résultat attendu (le « quoi ») et laisse ton équipe imaginer la solution (le « comment »).",
+                "Ta valeur ne se mesure pas au nombre de lignes que tu écris, mais à l'autonomie collective que tu crées."
+              ],
+              "mnemonic": "Rappelle-toi de la règle du TGV : Tu fixes la Tâche (le cap), tu donnes les Garde-fous (les rails), et tu laisses la Vitesse à l'équipier."
+            }
+          },
+          {
+            "type": "boss",
+            "title": "Le grand saut du Tech Lead accompli",
+            "summary": "Mise en situation complète : gérer l'arrivée dans une équipe réticente, arbitrer un conflit d'architecture, et formaliser un plan d'action à 3 mois.",
+            "gameKind": null,
+            "content": {
+              "intro": "Voici le Gardien du Statu Quo ! Ce colosse redoutable est nourri par les non-dits, le code non documenté et les vieilles habitudes bien ancrées. Montre-lui toute la force de ta posture de Tech Lead pour libérer le potentiel de ton équipe !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Dès ta première semaine, tu tombes sur un bout de code particulièrement obscur et mal conçu. Quelle est la meilleure attitude à adopter ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Réécrire discrètement la fonction durant le week-end pour montrer l'exemple à l'équipe.",
+                      "correct": false,
+                      "rationale": "C'est le piège classique du héros : tu risques de casser des fonctionnalités cachées et de blesser l'équipe sans rien partager."
+                    },
+                    {
+                      "text": "Comprendre les contraintes passées et l'historique qui ont mené à ce choix avant de proposer quoi que ce soit.",
+                      "correct": true,
+                      "rationale": "C'est la règle d'or : une pratique curieuse cache presque toujours un contexte ou une urgence passée qu'il faut d'abord élucider."
+                    },
+                    {
+                      "text": "Pointer du doigt cette fonction lors du stand-up pour faire réagir son auteur.",
+                      "correct": false,
+                      "rationale": "Humilier ou pointer une erreur devant le groupe détruit immédiatement la sécurité psychologique nécessaire."
+                    },
+                    {
+                      "text": "Consigner immédiatement cette fonction dans un rapport de blâme pour le management.",
+                      "correct": false,
+                      "rationale": "Ton rôle de Tech Lead est de construire la confiance technique et humaine, jamais d'agir comme un auditeur punitif."
+                    }
+                  ],
+                  "explanation": "Avant de toucher ou de critiquer une ligne de code, demande-toi toujours pourquoi elle a été écrite ainsi. Ce respect du passé montre à ton équipe que tu ne viens pas juger, mais comprendre.",
+                  "hint": "Pense à la posture d'observation bienveillante : cherche le 'pourquoi' avant de juger le résultat.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Lorsqu'un bogue critique paralyse la production, la première étape indispensable pour un bon Tech Lead consiste à identifier nommément le développeur responsable de l'erreur.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Chercher un coupable individuel installe la peur et pousse l'équipe à cacher ses erreurs au lieu d'en parler."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Dans une équipe saine, on cherche comment le système ou les processus ont rendu cette erreur possible, sans jamais viser une personne."
+                    }
+                  ],
+                  "explanation": "La sécurité psychologique repose sur ce principe : on attaque le problème et le système, jamais les personnes. Quand un bogue survient, la vraie question est « comment nos tests ou notre relecture ont-ils laissé passer cela ? ».",
+                  "hint": "Demande-toi si trouver un coupable aide vraiment à éviter que le bogue ne se reproduise à l'avenir.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Tu organises ton premier entretien individuel avec un développeur senior qui semble distant. Comment orienter cet échange ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Lui détailler ta vision technique sur 6 mois pour lui prouver immédiatement ton expertise.",
+                      "correct": false,
+                      "rationale": "Monopoliser la parole dès le départ renforce le sentiment que tu n'es pas là pour écouter ses besoins."
+                    },
+                    {
+                      "text": "Lui laisser la majeure partie du temps de parole en posant des questions ouvertes sur son quotidien et ses irritants.",
+                      "correct": true,
+                      "rationale": "Viser environ 80 % d'écoute active permet d'accueillir son ressenti et de créer un vrai lien de confiance sans imposer d'agenda."
+                    },
+                    {
+                      "text": "Lui promettre de résoudre personnellement tous ses problèmes avant la fin de la semaine.",
+                      "correct": false,
+                      "rationale": "Faire des promesses intenables pour faire plaisir mine ta crédibilité dès les premiers jours."
+                    },
+                    {
+                      "text": "Ouvrir ton ordinateur portable pour évaluer ligne par ligne ses dernières contributions de code.",
+                      "correct": false,
+                      "rationale": "L'écran crée une barrière visuelle et transforme une discussion humaine en inspection stressante."
+                    }
+                  ],
+                  "explanation": "Ce premier tête-à-tête n'est ni un examen ni un cours magistral : c'est un moment d'écoute privilégié. Préfère un simple carnet et laisse ton collègue exprimer librement ce qui l'aide ou le ralentit.",
+                  "hint": "Rappelle-toi la règle des 80/20 pour la répartition du temps de parole lors d'un premier tête-à-tête.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Submergé par les questions de l'équipe et les urgences, tu te surprends à corriger les tickets toi-même le soir pour ne pas ralentir le sprint. De quoi s'agit-il ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "D'une preuve de leadership directif attendue par le management.",
+                      "correct": false,
+                      "rationale": "Le management attend d'un Tech Lead qu'il organise et rende l'équipe autonome, pas qu'il devienne un goulot d'étranglement."
+                    },
+                    {
+                      "text": "D'une méthode efficace pour auditer la vitesse réelle du code produit.",
+                      "correct": false,
+                      "rationale": "Agir en solitaire dans son coin ne permet en rien de mesurer ou d'améliorer la vélocité collective."
+                    },
+                    {
+                      "text": "Du piège du héros, qui crée une dépendance envers toi et empêche l'équipe de progresser.",
+                      "correct": true,
+                      "rationale": "Vouloir tout sauver seul épuise le Tech Lead et prive les membres de l'équipe de l'opportunité d'apprendre par eux-mêmes."
+                    },
+                    {
+                      "text": "D'une saine gestion de l'urgence indispensable pendant la phase d'intégration.",
+                      "correct": false,
+                      "rationale": "Travailler la nuit pour compenser les manques de l'équipe n'est ni sain ni durable pour le collectif."
+                    }
+                  ],
+                  "explanation": "Le piège du héros donne l'illusion d'être efficace, mais il masque les vrais problèmes d'autonomie de l'équipe. Ta mission n'est pas d'éteindre chaque feu seul, mais d'apprendre aux autres à manier la lance à incendie.",
+                  "hint": "Que se passe-t-il pour l'équipe si le Tech Lead tombe malade après avoir tout pris sur ses épaules ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Quels outils documentaires et collaboratifs permettent de cadrer sainement une décision technique collective ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Un tableau de réprimandes affichant les développeurs qui n'ont pas respecté l'architecture.",
+                      "correct": false,
+                      "rationale": "Cet outil toxique détruit la sécurité psychologique et ne participe en rien à la prise de décision."
+                    },
+                    {
+                      "text": "L'ADR (Architecture Decision Record), pour consigner la décision finale, son contexte et ses compromis acceptés.",
+                      "correct": true,
+                      "rationale": "L'ADR sert de mémoire écrite au projet pour que l'équipe garde une trace claire du 'pourquoi' d'un choix."
+                    },
+                    {
+                      "text": "La RFC (Request for Comments), pour soumettre une idée au débat et recueillir les retours de l'équipe par écrit.",
+                      "correct": true,
+                      "rationale": "La RFC structure la réflexion en amont et donne à chacun le temps de lire, réfléchir et commenter sans pression."
+                    },
+                    {
+                      "text": "Un email envoyé à minuit par le Tech Lead imposant le choix d'une bibliothèque sous 24 heures.",
+                      "correct": false,
+                      "rationale": "C'est une décision imposée unilatéralement qui ne sollicite aucun alignement collégial."
+                    }
+                  ],
+                  "explanation": "La RFC et l'ADR sont les deux faces d'une décision sereine : la RFC permet de débattre collectivement et posément, tandis que l'ADR grave dans le marbre le choix retenu avec ses raisons.",
+                  "hint": "Cherche les deux approches écrites qui favorisent la discussion transparente puis gardent la mémoire du projet.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Le Product Owner (PO) refuse d'accorder du temps pour refactoriser un module très fragile. Quel est le meilleur argument pour le convaincre ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Traduire la dette en risques concrets pour le produit : ralentissement des livraisons futures, pannes fréquentes et coûts accrus.",
+                      "correct": true,
+                      "rationale": "Parler le langage du produit et de la valeur permet au PO de mesurer les conséquences directes sur les utilisateurs et le planning."
+                    },
+                    {
+                      "text": "Lui expliquer en détail les principes de programmation orientée objet qu'il ne maîtrise pas.",
+                      "correct": false,
+                      "rationale": "Assommer le PO de jargon technique crée de l'incompréhension et renforce le blocage mutuel."
+                    },
+                    {
+                      "text": "Exiger l'arrêt complet des développements fonctionnels pendant 2 mois pour une réécriture totale.",
+                      "correct": false,
+                      "rationale": "Les refontes monstres font peur au métier ; il est bien plus réaliste de négocier un effort régulier (ex. 20 % par sprint)."
+                    },
+                    {
+                      "text": "Menacer de bloquer les prochains déploiements si ce chantier n'est pas priorisé immédiatement.",
+                      "correct": false,
+                      "rationale": "Le chantage détruit la relation de partenariat indispensable entre la technique et le produit."
+                    }
+                  ],
+                  "explanation": "Un PO ne gère pas du code, il gère de la valeur et des risques. Pour te faire entendre, montre-lui en quoi cette dette technique le ralentira demain ou fera fuir les utilisateurs lors de la prochaine mise à jour.",
+                  "hint": "Pour convaincre un partenaire métier, parle d'impact sur le produit plutôt que de propreté théorique du code.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q7",
+                  "kind": "single",
+                  "question": "Lors d'un débat houleux sur le choix d'un nouveau système de cache, deux développeurs campent sur leurs positions. Quelle posture de décision collégiale dois-tu adopter ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Prolonger les réunions quotidiennes jusqu'à ce que l'un des deux abandonne par fatigue.",
+                      "correct": false,
+                      "rationale": "L'usure crée de l'amertume et n'aboutit jamais à une adhésion sincère."
+                    },
+                    {
+                      "text": "Tirer le choix technique à pile ou face pour rester parfaitement neutre.",
+                      "correct": false,
+                      "rationale": "Le hasard n'a pas sa place dans un arbitrage d'ingénierie ; une décision doit toujours reposer sur des critères objectifs."
+                    },
+                    {
+                      "text": "Trancher arbitrairement dès la première minute pour montrer qui commande dans l'équipe.",
+                      "correct": false,
+                      "rationale": "Trancher seul est un dernier recours en cas de blocage avéré, pas le point de départ d'une réflexion."
+                    },
+                    {
+                      "text": "Chercher le consentement en demandant si quelqu'un a une objection rédhibitoire pour l'équipe, plutôt que viser l'unanimité parfaite.",
+                      "correct": true,
+                      "rationale": "Le principe du consentement ('puis-je vivre avec ce choix sans mettre le projet en péril ?') débloque la situation sans forcer un accord total irréaliste."
+                    }
+                  ],
+                  "explanation": "L'unanimité absolue est un mythe qui mène souvent à la paralysie. En tant que Tech Lead, invite l'équipe à chercher le consentement : 'Est-ce que cette solution présente un risque vital que nous ne pouvons pas tolérer ?'. Si la réponse est non, on avance !",
+                  "hint": "Distingue l'adhésion parfaite de l'absence d'objection bloquante pour avancer.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q8",
+                  "kind": "multiple",
+                  "question": "Tu souhaites déléguer la mise en place d'un nouveau pipeline CI/CD à un développeur moins expérimenté. Quelles actions garantissent une délégation réussie ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Mettre en place des points d'étape réguliers pour répondre à ses doutes et lui offrir un filet de sécurité.",
+                      "correct": true,
+                      "rationale": "Déléguer ne signifie pas abandonner : le Tech Lead reste disponible pour débloquer sans faire à la place de l'autre."
+                    },
+                    {
+                      "text": "Définir clairement le résultat attendu (le 'quoi') tout en lui laissant explorer la solution technique (le 'comment').",
+                      "correct": true,
+                      "rationale": "Cadrer l'objectif tout en laissant la liberté de mise en œuvre stimule la créativité et responsabilise le développeur."
+                    },
+                    {
+                      "text": "Vérifier chaque commande qu'il tape en temps réel derrière son épaule tout au long de la journée.",
+                      "correct": false,
+                      "rationale": "Le micro-management asphyxie l'autonomie et prouve un manque flagrant de confiance."
+                    },
+                    {
+                      "text": "Lui confier le sujet sans aucune consigne et juger son travail uniquement à la fin du trimestre.",
+                      "correct": false,
+                      "rationale": "C'est de l'abandon, source d'anxiété majeure et d'erreurs évitables pour un développeur en apprentissage."
+                    }
+                  ],
+                  "explanation": "Bien déléguer, c'est trouver le juste milieu entre l'abandon et le micro-management. Donne une destination claire, laisse ton équipier tenir le volant, et reste sur le siège passager pour l'aider à lire la carte en cas de besoin.",
+                  "hint": "Pense à ce qui favorise l'autonomie tout en évitant le sentiment d'abandon ou d'étouffement.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q9",
+                  "kind": "single",
+                  "question": "Arrivé au terme de tes 90 premiers jours, tu prépares ton premier bilan d'étape. Quelle est la démarche la plus constructive ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Croiser ton auto-évaluation avec les retours transparents de ton équipe et de ton manager pour ajuster tes priorités.",
+                      "correct": true,
+                      "rationale": "Le feedback croisé permet de valider que ta vision correspond bien au vécu de tes collègues et aux attentes du management."
+                    },
+                    {
+                      "text": "Rédiger un bilan unilatéral listant uniquement tes succès personnels pour obtenir une promotion immédiate.",
+                      "correct": false,
+                      "rationale": "Un bilan d'intégration n'est pas un exercice d'auto-glorification, mais un moment d'ajustement lucide et collectif."
+                    },
+                    {
+                      "text": "Considérer que si personne ne s'est plaint ouvertement, c'est que tout est absolument parfait.",
+                      "correct": false,
+                      "rationale": "Le silence ne signifie pas l'adhésion : les gens hésitent souvent à critiquer leur lead sans une invitation explicite et sécurisante."
+                    },
+                    {
+                      "text": "Attendre passivement que ton manager vienne t'évaluer sans rien solliciter auprès de l'équipe.",
+                      "correct": false,
+                      "rationale": "Un Tech Lead est proactif : il va chercher le feedback sur le terrain pour améliorer en continu son accompagnement."
+                    }
+                  ],
+                  "explanation": "Le cap des 90 jours conclut ta phase d'observation et de premiers réglages. Récolter des retours francs auprès de tes pairs et de ta hiérarchie te donne une boussole précise pour bâtir les actions du trimestre suivant.",
+                  "hint": "Comment t'assurer que tes impressions personnelles correspondent à la réalité vécue par ton entourage ?",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q10",
+                  "kind": "single",
+                  "question": "À l'issue de tes 90 jours, tu constates que les déploiements restent manuels et redoutés par tous. Comment formaliser ton plan d'action pour les 3 prochains mois ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Co-construire avec l'équipe un plan d'automatisation progressive, négocier 20 % de temps avec le PO et désigner des référents techniques pour chaque étape.",
+                      "correct": true,
+                      "rationale": "Cette démarche allie vision partagée, accord produit réaliste et responsabilisation des équipiers sans surcharger personne."
+                    },
+                    {
+                      "text": "Prendre en charge l'écriture de tous les scripts seul pendant tes congés pour ne pas déranger le sprint.",
+                      "correct": false,
+                      "rationale": "Tu retombes ici en plein dans le piège du héros, au détriment de ta santé et de la montée en compétences de l'équipe."
+                    },
+                    {
+                      "text": "Désigner le développeur le plus junior pour qu'il s'occupe de toutes les livraisons manuelles à l'avenir.",
+                      "correct": false,
+                      "rationale": "Déplacer la corvée sur une seule personne ne résout aucunement la fragilité technique du système."
+                    },
+                    {
+                      "text": "Imposer un arrêt complet de toutes les livraisons tant que l'équipe n'a pas atteint un taux d'automatisation de 100 %.",
+                      "correct": false,
+                      "rationale": "Bloquer unilatéralement la valeur métier crée une rupture immédiate de confiance avec le PO et la direction."
+                    }
+                  ],
+                  "explanation": "Voilà l'essence même du Tech Lead accompli : transformer un problème récurrent en une opportunité de progression collective. En associant ton équipe à la solution et en négociant sereinement avec le PO, tu crées une amélioration durable !",
+                  "hint": "Choisis l'option qui combine alignement métier, montée en compétences de l'équipe et progrès technique régulier.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

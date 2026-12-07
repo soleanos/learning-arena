@@ -1,0 +1,1951 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-07T21:03:34.535Z",
+  "published": {
+    "slug": "sql-pour-tech-lead-maitrise-performance-et-bonnes-pratiques",
+    "authorName": null,
+    "authorAvatar": null,
+    "publishedAt": "2026-12-07T20:55:26.175Z"
+  },
+  "brief": {
+    "topic": "SQL pour tech lead (rafraîchissement des connaissances)",
+    "level": "intermediaire",
+    "goal": "assurer le poste de tech lead sur le périmètre SQL",
+    "timePerDay": "30 minutes",
+    "isTechnical": false,
+    "codeLanguage": null,
+    "codeExercises": "editor",
+    "language": "français",
+    "interests": "requêtes complexes, performances, bonnes pratiques"
+  },
+  "plan": {
+    "title": "SQL pour Tech Lead : Maîtrise, Performance et Bonnes Pratiques",
+    "tagline": "Pilote tes équipes et sécurise tes bases de données avec des choix d'architecture solides et performants.",
+    "description": "Ce parcours passe en revue les compétences clés attendues d'un Tech Lead sur SQL. Tu y consolideras tes connaissances en requêtage avancé, en optimisation des requêtes et en stratégie d'indexation. Tu apprendras aussi à mener des revues de code rigoureuses et à garantir des migrations sans coupure de service.",
+    "emoji": "🦉",
+    "color": "sky",
+    "skills": [
+      "Concevoir des schémas de données équilibrés entre intégrité et performance",
+      "Exploiter les fonctions de fenêtrage et requêtes récursives avec élégance",
+      "Analyser un plan d'exécution et cibler la bonne stratégie d'indexation",
+      "Gérer les niveaux d'isolation et éviter les verrous bloquants en production",
+      "Revoir le code SQL d'une équipe et orchestrer des migrations zéro interruption"
+    ],
+    "estimatedMinutes": 180,
+    "modules": [
+      {
+        "title": "Modélisation robuste et intégrité",
+        "description": "Pose les fondations nécessaires pour cadrer les choix de conception et éviter la dette technique précoce.",
+        "emoji": "📐",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Penser le schéma : normalisation et arbitrages pragmatiques",
+            "summary": "Formes normales (1NF, 2NF, 3NF), compromis entre dénormalisation contrôlée et coût de mise à jour, intégrité référentielle, contraintes métiers (CHECK, UNIQUE, NOT NULL).",
+            "gameKind": null,
+            "content": {
+              "intro": "As-tu déjà passé des heures à réparer des données corrompues en production simplement parce qu'un même utilisateur avait deux adresses différentes enregistrées à deux endroits ? Concevoir un bon schéma SQL, c'est s'épargner des nuits blanches.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le coût invisible d'un mauvais schéma",
+                  "markdown": "En tant que Tech Lead, ton premier rôle sur une base de données n'est pas d'écrire des requêtes spectaculaires. C'est de **rendre les données impossibles à corrompre** par inadvertance.\n\nQuand un schéma est mal pensé, le code applicatif doit compenser avec des vérifications partout. Le jour où un script d'import ou un collègue pressé contourne ces règles dans le code, la base se remplit d'incohérences.\n\nLa solution existe depuis les années 70 : **la normalisation**, complétée par des **contraintes solides** directement posées dans le moteur SQL."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📐",
+                  "title": "Les trois formes normales sans le jargon",
+                  "markdown": "La normalisation sert à éliminer les répétitions et à s'assurer que chaque donnée est rangée exactement là où elle doit l'être.\n\n* **1ère Forme Normale (1NF) — Des valeurs atomiques :** Pas de listes dans une seule colonne. Au lieu d'écrire `tags = 'sql, techlead, backend'`, on crée une ligne par tag ou une table dédiée. Chaque colonne ne contient qu'une seule information indivisible.\n* **2ème Forme Normale (2NF) — Dépendance totale à la clé :** Chaque information de la ligne doit dépendre de la clé primaire entière, pas seulement d'un morceau de celle-ci (dans le cas de clés composites).\n* **3ème Forme Normale (3NF) — Pas de dépendance transitive :** Une colonne ne doit dépendre que de la clé primaire, jamais d'une autre colonne non clé. Par exemple, si tu stockes `code_postal` et `nom_ville`, `nom_ville` dépend du code postal, pas directement du client. Il mérite sa propre table."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🗄️",
+                  "title": "L'armoire de bureau bien ordonnée",
+                  "markdown": "Imagine que tu gères des dossiers clients papier.\n\nSi tu recopies l'adresse complète du client sur chaque facture, que se passe-t-il quand il déménage ? Tu dois retrouver **toutes** ses anciennes factures pour corriger l'adresse, avec le risque d'en oublier la moitié.\n\nNormaliser, c'est créer **une seule fiche client** avec son adresse, et noter uniquement son identifiant sur les factures. Tu modifies l'adresse à un seul endroit, et le changement est immédiatement visible partout.\n\nC'est la règle d'or : **une seule source de vérité pour chaque fait**."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛡️",
+                  "title": "Verrouiller les règles avec les contraintes SQL",
+                  "markdown": "Le moteur de base de données est ton meilleur allié : il applique les règles plus vite et plus sûrement que ton code d'application.\n\nVoici les quatre garde-fous indispensables :\n\n```sql\nCREATE TABLE commandes (\n    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    client_id BIGINT NOT NULL REFERENCES clients(id),\n    montant_ht NUMERIC(10, 2) NOT NULL CHECK (montant_ht >= 0),\n    statut TEXT NOT NULL CHECK (statut IN ('en_attente', 'payee', 'annulee')),\n    reference_facture TEXT UNIQUE\n);\n```\n\n* `NOT NULL` : empêche les trous noirs logiques (`NULL` n'est pas zéro ni du texte vide).\n* `REFERENCES` (clé étrangère) : impossible d'avoir une commande orpheline sans client.\n* `CHECK` : garantit qu'un montant n'est jamais négatif et restreint les statuts autorisés.\n* `UNIQUE` : garantit qu'une référence n'existe jamais en double."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚖️",
+                  "title": "Le piège : dénormaliser trop tôt",
+                  "markdown": "On entend souvent : *« Normaliser crée trop de jointures, ça ralentit les requêtes, dénormalisons pour aller plus vite ! »*\n\nC'est presque toujours une mauvaise idée au démarrage :\n* **Les jointures sur clés indexées sont ultra rapides** pour un moteur SQL moderne.\n* **Dénormaliser a un coût caché lourd** : chaque mise à jour devient plus lente et risquée, car il faut synchroniser plusieurs colonnes réparties dans la base.\n\nEn tant que Tech Lead, adopte cette posture : **normalise par défaut**. Tu ne dénormaliseras qu'en cas de preuve mesurée (plan d'exécution, goulet d'étranglement avéré en lecture) et toujours de manière contrôlée."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🦉",
+                  "title": "La boussole du Tech Lead",
+                  "markdown": "Pour chaque nouvelle table ou évolution de schéma, pose-toi ces trois questions simples :\n\n1. **Ce fait est-il stocké à un seul endroit ?** (Si non, sépare les tables).\n2. **Les colonnes sont-elles protégées par le moteur ?** (`NOT NULL`, types précis, contraintes `CHECK`).\n3. **Mes relations sont-elles blindées ?** (Clés étrangères systématiques pour éviter les données orphelines).\n\nUn schéma propre et strict aujourd'hui, c'est des dizaines de bugs évités demain."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Une table stocke `client_id`, `produit_id`, `prix_unitaire` et `description_produit`. Quelle règle de normalisation est directement violée si la description dépend uniquement du produit ?",
+                  "options": [
+                    "La 1ère Forme Normale (1NF), car la description contient du texte long.",
+                    "La 2ème Forme Normale (2NF) ou 3NF, car une information du produit dépend d'une clé partielle ou intermédiaire plutôt que de l'entité de la table.",
+                    "Aucune, c'est la structure optimale recommandée pour éviter une jointure."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Exactement ! `description_produit` dépend uniquement de `produit_id` et non de la commande ou de l'association. Si la description change, tu devrais mettre à jour plusieurs lignes. Elle doit vivre dans la table `produits`."
+                },
+                {
+                  "question": "Quelle contrainte SQL est la plus adaptée pour s'assurer qu'un compte bancaire ne passe jamais en solde négatif non autorisé ?",
+                  "options": [
+                    "Une contrainte FOREIGN KEY vers une table de plafonds.",
+                    "Une contrainte CHECK (solde >= 0).",
+                    "Une contrainte NOT NULL sur la colonne solde."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Parfait ! La contrainte `CHECK` vérifie que la valeur insérée ou modifiée respecte une expression booléenne stricte. Le moteur rejettera toute écriture qui rend le solde négatif."
+                }
+              ],
+              "keyTakeaways": [
+                "La normalisation (1NF, 2NF, 3NF) vise un seul objectif : chaque fait élémentaire ne réside qu'à un seul endroit.",
+                "Les contraintes SQL (NOT NULL, CHECK, UNIQUE, FOREIGN KEY) sont la première ligne de défense de ton intégrité métier.",
+                "Normalise toujours par défaut ; ne dénormalise que face à un problème avéré de performance en lecture mesuré sur données réelles.",
+                "Un moteur relationnel sait exécuter des jointures sur clés indexées de façon très performante : ne les crains pas sans mesure préalable."
+              ],
+              "mnemonic": "Pour la 3NF, retiens la formule célèbre : chaque colonne doit dépendre de la clé, de toute la clé, et de rien que la clé."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Démêler normalisation et dénormalisation",
+            "summary": "Différencier les cas d'usage où normaliser protège la donnée de ceux où dénormaliser soulage les lectures analytiques.",
+            "gameKind": "categorize",
+            "content": {
+              "intro": "Pour arbitrer sereinement lors de tes revues de code, entraîne-toi à choisir le bon modèle selon le besoin métier.",
+              "game": {
+                "kind": "categorize",
+                "prompt": "Classe chaque cas d'usage selon l'approche de modélisation la plus adaptée.",
+                "categories": [
+                  {
+                    "id": "norm",
+                    "label": "Normalisation stricte",
+                    "emoji": "🛡️"
+                  },
+                  {
+                    "id": "denorm",
+                    "label": "Dénormalisation ciblée",
+                    "emoji": "⚡"
+                  }
+                ],
+                "items": [
+                  {
+                    "text": "Enregistrement des virements bancaires et de leurs lignes de transaction",
+                    "categoryId": "norm",
+                    "explanation": "L'intégrité transactionnelle absolue prime pour éviter toute perte ou désynchronisation financière."
+                  },
+                  {
+                    "text": "Tableau de bord affichant le chiffre d'affaires consolidé par pays",
+                    "categoryId": "denorm",
+                    "explanation": "Pré-calculer les agrégats évite de recalculer des millions de lignes à chaque affichage."
+                  },
+                  {
+                    "text": "Gestion des adresses de facturation et de livraison d'un client",
+                    "categoryId": "norm",
+                    "explanation": "Avoir une source de vérité unique évite de corriger les doublons au moindre déménagement."
+                  },
+                  {
+                    "text": "Catalogue produit public exigeant des réponses sous les dix millisecondes",
+                    "categoryId": "denorm",
+                    "explanation": "Aplatir les données permet d'éliminer les jointures répétitives sur un trafic très dense en lecture."
+                  },
+                  {
+                    "text": "Attribution des rôles et permissions de sécurité pour chaque utilisateur",
+                    "categoryId": "norm",
+                    "explanation": "Les tables de jonction garantissent des règles d'accès strictes sans incohérence possible."
+                  },
+                  {
+                    "text": "Stockage des métriques mensuelles archivées sur les cinq dernières années",
+                    "categoryId": "denorm",
+                    "explanation": "Les données du passé ne changeant plus, stocker des totaux figés accélère considérablement l'analytique."
+                  },
+                  {
+                    "text": "Suivi du cycle de vie et des statuts d'un contrat juridique",
+                    "categoryId": "norm",
+                    "explanation": "Des contraintes de clés étrangères et d'unicité protègent l'historique légal contre toute corruption."
+                  },
+                  {
+                    "text": "Compteur total de réactions affiché sur un fil d'actualité très fréquenté",
+                    "categoryId": "denorm",
+                    "explanation": "Maintenir une colonne de compteur soulage la base d'un COUNT coûteux à chaque vue."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Choisir les bons types et structurer les clés",
+            "summary": "Impact des types de données sur le stockage et la mémoire (INT vs BIGINT, VARCHAR vs TEXT, UUID v4 vs v7), clés primaires naturelles vs techniques, colonnes générées et formats semi-structurés (JSONB).",
+            "gameKind": null,
+            "content": {
+              "intro": "En tant que tech lead, tu vois souvent passer des schémas où chaque clé est un UUID au hasard et chaque texte un grand champ fourre-tout. Prenons un moment pour peser l'impact réel de ces petits choix sur la mémoire, le disque et les performances futures de ton équipe.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "📐",
+                  "title": "L'effet papillon d'un simple type de colonne",
+                  "markdown": "Quand une table compte 100 lignes, n'importe quel type fait l'affaire. Mais à 100 millions de lignes, une colonne mal calibrée ne prend pas juste un peu de place sur le disque : elle encombre surtout la **mémoire vive (RAM)**.\n\nMoins tes lignes prennent d'espace, plus le moteur de base de données peut garder de pages de données et d'index en mémoire vive. C'est ce qu'on appelle le **taux de succès du cache** (cache hit ratio).\n\nChoisir un type adapté, ce n'est pas être maniaque : c'est préserver le composant le plus précieux de ton serveur, sa mémoire."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔢",
+                  "title": "La guerre des identifiants : BIGINT, UUID v4 et UUID v7",
+                  "markdown": "Le choix de la clé primaire façonne l'organisation physique de tes données sur le disque.\n\n* **BIGINT (8 octets)** : compact, rapide, séquentiel. Idéal en interne, mais prévisible (quelqu'un peut deviner l'URL `/orders/42`).\n* **UUID v4 (16 octets)** : totalement aléatoire. Problème majeur : il disperse les écritures aux quatre coins de l'index B-Tree. Cela fragmente le stockage et force le moteur à vider son cache sans cesse.\n* **UUID v7 (16 octets)** : la solution moderne. Il combine un préfixe temporel (horodatage) et de l'aléatoire. Il reste impossible à deviner, tout en s'insérant **dans l'ordre chronologique**, préservant ainsi la santé de tes index."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📚",
+                  "title": "L'annuaire et les feuilles volantes",
+                  "markdown": "Imagine un classeur où chaque nouvelle fiche s'insère toujours à la toute dernière page. Tu ouvres le classeur à la fin, tu glisses la feuille, c'est fini. C'est exactement ce que font un **BIGINT auto-incrémenté** ou un **UUID v7**.\n\nÀ l'inverse, l'UUID v4 fonctionne comme si chaque nouvel arrivant tirait un nom au hasard dans tout l'alphabet. Tu dois rouvrir le classeur au milieu, écarter les pages pleines, et parfois découper une page en deux pour faire de la place.\n\nEn base de données, ce découpage forcé s'appelle un **page split**. Il ralentit considérablement les écritures à grande échelle."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Clé naturelle contre clé technique : le piège du changement",
+                  "markdown": "Une clé primaire dite **naturelle** utilise une donnée du métier : un numéro de sécurité sociale, un code pays (ISO-2) ou une adresse e-mail.\n\nLa tentation est grande de s'en servir pour s'éviter une colonne d'identifiant en plus. Pourtant, c'est souvent un piège :\n* Les règles métier changent : un e-mail n'est pas immuable.\n* Une modification d'e-mail force alors une mise à jour en cascade sur des dizaines de tables liées.\n\n**La règle d'or du lead :** privilégie une **clé technique** (surrogate key) muette et immuable comme clé primaire, et pose une contrainte `UNIQUE` sur la donnée métier si nécessaire."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🗃️",
+                  "title": "VARCHAR(n), TEXT et l'usage maîtrisé du JSONB",
+                  "markdown": "Dans les moteurs modernes comme PostgreSQL, `VARCHAR` sans limite et `TEXT` partagent la même machinerie interne. Fixer une limite `VARCHAR(50)` sert avant tout de garde-fou métier, pas de gain d'espace.\n\nEt pour les données souples ? Le format **JSONB** (binaire) est très puissant, mais il ne doit pas servir de poubelle de secours pour éviter de réfléchir au modèle :\n\n```sql\n-- Exemple propre : stocker des attributs variables et indexer une clé\nALTER TABLE produits \nADD COLUMN caracteristiques JSONB;\n\n-- On peut même créer une colonne calculée pour requêter facilement\nALTER TABLE produits \nADD COLUMN poids NUMERIC \nGENERATED ALWAYS AS ((caracteristiques->>'poids_kg')::NUMERIC) STORED;\n```\n\nLa colonne générée extrait la donnée à la volée ou à l'écriture, permettant d'ajouter des index classiques ou des contraintes sans déstructurer le reste."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "La checklist de cadrage pour ton équipe",
+                  "markdown": "Pour tes prochaines revues de schéma, garde ces repères en tête :\n\n1. **Identifiants distribués** : pousse vers **UUID v7** plutôt que v4 pour sauver tes index.\n2. **Clés primaires** : préfère une clé technique stable à une clé métier sujette aux aléas de la vie réelle.\n3. **Volumétrie mémoire** : choisis le type le plus précis sans excès (inutile de mettre du `BIGINT` pour un statut à 4 valeurs).\n4. **JSONB avec modération** : parfait pour du contenu mouvant ou tiers, mais isole les champs filtrés fréquemment via des colonnes générées."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi l'UUID v4 pose-t-il souvent problème sur les tables à très fort volume d'écriture ?",
+                  "options": [
+                    "Il prend 32 octets de plus qu'un BIGINT en mémoire.",
+                    "Sa génération purement aléatoire fragmente l'index B-Tree et dégrade le cache.",
+                    "Il n'est pas supporté par les clés étrangères standard."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "L'UUID v4 génère des valeurs sans ordre logique. Chaque insertion frappe une page mémoire différente au hasard, ce qui provoque des découpages de pages (page splits) et vide le cache tampon du moteur."
+                },
+                {
+                  "question": "Quand est-il judicieux de transformer un champ JSONB en colonne générée (GENERATED ALWAYS AS) ?",
+                  "options": [
+                    "Uniquement si le document JSON contient plus de 1000 clés.",
+                    "Dès qu'on veut masquer complètement le JSON aux développeurs.",
+                    "Quand une valeur du JSON est souvent utilisée dans les clauses WHERE ou JOIN et mérite d'être indexée."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Créer une colonne générée (souvent STORED) sur une clé JSON précise permet de poser un index B-Tree standard et de simplifier les requêtes, tout en conservant la souplesse du document source."
+                }
+              ],
+              "keyTakeaways": [
+                "Le calibrage fin des types sert avant tout à maximiser la présence des données actives dans le cache mémoire (RAM).",
+                "L'UUID v7 résout le défaut majeur de l'UUID v4 en ajoutant un composant temporel qui garde les insertions ordonnées.",
+                "Une clé primaire doit être muette et immuable ; pose des contraintes UNIQUE séparées pour les données métier.",
+                "Le JSONB est excellent pour l'extensibilité, mais les colonnes générées permettent de ramener les filtres fréquents dans le monde relationnel."
+              ],
+              "mnemonic": "Pour les clés et les types, retiens la règle des 3 S : Sobre en octets, Séquentiel à l'insertion, Silencieux sur le métier."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Les pièges classiques de conception",
+            "summary": "Notions clés de modélisation : piège du NULL sur les index uniques, fragmentation des UUID v4, sur-utilisation du JSONB au détriment des colonnes relationnelles.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à tester tes réflexes de Tech Lead face aux pièges de conception les plus vicieux ?",
+              "cards": [
+                {
+                  "front": "Que se passe-t-il si une colonne avec contrainte UNIQUE contient plusieurs valeurs NULL ?",
+                  "back": "En standard SQL, NULL n'étant égal à rien, la base autorise plusieurs lignes avec NULL. Pour bloquer cela, ajoute une contrainte NOT NULL ou utilise NULLS NOT DISTINCT.",
+                  "emoji": "⚠️"
+                },
+                {
+                  "front": "Pourquoi l'UUID v4 dégrade-t-il fortement les performances d'écriture à grande échelle ?",
+                  "back": "Totalement aléatoire, il disperse les insertions partout dans l'index B-Tree. Cela provoque des découpages de pages mémoire (page splits) et chasse inutilement les données du cache RAM.",
+                  "emoji": "💥"
+                },
+                {
+                  "front": "Quel avantage décisif apporte l'UUID v7 par rapport à l'UUID v4 ?",
+                  "back": "Il commence par un horodatage. Les nouvelles lignes s'insèrent donc dans l'ordre chronologique en bout d'index, ce qui évite la fragmentation tout en gardant une clé non devinable.",
+                  "emoji": "⏱️"
+                },
+                {
+                  "front": "Pourquoi le réflexe de tout stocker en JSONB est-il un piège en production ?",
+                  "back": "Tu perds la validation par types, les clés étrangères et les statistiques précises du moteur. De plus, modifier un simple attribut réécrit souvent l'intégralité du document sur le disque.",
+                  "emoji": "📦"
+                },
+                {
+                  "front": "Comment exploiter proprement un champ JSONB fréquemment filtré sans casser son modèle ?",
+                  "back": "Déclare une **colonne générée** qui extrait cette valeur précise, puis pose un index standard dessus. Tu conserves la flexibilité du document tout en retrouvant des performances relationnelles pures.",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "Quel danger y a-t-il à choisir une clé primaire naturelle comme une adresse e-mail ?",
+                  "back": "Une règle métier change toujours. Si l'utilisateur modifie son adresse, tu devras mettre à jour en cascade toutes les tables dépendantes. Préfère une clé technique muette avec contrainte UNIQUE.",
+                  "emoji": "🔑"
+                },
+                {
+                  "front": "Pourquoi dénormaliser trop tôt pour éviter les jointures est-il une erreur ?",
+                  "back": "Les jointures sur clés indexées sont ultra optimisées. Dénormaliser trop vite ralentit les écritures et crée un risque permanent de désynchroniser plusieurs copies d'un même fait.",
+                  "emoji": "📉"
+                },
+                {
+                  "front": "Pourquoi ne doit-on jamais laisser la validation des données au seul code applicatif ?",
+                  "back": "Un script de maintenance, un bug ou un import manuel direct en base contourne le code. Seules les contraintes SQL (CHECK, NOT NULL, FK) forment un rempart infranchissable.",
+                  "emoji": "🛡️"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : valider ses choix de modélisation",
+            "summary": "Évaluation sur le choix des types de données, la gestion des contraintes et les compromis de normalisation dans un contexte de forte écriture.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à enfiler ta casquette de Tech Lead ? Voyons si tes choix d'architecture de données tiennent la route face à la réalité de la production !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "truefalse",
+                  "question": "En règle générale sur un système transactionnel, il est recommandé de dénormaliser préventivement son schéma dès la conception pour éviter le coût des jointures.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Dénormaliser sans mesure préalable alourdit les écritures et crée des risques majeurs d'incohérence sans gain garanti."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "La bonne pratique consiste à normaliser par défaut : les moteurs SQL gèrent très efficacement les jointures sur clés indexées."
+                    }
+                  ],
+                  "explanation": "Normalise toujours au départ ! Dénormaliser a un coût réel sur les écritures et la maintenance. On ne dénormalise qu'en réponse à un problème de performance avéré et mesuré en lecture.",
+                  "hint": "Pense au principe de la source de vérité unique et à l'impact des mises à jour répétées.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Dans une table de commandes, tu constates la présence conjointe des colonnes `code_postal_livraison` et `nom_ville_livraison`. Quelle forme normale n'est pas respectée ici ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La deuxième forme normale (2NF)",
+                      "correct": false,
+                      "rationale": "La 2NF concerne la dépendance à une partie d'une clé composite, ce qui n'est pas le problème ici."
+                    },
+                    {
+                      "text": "La troisième forme normale (3NF)",
+                      "correct": true,
+                      "rationale": "Le nom de la ville dépend directement du code postal (dépendance transitive entre attributs non-clés), violant ainsi la 3NF."
+                    },
+                    {
+                      "text": "La première forme normale (1NF)",
+                      "correct": false,
+                      "rationale": "La 1NF exige des valeurs atomiques (pas de listes dans une case), ce qui est bien le cas ici."
+                    },
+                    {
+                      "text": "La quatrième forme normale (4NF)",
+                      "correct": false,
+                      "rationale": "La 4NF traite des dépendances multivaluées indépendantes, hors de ce cas simple."
+                    }
+                  ],
+                  "explanation": "La 3ème forme normale stipule qu'une colonne ne doit dépendre que de la clé primaire. Ici, la ville dépend du code postal, une colonne qui n'est pas la clé : c'est une dépendance transitive.",
+                  "hint": "Demande-toi si l'une des colonnes dépend directement d'une autre colonne qui n'est pourtant pas l'identifiant de la commande.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Ton équipe conçoit une table d'événements à fort volume d'insertion et souhaite exposer publiquement des identifiants non prévisibles. Quel type de clé primaire recommandes-tu pour préserver la mémoire et limiter la fragmentation d'index ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Une clé naturelle basée sur l'adresse IP et la date",
+                      "correct": false,
+                      "rationale": "Une clé composite naturelle expose des données sensibles, est volumineuse et difficilement stable dans le temps."
+                    },
+                    {
+                      "text": "Un entier BIGINT séquentiel exposé tel quel dans les URL",
+                      "correct": false,
+                      "rationale": "Même s'il est très compact, un BIGINT séquentiel est facilement énumérable et ne répond pas au critère de non-prévisibilité."
+                    },
+                    {
+                      "text": "Un identifiant UUID v4 généré aléatoirement",
+                      "correct": false,
+                      "rationale": "L'aléa complet de l'UUID v4 disperse les écritures dans l'index B-Tree et provoque de fréquents découpages de pages (page splits)."
+                    },
+                    {
+                      "text": "Un identifiant UUID v7 combinant horodatage et composant aléatoire",
+                      "correct": true,
+                      "rationale": "L'UUID v7 reste opaque et non prévisible tout en garantissant des insertions séquentielles ordonnées dans le temps."
+                    }
+                  ],
+                  "explanation": "L'UUID v7 offre le meilleur des deux mondes : son préfixe temporel garantit une écriture séquentielle en fin d'index B-Tree sans morceler le cache, tout en restant opaque côté client.",
+                  "hint": "Cherche un format qui intègre la notion de temps pour que les nouvelles lignes s'ajoutent à la suite les unes des autres.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles affirmations sont exactes concernant la gestion des contraintes et des types en SQL ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Dans PostgreSQL, déclarer VARCHAR(255) au lieu de TEXT réduit significativement l'espace physique alloué sur le disque.",
+                      "correct": false,
+                      "rationale": "Dans PostgreSQL, VARCHAR(n) et TEXT utilisent exactement la même représentation physique en interne."
+                    },
+                    {
+                      "text": "Choisir un type plus compact (par exemple INT plutôt que BIGINT si la plage suffit) améliore le taux de succès du cache mémoire.",
+                      "correct": true,
+                      "rationale": "Des lignes plus petites permettent au moteur de charger davantage de pages d'index et de tables directement dans la RAM."
+                    },
+                    {
+                      "text": "Une contrainte CHECK s'exécute directement dans le moteur et protège les données même en cas d'insertion par un script externe.",
+                      "correct": true,
+                      "rationale": "C'est l'atout fondamental des contraintes SQL : elles s'appliquent au niveau de la base, quelle que soit la source de la requête."
+                    },
+                    {
+                      "text": "Une clé primaire naturelle basée sur l'e-mail évite toute mise à jour en cascade dans les tables dépendantes.",
+                      "correct": false,
+                      "rationale": "Au contraire : si l'utilisateur change d'adresse, toutes les clés étrangères pointant dessus doivent être mises à jour."
+                    }
+                  ],
+                  "explanation": "Les contraintes moteur forment le rempart ultime contre la corruption de données, et l'économie d'octets sur chaque ligne sert directement à garder un maximum de données dans la mémoire vive.",
+                  "hint": "Pense au rôle protecteur du moteur SQL face aux scripts d'import et à la façon dont PostgreSQL gère les chaînes de texte.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Tu ajoutes une contrainte `UNIQUE(telephone)` sur ta table `clients`. Par défaut en SQL standard, que se passe-t-il si plusieurs clients sont enregistrés sans numéro (`telephone IS NULL`) ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La base rejette dès la deuxième insertion avec une erreur de violation de contrainte unique.",
+                      "correct": false,
+                      "rationale": "En SQL, deux valeurs NULL ne sont pas considérées comme égales entre elles lors d'une vérification d'unicité standard."
+                    },
+                    {
+                      "text": "Le moteur convertit automatiquement les valeurs NULL en chaîne vide pour appliquer l'unicité.",
+                      "correct": false,
+                      "rationale": "Le moteur ne modifie jamais les données à ton insu lors du contrôle d'une contrainte d'unicité."
+                    },
+                    {
+                      "text": "La contrainte échoue à la création si la table contient déjà des lignes.",
+                      "correct": false,
+                      "rationale": "La création de la contrainte réussit sans encombre, même avec des lignes existantes contenant NULL."
+                    },
+                    {
+                      "text": "Toutes les lignes ayant NULL sont acceptées sans lever d'erreur.",
+                      "correct": true,
+                      "rationale": "Chaque NULL étant considéré comme une valeur inconnue distincte, la contrainte UNIQUE standard autorise les doublons de NULL."
+                    }
+                  ],
+                  "explanation": "C'est un piège classique : selon le standard SQL, `NULL != NULL`. Une contrainte `UNIQUE` classique autorise donc une infinité de `NULL`. Si tu veux interdire les doublons même sur l'absence de valeur, il faut combiner avec un index conditionnel ou la clause `NULLS NOT DISTINCT`.",
+                  "hint": "Rappelle-toi comment le langage SQL compare deux valeurs inconnues entre elles.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Un développeur souhaite stocker tous les réglages et filtres d'un tableau de bord sous forme d'un document `JSONB`. Certains champs de ce JSON sont filtrés dans 95 % des requêtes de l'application. Quelle est la recommandation d'architecture la plus pérenne ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Laisser le JSONB tel quel sans index spécifique car le format binaire est déjà optimisé pour les parcours complets.",
+                      "correct": false,
+                      "rationale": "Sans index dédié, extraire une valeur d'un JSONB sur des millions de lignes force un balayage séquentiel très coûteux."
+                    },
+                    {
+                      "text": "Dupliquer toute la table dans une base NoSQL dédiée pour ne pas solliciter le moteur relationnel.",
+                      "correct": false,
+                      "rationale": "Ajouter un second système de stockage crée une complexité opérationnelle démesurée pour un simple besoin de filtrage."
+                    },
+                    {
+                      "text": "Conserver le document brut et créer une colonne générée (STORED) sur les champs très filtrés pour les indexer proprement.",
+                      "correct": true,
+                      "rationale": "Cette approche préserve la flexibilité du document tout en réintégrant les critères d'accès critiques dans le monde relationnel indexé."
+                    },
+                    {
+                      "text": "Interdire totalement le JSONB et forcer une table relationnelle satellite avec une ligne par paire clé-valeur (pattern EAV).",
+                      "correct": false,
+                      "rationale": "Le modèle Entité-Attribut-Valeur (EAV) détruit les performances de jointure et s'avère bien plus lourd à maintenir."
+                    }
+                  ],
+                  "explanation": "Les colonnes générées (`STORED`) permettent d'extraire la donnée du document JSON à l'écriture pour y poser des index traditionnels ou des contraintes. C'est le compromis parfait entre flexibilité et performance relationnelle.",
+                  "hint": "Quelle fonctionnalité vue en cours permet de sortir une valeur d'un JSONB pour la traiter comme une colonne classique ?",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Requêtage avancé et patterns analytiques",
+        "description": "Maîtrise les fonctionnalités puissantes de SQL pour exprimer des logiques métier complexes sans multiplier les allers-retours avec l'application.",
+        "emoji": "🔍",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les fonctions de fenêtrage sans mystère",
+            "summary": "Différence entre agrégation GROUP BY et fenêtrage OVER(), partitionnement avec PARTITION BY, classement (ROW_NUMBER, RANK, DENSE_RANK), décalages temporels (LEAD, LAG).",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu as sûrement déjà voulu comparer la vente d'un commercial à la moyenne de son équipe sans faire de jointure fastidieuse ni détruire le détail de tes lignes. C'est précisément le super-pouvoir des fonctions de fenêtrage.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le dilemme de la ligne perdue",
+                  "markdown": "Quand on débute en SQL, calculer un total par équipe s'accompagne d'un réflexe : utiliser un `GROUP BY`.\n\nLe souci ? `GROUP BY` compresse tes données. Si tu avais 100 lignes d'employés réparties dans 3 équipes, ta requête ne te renvoie plus que 3 lignes de résumé. Si tu voulais afficher le nom de chaque employé *à côté* du total de son équipe, tu te retrouvais forcé de réécrire une sous-requête ou une auto-jointure souvent lourde et peu lisible.\n\nLes fonctions de fenêtrage résolvent ce problème à la racine : elles permettent d'effectuer un calcul d'agrégation tout en conservant **chaque ligne d'origine intacte**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🪟",
+                  "title": "GROUP BY vs OVER() : le grand déclic",
+                  "markdown": "La différence fondamentale se résume en une image :\n- **`GROUP BY`** passe tes lignes au rouleau compresseur : plusieurs lignes entrent, une seule ligne de résumé en sort.\n- **`OVER()`** ouvre une « fenêtre » sur les autres lignes sans toucher à la structure. Chaque ligne reste à sa place et reçoit le résultat du calcul dans une nouvelle colonne.\n\n```sql\n-- Avec GROUP BY : on perd le détail des ventes individuelles\nSELECT equipe_id, AVG(montant) FROM ventes GROUP BY equipe_id;\n\n-- Avec OVER() : chaque vente conserve sa ligne et voit la moyenne d'équipe\nSELECT \n  vendeur,\n  montant,\n  AVG(montant) OVER (PARTITION BY equipe_id) AS moyenne_equipe\nFROM ventes;\n```\n\nLe mot-clé `OVER` indique à SQL : « Ne compresse rien, calcule ce total en observant les lignes qui correspondent à cette fenêtre »."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "Découper et ordonner : PARTITION BY et ORDER BY",
+                  "markdown": "À l'intérieur de la clause `OVER(...)`, tu disposes de deux leviers principaux :\n\n1. **`PARTITION BY`** : définit le périmètre de la fenêtre. C'est l'équivalent du `GROUP BY`, mais sans écraser les lignes. Si tu omets `PARTITION BY`, la fenêtre couvre l'intégralité de la table.\n2. **`ORDER BY`** : classe les lignes au sein de chaque fenêtre. C'est indispensable dès que l'ordre compte (par exemple pour classer les scores ou calculer un cumul au fil du temps).\n\n```sql\nSELECT \n  client_id,\n  date_commande,\n  montant,\n  -- Cumul des achats par client au fil de l'eau\n  SUM(montant) OVER (\n    PARTITION BY client_id \n    ORDER BY date_commande\n  ) AS cumul_depenses\nFROM commandes;\n```\n\nIci, le total cumulé repart à zéro pour chaque nouveau `client_id` et s'incrémente commande après commande."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🥇",
+                  "title": "Le trio des classements : ROW_NUMBER, RANK, DENSE_RANK",
+                  "markdown": "Comment départager des lignes en cas d'égalité ? SQL propose trois fonctions complémentaires selon la règle métier voulue :\n\n- **`ROW_NUMBER()`** : un simple numéro séquentiel (1, 2, 3, 4...). En cas d'égalité parfaite, il tranche de façon arbitraire.\n- **`RANK()`** : gère les ex aequo comme dans une compétition olympique. Si deux personnes sont 2ᵉ ex aequo, la suivante saute une place et reçoit le rang 4 (1, 2, 2, 4).\n- **`DENSE_RANK()`** : gère les ex aequo sans jamais sauter de rang. Après les deux 2ᵉ, le suivant est 3ᵉ (1, 2, 2, 3).\n\n| Score | ROW_NUMBER | RANK | DENSE_RANK |\n| :--- | :--- | :--- | :--- |\n| 100 | 1 | 1 | 1 |\n| 90 | 2 | 2 | 2 |\n| 90 | 3 | 2 | 2 |\n| 80 | 4 | **4** | **3** |\n\nPour dédupliquer une table ou paginer, c'est presque toujours `ROW_NUMBER()` qu'on privilégie."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "⏩",
+                  "title": "Voyager dans le temps avec LAG et LEAD",
+                  "markdown": "Pour comparer le chiffre d'affaires du jour avec celui de la veille, la tentation historique était de joindre la table à elle-même sur `date - 1 jour`. Une approche lourde et fragile (jours fériés manquants, jointures lentes).\n\nAvec `LAG` et `LEAD`, tu te déplaces simplement d'un nombre de lignes donné au sein de la fenêtre ordonnée :\n- **`LAG(colonne, n)`** : va chercher la valeur située *n* lignes en arrière (le passé).\n- **`LEAD(colonne, n)`** : va chercher la valeur située *n* lignes en avant (le futur).\n\n```sql\nSELECT \n  mois,\n  chiffre_affaires,\n  -- Chiffre d'affaires du mois précédent\n  LAG(chiffre_affaires, 1) OVER (ORDER BY mois) AS ca_precedent,\n  -- Écart direct\n  chiffre_affaires - LAG(chiffre_affaires, 1) OVER (ORDER BY mois) AS delta\nFROM reporting_mensuel;\n```\n\nC'est propre, rapide et exécuté en un seul passage sur les données ordonnées."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du WHERE : une question d'ordre d'exécution",
+                  "markdown": "C'est l'erreur la plus fréquente en revue de code : vouloir filtrer directement sur une fonction de fenêtrage dans la clause `WHERE`.\n\n```sql\n-- ❌ ERREUR SQL : impossible d'utiliser une fonction de fenêtrage ici\nSELECT employe, ROW_NUMBER() OVER (ORDER BY salaire DESC) AS rang\nFROM employes\nWHERE ROW_NUMBER() OVER (ORDER BY salaire DESC) = 1;\n```\n\n**Pourquoi ce rejet ?**\nDans l'ordre logique d'évaluation d'un moteur SQL, le `WHERE` filtre les lignes bien **avant** que la fenêtre `OVER()` ne soit calculée. SQL ne peut pas filtrer sur un résultat qu'il n'a pas encore calculé !\n\n**La solution propre :** encapsuler le calcul dans une table d'expression commune (`WITH` / CTE).\n\n```sql\n-- ✅ Valide et très lisible\nWITH employes_classes AS (\n  SELECT \n    employe,\n    ROW_NUMBER() OVER (ORDER BY salaire DESC) AS rang\n  FROM employes\n)\nSELECT employe \nFROM employes_classes \nWHERE rang = 1;\n```"
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "L'essentiel pour ton rôle de tech lead",
+                  "markdown": "En tant que tech lead, guette ces opportunités lors des revues de code :\n\n- **Remplacer les auto-jointures** d'historique par `LAG()` ou `LEAD()` pour alléger considérablement le plan d'exécution.\n- **Éliminer les sous-requêtes corrélées** de calcul de moyenne ou de total grâce à `OVER (PARTITION BY ...)`.\n- **Vérifier le choix entre `RANK` et `DENSE_RANK`** : une mauvaise fonction peut fausser un algorithme d'attribution de primes ou de badges.\n- **Exiger une CTE** dès qu'un développeur doit filtrer le premier élément d'une partition, plutôt que des bidouilles à base de `MAX()` imbriqués."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Tu veux attribuer un rang aux scores de candidats. Deux candidats ont le même score à la 1re place. Tu souhaites que le candidat suivant soit classé 2ᵉ. Quelle fonction choisis-tu ?",
+                  "options": [
+                    "DENSE_RANK()",
+                    "RANK()",
+                    "ROW_NUMBER()"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "DENSE_RANK() ne laisse aucun trou dans la suite des entiers après des ex aequo (1, 1, 2...). À l'inverse, RANK() aurait sauté une place pour attribuer le rang 3."
+                },
+                {
+                  "question": "Pourquoi la requête suivante échoue-t-elle : `SELECT nom FROM inscrits WHERE ROW_NUMBER() OVER (...) = 1` ?",
+                  "options": [
+                    "Parce que ROW_NUMBER n'accepte pas de condition d'égalité (=).",
+                    "Parce que la clause WHERE est évaluée avant les fonctions de fenêtrage.",
+                    "Parce que la clause OVER doit obligatoirement contenir un GROUP BY."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Dans le cycle de vie d'une requête SQL, le WHERE sélectionne les lignes sources avant l'étape de fenêtrage. Pour filtrer sur le rang, il faut obligatoirement isoler le calcul dans une CTE ou sous-requête."
+                }
+              ],
+              "keyTakeaways": [
+                "GROUP BY compresse les données en une seule ligne de synthèse, tandis que OVER() conserve chaque ligne et lui adjoint un résultat d'analyse.",
+                "PARTITION BY isole des groupes virtuels, et ORDER BY définit la séquence de parcours au sein de chaque groupe.",
+                "ROW_NUMBER numérote sans doublon, RANK laisse des trous après des ex aequo, et DENSE_RANK garantit une suite continue sans sauts.",
+                "LAG et LEAD offrent une vue sur les lignes passées ou futures sans recourir à des auto-jointures coûteuses.",
+                "Les fonctions de fenêtrage s'exécutant après le WHERE, tout filtrage sur leur valeur nécessite une CTE (WITH) ou une sous-requête."
+              ],
+              "mnemonic": "Pour te rappeler du comportement avec des ex aequo : DENSE_RANK est « dense » comme une foule serrée, aucun espace vide n'y est toléré."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Reconstituer l'ordre d'évaluation d'une requête",
+            "summary": "Remettre dans l'ordre logique d'exécution les clauses d'une requête complexe : FROM, WHERE, GROUP BY, HAVING, WINDOW, SELECT, DISTINCT, ORDER BY, LIMIT.",
+            "gameKind": "order",
+            "content": {
+              "intro": "En SQL, l'ordre dans lequel on rédige sa requête est très trompeur : le moteur l'exécute dans une tout autre logique. Voyons si tu as le bon schéma mental. 🦉",
+              "game": {
+                "kind": "order",
+                "prompt": "Remets ces clauses dans l'ordre logique d'évaluation suivi par le moteur SQL, de la première à la dernière étape.",
+                "items": [
+                  "FROM",
+                  "WHERE",
+                  "GROUP BY",
+                  "HAVING",
+                  "WINDOW",
+                  "SELECT",
+                  "ORDER BY"
+                ],
+                "explanation": "Voici le parcours exact réalisé par le moteur SQL :\n\n1. **FROM** : rassemble les tables sources et résout les jointures.\n2. **WHERE** : élimine immédiatement les lignes brutes non conformes.\n3. **GROUP BY** : compresse les lignes restantes par groupe d'agrégation.\n4. **HAVING** : filtre les groupes produits à partir des résultats d'agrégats.\n5. **WINDOW** : calcule les fonctions de fenêtrage (`OVER`) sur le jeu de données filtré.\n6. **SELECT** : projette les colonnes demandées et applique un éventuel `DISTINCT`.\n7. **ORDER BY** : effectue le tri final du résultat avant l'application d'un `LIMIT`.\n\nC'est précisément parce que l'étape **WINDOW** intervient après le **WHERE** qu'il est impossible de filtrer un `ROW_NUMBER()` directement dans une clause `WHERE` sans passer par une CTE ou une sous-requête."
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Expressions de table et CTE récursives",
+            "summary": "Lisibilité du code avec les CTE (WITH), résolution de hiérarchies et graphes via les CTE récursives, gestion des conditions d'arrêt pour éviter les boucles infinies.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu as sûrement déjà vu des requêtes SQL de trois cents lignes remplies de sous-requêtes imbriquées, illisibles et terrifiantes à modifier. Bonne nouvelle : il existe un moyen très élégant de structurer ta pensée et de parcourir des arbres ou des hiérarchies sans douleur.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🧶",
+                  "title": "Le casse-tête des sous-requêtes imbriquées",
+                  "markdown": "En tant que tech lead, combien de fois as-tu ouvert un fichier SQL pour découvrir une sous-requête dans un `FROM`, elle-même nichée dans un autre `JOIN`, avec une troisième planquée dans le `WHERE` ?\n\nCe code en « poupées russes » pose deux gros problèmes :\n* **Une charge cognitive écrasante** : pour comprendre le résultat final, tu dois commencer la lecture par le milieu du fichier.\n* **Une maintenance risquée** : la moindre modification peut casser une dépendance cachée.\n\nHeureusement, SQL propose une solution propre : les **CTE** (*Common Table Expressions*), introduites par le mot-clé `WITH`."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "La CTE classique : ranger son code comme des variables",
+                  "markdown": "Une CTE te permet de créer une table temporaire, nommée et isolée, qui n'existe que pendant l'exécution de ta requête.\n\nImagine que tu découpes un problème complexe en petites étapes simples, exactement comme quand tu déclares des variables intermédiaires dans ton code applicatif :\n\n```sql\nWITH ventes_mensuelles AS (\n    SELECT \n        client_id,\n        SUM(montant) AS total_depense\n    FROM commandes\n    WHERE date_commande >= '2024-01-01'\n    GROUP BY client_id\n)\nSELECT \n    client_id,\n    total_depense\nFROM ventes_mensuelles\nWHERE total_depense > 1000;\n```\n\nTu lis l'histoire de haut en bas, de gauche à droite. Le code devient **auto-documenté** et chaque étape s'isole facilement pour être testée."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🪜",
+                  "title": "Et pour les arbres ? L'ascenseur de la récursion",
+                  "markdown": "Comment fais-tu quand tes données forment un arbre, comme un organigramme d'entreprise ou une arborescence de dossiers ?\n\nUne requête classique sait lire une ligne ou agréger un groupe, mais elle ne sait pas « descendre d'un étage » toute seule. C'est là qu'intervient la **CTE récursive** (`WITH RECURSIVE`).\n\nPense à un escalier :\n1. **L'ancrage (la première marche)** : tu sélectionnes le point de départ (par exemple, le grand patron tout en haut de l'organigramme).\n2. **L'étape récursive (la marche suivante)** : tu dis au moteur comment passer de la marche actuelle à la marche inférieure (trouver les subordonnés directs).\n3. **L'assemblage avec `UNION ALL`** : le moteur répète l'opération marche après marche, jusqu'à ce qu'il n'y ait plus personne."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🌳",
+                  "title": "Construire un arbre hiérarchique pas à pas",
+                  "markdown": "Prenons une table d'employés où chacun a un `manager_id`. On veut afficher toute l'équipe sous la direction d'Alice (identifiant `1`), avec leur niveau hiérarchique :\n\n```sql\nWITH RECURSIVE hierarchie AS (\n    -- 1. Requête d'ancrage : Alice (niveau 1)\n    SELECT id, nom, manager_id, 1 AS niveau\n    FROM employes\n    WHERE id = 1\n\n    UNION ALL\n\n    -- 2. Requête récursive : les subordonnés\n    SELECT e.id, e.nom, e.manager_id, h.niveau + 1\n    FROM employes e\n    JOIN hierarchie h ON e.manager_id = h.id\n)\nSELECT * FROM hierarchie;\n```\n\nÀ chaque itération, la CTE `hierarchie` ne contient que les lignes découvertes au tour précédent. Le moteur s'arrête naturellement quand la jointure ne retourne plus aucune nouvelle ligne."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège mortel : la boucle infinie",
+                  "markdown": "En base de données, la vie réelle est parfois chaotique. Si deux personnes sont enregistrées comme managers l'une de l'autre par erreur (un cycle A ➔ B ➔ A), ta requête récursive va boucler à l'infini jusqu'à saturer la mémoire ou lever une erreur système.\n\nEn revue de code, exige toujours un garde-fou contre les graphes cycliques :\n* **Une limite de profondeur explicite** : ajoute une condition dans le membre récursif comme `WHERE h.niveau < 20`.\n* **Un suivi des nœuds visités** : stocke le chemin parcouru dans un tableau (par exemple un tableau d'identifiants en PostgreSQL) pour vérifier que le nœud courant n'a pas déjà été visité.\n* **Une clause de sécurité globale** : des moteurs comme PostgreSQL 14+ proposent l'option native `CYCLE id SET is_cycle USING path`."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "L'essentiel pour guider ton équipe",
+                  "markdown": "Voici ce qu'il faut garder en tête pour arbitrer sereinement :\n\n* **Lisibilité d'abord** : privilégie `WITH` plutôt que des sous-requêtes imbriquées dès que la requête dépasse deux niveaux.\n* **L'anatomie d'une récursion** : une requête d'ancrage, un `UNION ALL`, une jointure sur la CTE elle-même, et une condition d'arrêt.\n* **Attention aux performances** : par défaut, certaines bases (comme PostgreSQL avant la version 12) matérialisaient systématiquement les CTE, ce qui pouvait bloquer des optimisations. Aujourd'hui, l'optimiseur sait souvent les intégrer (*inlining*), mais reste vigilant sur les gros volumes."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Dans une CTE récursive, à quoi sert la requête d'ancrage située avant le UNION ALL ?",
+                  "options": [
+                    "À définir le point de départ de l'exploration (la racine de l'arbre).",
+                    "À compter le nombre total d'itérations autorisées.",
+                    "À supprimer les doublons trouvés par la récursion."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "La requête d'ancrage est la base de la récursion : elle sélectionne les premières lignes (comme la racine de l'arbre) sans faire référence à la CTE elle-même."
+                },
+                {
+                  "question": "Que se passe-t-il si tes données contiennent une dépendance circulaire et qu'aucune condition d'arrêt n'est prévue ?",
+                  "options": [
+                    "Le moteur SQL détecte automatiquement le cycle et s'arrête au premier tour.",
+                    "La requête tourne indéfiniment jusqu'à heurter un timeout ou saturer la mémoire.",
+                    "Les lignes en doublon sont automatiquement ignorées."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Sans garde-fou (comme une limite de profondeur ou la clause CYCLE), le moteur continuera de joindre indéfiniment les lignes cycliques jusqu'à l'épuisement des ressources."
+                }
+              ],
+              "keyTakeaways": [
+                "Les CTE (`WITH`) transforment des requêtes illisibles en étapes logiques faciles à comprendre et à tester.",
+                "Une CTE récursive combine toujours un ancrage, un `UNION ALL`, et une étape récursive qui progresse pas à pas.",
+                "Sur les données réelles (graphes, dépendances), borne toujours ta récursion pour éviter les boucles infinies causées par des cycles."
+              ],
+              "mnemonic": "Pour réussir une récursion, retiens le mot **ARC** : **A**ncrage (départ), **R**écursion (pas suivant), **C**ondition d'arrêt (sécurité)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Débusquer la coquille dans la requête",
+            "summary": "Identifier l'erreur courante dans une requête complexe : mauvaise partition de fenêtre, jointure cartésienne implicite ou condition de récursion manquante.",
+            "gameKind": "spotbug",
+            "content": {
+              "intro": "Mets ta casquette de Tech Lead pour cette session de revue de code : trois requêtes en apparence valides cachent un bug logique subtil. À toi de repérer la ligne qui pose problème !",
+              "game": {
+                "kind": "spotbug",
+                "rounds": [
+                  {
+                    "prompt": "Cette requête doit classer les vendeurs du meilleur au moins bon au sein de chaque équipe : où est l'erreur ?",
+                    "language": "sql",
+                    "lines": [
+                      "SELECT",
+                      "  vendeur_id,",
+                      "  equipe_id,",
+                      "  montant,",
+                      "  ROW_NUMBER() OVER (",
+                      "    ORDER BY equipe_id, montant DESC",
+                      "  ) AS rang_dans_equipe",
+                      "FROM ventes;"
+                    ],
+                    "wrongLines": [
+                      5
+                    ],
+                    "explanation": "Pour redémarrer la numérotation à 1 au sein de chaque équipe, il faut isoler les groupes avec `PARTITION BY`. Sans lui, SQL ordonne toute la table et attribue un rang global continu de 1 à N.",
+                    "fix": "PARTITION BY equipe_id ORDER BY montant DESC"
+                  },
+                  {
+                    "prompt": "Cette requête de reporting doit associer chaque employé à son contrat et à son département : quelle ligne provoque un produit cartésien ?",
+                    "language": "sql",
+                    "lines": [
+                      "SELECT",
+                      "  e.nom,",
+                      "  c.salaire,",
+                      "  d.nom_departement",
+                      "FROM employes e",
+                      "JOIN contrats c ON e.id = c.employe_id",
+                      "JOIN departements d ON e.departement_id = e.departement_id;"
+                    ],
+                    "wrongLines": [
+                      6
+                    ],
+                    "explanation": "La condition compare `e.departement_id` à lui-même au lieu de le lier à `d.id`. Comme cette égalité est toujours vraie, elle associe chaque employé à tous les départements de la table.",
+                    "fix": "JOIN departements d ON e.departement_id = d.id;"
+                  },
+                  {
+                    "prompt": "Cette CTE récursive doit descendre l'organigramme depuis la direction : où se situe l'erreur de récursion ?",
+                    "language": "sql",
+                    "lines": [
+                      "WITH RECURSIVE hierarchie AS (",
+                      "  SELECT id, nom, manager_id, 1 AS niveau",
+                      "  FROM employes",
+                      "  WHERE manager_id IS NULL",
+                      "  UNION ALL",
+                      "  SELECT e.id, e.nom, e.manager_id, h.niveau + 1",
+                      "  FROM employes e",
+                      "  JOIN hierarchie h ON e.manager_id = e.id",
+                      ")",
+                      "SELECT * FROM hierarchie;"
+                    ],
+                    "wrongLines": [
+                      7
+                    ],
+                    "explanation": "L'étape récursive compare l'employé à lui-même (`e.id`) au lieu de le rattacher au manager déjà présent dans la marche précédente (`h.id`). Sans ce lien vers `h`, la récursion ne peut pas descendre l'arbre.",
+                    "fix": "JOIN hierarchie h ON e.manager_id = h.id"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : requêtes expressives et propres",
+            "summary": "Contrôle des acquis sur les window functions, l'écriture de CTE récursives et le bon usage des filtres après agrégation.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt pour l'épreuve de validation ? Glissons-nous dans la peau du Tech Lead pour vérifier que ces patterns SQL n'ont plus aucun secret pour toi !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Quelle est la différence fondamentale entre une agrégation classique avec `GROUP BY` et un calcul utilisant une clause `OVER()` ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "`GROUP BY` réduit le nombre de lignes retournées, alors que `OVER()` conserve chaque ligne individuelle.",
+                      "correct": true,
+                      "rationale": "C'est exactement cela : `GROUP BY` compresse plusieurs lignes en un résumé, tandis que `OVER()` enrichit chaque ligne sans modifier la granularité."
+                    },
+                    {
+                      "text": "`GROUP BY` nécessite toujours une sous-requête pour être exécuté en base de données.",
+                      "correct": false,
+                      "rationale": "`GROUP BY` est une clause standard autonome et ne requiert absolument pas de sous-requête."
+                    },
+                    {
+                      "text": "`GROUP BY` s'exécute après le `SELECT`, alors que `OVER()` s'exécute avant le `WHERE`.",
+                      "correct": false,
+                      "rationale": "C'est l'inverse sur l'ordre : `GROUP BY` est évalué très tôt, bien avant le `SELECT`, et `OVER()` est évalué avec le `SELECT`, donc après le `WHERE`."
+                    },
+                    {
+                      "text": "`OVER()` permet uniquement de faire des sommes, alors que `GROUP BY` accepte toutes les fonctions d'agrégation.",
+                      "correct": false,
+                      "rationale": "Les fonctions de fenêtrage acceptent presque toutes les fonctions d'agrégation habituelles (`AVG`, `MIN`, `MAX`, `COUNT`, etc.)."
+                    }
+                  ],
+                  "explanation": "Retiens cette image : `GROUP BY` agit comme un rouleau compresseur qui fusionne les lignes d'un groupe en une seule synthèse. À l'inverse, `OVER()` ouvre une lucarne d'observation : elle calcule un résultat collectif tout en préservant intacte chaque ligne de départ.",
+                  "hint": "Pense à ce qu'il advient du nombre total de lignes renvoyées par ta requête.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Il est possible de filtrer directement le résultat d'une fonction de fenêtrage dans la clause `WHERE` de la même requête.",
+                  "code": "SELECT employe, ROW_NUMBER() OVER (ORDER BY salaire DESC) AS rang\nFROM employes\nWHERE ROW_NUMBER() OVER (ORDER BY salaire DESC) = 1;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Le moteur SQL rejettera cette requête avec une erreur de syntaxe."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Le moteur évalue la clause `WHERE` pour filtrer les lignes avant de calculer les fonctions de fenêtrage."
+                    }
+                  ],
+                  "explanation": "C'est un piège classique ! Dans l'ordre d'évaluation logique de SQL, le `WHERE` filtre les données bien avant que les fenêtres ne soient calculées. Pour filtrer sur un rang ou une fenêtre, il faut d'abord encapsuler le calcul dans une CTE (`WITH`) ou une sous-requête.",
+                  "hint": "Rappelle-toi à quel moment précis le moteur calcule les fonctions du `SELECT` par rapport au filtre `WHERE`.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Trois candidats obtiennent un score identique de 95 points et se partagent la 2e position. Quel sera le rang attribué au candidat suivant avec `RANK()` et avec `DENSE_RANK()` ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "3 avec `RANK()`, et 5 avec `DENSE_RANK()`",
+                      "correct": false,
+                      "rationale": "C'est le fonctionnement inverse : `RANK()` saute des numéros pour refléter le nombre total d'éléments précédents."
+                    },
+                    {
+                      "text": "3 avec `RANK()`, et 3 avec `DENSE_RANK()`",
+                      "correct": false,
+                      "rationale": "`RANK()` ne produit une séquence continue sans trou que s'il n'y a aucune égalité."
+                    },
+                    {
+                      "text": "4 avec `RANK()`, et 3 avec `DENSE_RANK()`",
+                      "correct": false,
+                      "rationale": "Puisqu'il y a 3 candidats au rang 2 (occupant les positions 2, 3 et 4), `RANK()` passe directement au rang 5."
+                    },
+                    {
+                      "text": "5 avec `RANK()`, et 3 avec `DENSE_RANK()`",
+                      "correct": true,
+                      "rationale": "`RANK()` réserve des places pour chaque ex aequo (rangs 2, 2, 2 puis saut direct à 5), tandis que `DENSE_RANK()` n'admet aucun trou dans la numérotation (2, 2, 2 puis 3)."
+                    }
+                  ],
+                  "explanation": "`RANK()` fonctionne comme le podium d'une compétition sportive : si trois participants sont 2ᵉ ex aequo, ils occupent virtuellement les places 2, 3 et 4. Le suivant est donc 5ᵉ. `DENSE_RANK()`, au contraire, reste compact et élimine les trous : le rang suivant sera immédiatement 3.",
+                  "hint": "L'un des deux saute des places en cas d'égalité pour compenser le nombre de concurrents, l'autre garde une suite strictement continue.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "En revue de code, un développeur propose une auto-jointure sur une table de relevés journaliers pour comparer la température du jour avec celle de la veille. Quelle alternative plus élégante et performante lui recommandes-tu ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Utiliser `FIRST_VALUE(temperature) OVER (PARTITION BY date_releve)`",
+                      "correct": false,
+                      "rationale": "Partitionner par date isole chaque jour dans sa propre fenêtre, ce qui empêche d'accéder au jour précédent."
+                    },
+                    {
+                      "text": "Utiliser `LAG(temperature, 1) OVER (ORDER BY date_releve)`",
+                      "correct": true,
+                      "rationale": "`LAG()` permet d'accéder directement à la valeur de la ligne précédente au sein de la fenêtre ordonnée, sans nécessiter de jointure supplémentaire."
+                    },
+                    {
+                      "text": "Utiliser `LEAD(temperature, 1) OVER (ORDER BY date_releve)`",
+                      "correct": false,
+                      "rationale": "`LEAD()` regarde vers l'avant (le futur ou le lendemain), et non vers l'arrière (la veille)."
+                    },
+                    {
+                      "text": "Remplacer l'auto-jointure par une clause `GROUP BY date_releve, temperature`",
+                      "correct": false,
+                      "rationale": "`GROUP BY` n'offre aucun moyen d'accéder aux valeurs d'une autre ligne chronologique sans jointure."
+                    }
+                  ],
+                  "explanation": "Les fonctions de décalage temporel sont idéales ici. `LAG()` va chercher une valeur dans les lignes précédentes selon l'ordre choisi, évitant une auto-jointure lourde en mémoire et fragile en cas de jours manquants.",
+                  "hint": "Cherche la fonction qui permet de regarder en arrière dans une séquence triée.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Lors de la création d'une CTE récursive (`WITH RECURSIVE`) pour parcourir un arbre ou un graphe, quelles précautions permettent d'éviter ou d'interrompre une boucle infinie ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Utiliser la clause native de détection de boucle comme `CYCLE` lorsque le moteur SQL la prend en charge.",
+                      "correct": true,
+                      "rationale": "Les moteurs récents (comme PostgreSQL 14+) intègrent la clause standard `CYCLE` spécialement conçue pour stopper automatiquement les cycles."
+                    },
+                    {
+                      "text": "Ajouter un compteur de profondeur incrémenté à chaque étape avec une condition d'arrêt (ex. `WHERE niveau < 20`).",
+                      "correct": true,
+                      "rationale": "Fixer une profondeur maximale est un garde-fou simple et redoutablement efficace contre l'explosion d'un graphe imprévu."
+                    },
+                    {
+                      "text": "Remplacer impérativement `UNION ALL` par `CROSS JOIN` dans la CTE récursive.",
+                      "correct": false,
+                      "rationale": "`CROSS JOIN` produit un produit cartésien et ne fait absolument pas partie de la syntaxe standard d'assemblage d'une CTE récursive."
+                    },
+                    {
+                      "text": "Enregistrer le chemin des identifiants parcourus dans un tableau pour vérifier qu'un nœud n'est pas visité deux fois.",
+                      "correct": true,
+                      "rationale": "Tracer l'historique du parcours permet de détecter immédiatement un cycle (A -> B -> A) et d'arrêter la récursion pour ce chemin."
+                    }
+                  ],
+                  "explanation": "Les boucles infinies en récursion surviennent dès que les données contiennent un cycle imprévu (par exemple deux managers qui se référencent mutuellement). Pour blinder ta requête, tu peux borner la profondeur maximale, mémoriser le chemin déjà exploré ou t'appuyer sur la clause native `CYCLE`.",
+                  "hint": "Trois approches sont d'excellentes pratiques pour repérer ou bloquer un parcours cyclique.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Tu veux extraire la commande la plus récente de chaque client. Quelle formulation respecte le mieux les bonnes pratiques de lisibilité et de performance ?",
+                  "code": "WITH commandes_numerotees AS (\n    SELECT \n        id, \n        client_id, \n        date_commande,\n        ROW_NUMBER() OVER (\n            PARTITION BY client_id \n            ORDER BY date_commande DESC\n        ) AS rang\n    FROM commandes\n)\nSELECT id, client_id, date_commande\nFROM commandes_numerotees\nWHERE rang = 1;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "Supprimer la clause `PARTITION BY client_id` pour que la numérotation s'applique bien à chaque client.",
+                      "correct": false,
+                      "rationale": "Sans `PARTITION BY`, la numérotation s'appliquerait à l'ensemble de la table, et la requête ne renverrait que l'unique commande la plus récente de toute la base."
+                    },
+                    {
+                      "text": "Le pattern ci-dessus avec CTE et `ROW_NUMBER()`, car il est expressif, déterministe et évite les sous-requêtes imbriquées complexes.",
+                      "correct": true,
+                      "rationale": "Ce pattern sépare clairement la numérotation du filtrage final, garantit une seule ligne par client même en cas d'égalité parfaite et s'optimise très bien."
+                    },
+                    {
+                      "text": "Remplacer la CTE par un `WHERE date_commande = MAX(date_commande)` directement dans la requête principale.",
+                      "correct": false,
+                      "rationale": "La clause `WHERE` ne peut pas contenir directement de fonction d'agrégation comme `MAX()`, ce code provoquerait une erreur."
+                    },
+                    {
+                      "text": "Remplacer `ROW_NUMBER()` par `RANK()` pour s'assurer de ne renvoyer qu'une seule commande même si deux commandes ont la même date exacte.",
+                      "correct": false,
+                      "rationale": "Au contraire, en cas d'égalité sur la date, `RANK()` donnerait le rang 1 à plusieurs commandes et renverrait des doublons de clients."
+                    }
+                  ],
+                  "explanation": "Associer une CTE à `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` est le standard absolu pour résoudre les problèmes de type 'Top N par groupe'. Le partitionnement isole chaque client, le tri place la plus récente en tête, et la CTE permet de filtrer proprement sur `rang = 1` sans ambiguïté.",
+                  "hint": "Pense à ce qui garantit qu'on isole bien chaque client tout en ne récupérant qu'un seul enregistrement par groupe.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Performance, indexation et diagnostics",
+        "description": "Comprends le moteur sous le capot pour diagnostiquer les lenteurs et guider tes développeurs vers du code ultra-rapide.",
+        "emoji": "⚡",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Lire un plan d'exécution sans trembler",
+            "summary": "Comprendre EXPLAIN ANALYZE : coût estimé vs réel, Seq Scan vs Index Scan vs Bitmap Index Scan, types de jointures physiques (Nested Loop, Hash Join, Merge Join).",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand une requête rame en production, deviner ce qui coince ne sert à rien : le moteur de base de données sait exactement où il perd son temps. Apprenons ensemble à lire son journal de bord en toute sérénité.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🧭",
+                  "title": "Ne devine plus, observe",
+                  "markdown": "En tant que tech lead, tu verras souvent des collègues ajouter un index au hasard en espérant que la requête aille plus vite.\n\nPourtant, le moteur SQL n'est pas une boîte magique. Avant d'exécuter ta requête, il fabrique un **plan de bataille** : il choisit comment scanner chaque table et comment assembler les résultats.\n\nSavoir lire ce plan, c'est passer du statut de devin à celui de chirurgien : tu vois immédiatement le point de blocage exact."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⏱️",
+                  "title": "EXPLAIN vs EXPLAIN ANALYZE : prédiction contre réalité",
+                  "markdown": "Quand tu lances `EXPLAIN ta_requete`, le moteur te donne son **estimation théorique** sans exécuter le SQL :\n* **cost** : une unité abstraite d'effort (calculée selon les entrées/sorties disque et le CPU).\n* **rows** : le nombre de lignes qu'il pense trouver.\n\nQuand tu ajoutes `ANALYZE` (`EXPLAIN ANALYZE ta_requete`), le moteur **exécute réellement** la requête (attention aux écritures !) et affiche la réalité en face de ses prédictions :\n* **actual time** : le temps réel en millisecondes (`démarrage..fin`).\n* **actual rows** : le vrai nombre de lignes traitées.\n\nL'écart entre `rows` estimé et `actual rows` est ton premier indicateur de santé : un gros écart signifie souvent que les statistiques de ta table sont périmées."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔍",
+                  "title": "Comment le moteur lit tes tables",
+                  "markdown": "Pour récupérer des lignes dans une table, le moteur dispose de trois stratégies principales :\n\n* **Seq Scan (Sequential Scan)** : il lit toute la table du début à la fin. Idéal si tu as 200 lignes ou si tu récupères 80 % de la table. Désastreux sur 50 millions de lignes pour en trouver 2.\n* **Index Scan** : il parcourt l'index pour trouver l'adresse exacte des lignes, puis va chercher chaque ligne une par une sur le disque. Parfait quand la recherche est très ciblée.\n* **Bitmap Index Scan** : le juste milieu. Il consulte l'index, note dans une carte en mémoire (un bitmap) les blocs disque concernés, puis lit ces blocs dans l'ordre physique du disque pour limiter les allers-retours de la tête de lecture."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🤝",
+                  "title": "Les trois manières de faire une jointure",
+                  "markdown": "Quand tu lies deux tables, le moteur choisit un algorithme physique. Imagine réunir deux groupes d'invités :\n\n* **Nested Loop (boucle imbriquée)** : pour chaque personne du premier groupe, tu passes en revue tout le second groupe. C'est redoutable si le premier groupe est minuscule (ex. 3 lignes) et que le second possède un index.\n* **Hash Join (jointure par hachage)** : tu prends la plus petite table, tu crées une table de hachage en mémoire (comme un dictionnaire géant), puis tu scannes l'autre table en vérifiant les clés instantanément. C'est l'option reine pour les gros volumes non triés.\n* **Merge Join (jointure par fusion)** : si les deux tables sont déjà triées sur la clé de jointure, le moteur avance deux curseurs en parallèle en comparant les valeurs. C'est fluide, rapide et très sobre en mémoire."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🧪",
+                  "title": "Décoder une ligne de plan",
+                  "markdown": "Voici à quoi ressemble un extrait classique de plan sous PostgreSQL :\n\n```text\n->  Index Scan using idx_users_email on users\n    (cost=0.42..8.44 rows=1 width=64)\n    (actual time=0.031..0.033 rows=1 loops=1)\n```\n\nComment le lire ?\n* **`cost=0.42..8.44`** : 0.42 est le coût pour sortir la première ligne ; 8.44 est le coût estimé total de l'opération.\n* **`rows=1`** : le planificateur s'attendait à trouver une seule ligne.\n* **`actual time=0.031..0.033`** : la première ligne est arrivée en 0.031 ms, l'opération s'est finie en 0.033 ms.\n* **`loops=1`** : ce bloc n'a été exécuté qu'une fois (dans une *Nested Loop*, ce chiffre grimpe vite !)."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : Seq Scan n'est pas toujours ton ennemi",
+                  "markdown": "En revue de code, le réflexe classique est de crier au scandale dès qu'un `Seq Scan` apparaît. C'est une erreur !\n\nSi une table contient 400 lignes réparties sur 4 blocs mémoire, parcourir toute la table prend une fraction de milliseconde. Passer par un index obligerait le moteur à lire l'arbre de l'index, puis la table : ce serait plus lent.\n\nDe même, si ta clause `WHERE` correspond à 40 % des lignes d'une grande table, un parcours séquentiel est souvent plus efficace que des milliers d'accès aléatoires par index."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎓",
+                  "title": "La grille d'analyse du tech lead",
+                  "markdown": "Pour guider ton équipe, applique cette routine en 3 questions devant un plan :\n\n1. **Où passe le temps ?** Repère le nœud dont l'`actual time` explose par rapport au reste.\n2. **Les prédictions sont-elles justes ?** Compare `rows` estimé et `actual rows`. S'il y a un facteur 1000 d'écart, lance un `ANALYZE` sur la table.\n3. **La méthode d'accès est-elle logique ?** Un `Seq Scan` sur des millions de lignes avec filtre sélectif ? Il manque un index. Un `Nested Loop` avec des millions de `loops` ? L'optimiseur sous-estime le volume."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle est la différence fondamentale entre `EXPLAIN` et `EXPLAIN ANALYZE` ?",
+                  "options": [
+                    "`EXPLAIN` estime le travail sans exécuter la requête, tandis qu'`EXPLAIN ANALYZE` l'exécute pour mesurer les vrais chiffres.",
+                    "`EXPLAIN ANALYZE` ne fonctionne que si la table possède déjà des index primaires.",
+                    "`EXPLAIN` modifie les données sur le disque, alors qu'`EXPLAIN ANALYZE` fonctionne en lecture seule."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "`EXPLAIN` se base uniquement sur les statistiques du moteur pour prédire le coût. Avec `ANALYZE`, la requête s'exécute réellement en base pour afficher les temps et volumes réels."
+                },
+                {
+                  "question": "Dans quel cas un `Hash Join` est-il généralement privilégié par le moteur ?",
+                  "options": [
+                    "Pour joindre deux petites lignes déjà triées par leur clé primaire.",
+                    "Pour joindre des volumes conséquents non triés, en montant la plus petite table en mémoire vive.",
+                    "Pour remplacer tous les index manquants d'une base de données."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le `Hash Join` charge la plus petite relation dans une table de hachage en mémoire RAM, puis lit la seconde table en retrouvant les correspondances instantanément."
+                }
+              ],
+              "keyTakeaways": [
+                "`EXPLAIN` prédit le plan théorique ; `EXPLAIN ANALYZE` exécute la requête et chronomètre chaque étape.",
+                "Un écart massif entre `rows` estimé et `actual rows` révèle des statistiques obsolètes : pense à réanalyser la table.",
+                "Un `Seq Scan` n'est pas un bug : sur une petite table ou un filtre peu sélectif, il est souvent plus rapide qu'un index.",
+                "Les trois jointures ont leur rôle : `Nested Loop` pour la précision chirurgicale, `Hash Join` pour la masse, `Merge Join` pour les flux triés."
+              ],
+              "mnemonic": "Pour inspecter un nœud, pense à TIME : Type de nœud (Scan/Join), Index utilisé ou non, Mesure du temps réel, Écart prédiction/réalité."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Le vrai ou faux de l'optimiseur de requêtes",
+            "summary": "Vérifier ses réflexes sur le comportement de l'optimiseur : impact des statistiques de table (ANALYZE), effets de seuil pour ignorer un index, coût des fonctions dans un WHERE.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Prêt à tester ton intuition sur les choix secrets du moteur SQL ? C'est parti pour le chrono !",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Si une requête récupère 70 % des lignes d'une table, l'optimiseur privilégie généralement un scan séquentiel plutôt qu'un index.",
+                    "answer": true,
+                    "explanation": "Lire les données d'un seul trait coûte bien moins cher en accès disque que d'aller chercher chaque ligne éparpillée via l'index."
+                  },
+                  {
+                    "text": "Écrire WHERE UPPER(email) = 'TEST@TEST.COM' permet d'utiliser directement un index standard posé sur la colonne email.",
+                    "answer": false,
+                    "explanation": "La fonction masque la valeur brute : le moteur doit recalculer UPPER sur chaque ligne, sauf si tu as créé un index fonctionnel dédié."
+                  },
+                  {
+                    "text": "La commande ANALYZE reconstruit entièrement tous les index d'une table pour améliorer les temps de réponse.",
+                    "answer": false,
+                    "explanation": "ANALYZE ne touche pas aux index : elle met seulement à jour les statistiques de distribution des données pour aider le planificateur."
+                  },
+                  {
+                    "text": "Un écart massif entre les lignes estimées et réelles dans EXPLAIN ANALYZE trahit souvent des statistiques de table obsolètes.",
+                    "answer": true,
+                    "explanation": "Le moteur planifie à l'aveugle avec de vieilles estimations. Un coup d'ANALYZE suffit souvent à remettre ses choix sur les rails."
+                  },
+                  {
+                    "text": "L'optimiseur choisit une jointure Nested Loop en priorité quand les deux tables contiennent des millions de lignes non indexées.",
+                    "answer": false,
+                    "explanation": "Ce serait catastrophique en temps de calcul. Sur de gros volumes non indexés, le moteur privilégiera toujours un Hash Join."
+                  },
+                  {
+                    "text": "Sur une petite table de 50 lignes, le moteur peut choisir d'ignorer volontairement un index pourtant valide.",
+                    "answer": true,
+                    "explanation": "Lire toute la table en un seul bloc disque va plus vite que de traverser l'index puis d'aller piocher dans la table."
+                  },
+                  {
+                    "text": "L'ordre des conditions reliées par AND dans la clause WHERE force le moteur à les évaluer de gauche à droite.",
+                    "answer": false,
+                    "explanation": "L'optimiseur est libre : il réordonne les conditions pour tester en priorité les filtres les plus sélectifs et les plus légers."
+                  },
+                  {
+                    "text": "Appliquer un calcul arithmétique sur une colonne dans un filtre empêche généralement le moteur d'utiliser son index.",
+                    "answer": true,
+                    "explanation": "Écrire WHERE salaire * 12 > 60000 désactive l'index sur le salaire. Préfère toujours isoler ta colonne : WHERE salaire > 5000."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Stratégie d'indexation chirurgicale",
+            "summary": "Index B-Tree, index partiels (filtrés), index couvrants (INCLUDE), ordre des colonnes dans les index composites (règle du préfixe le plus sélectif), surcoût d'indexation en écriture.",
+            "gameKind": null,
+            "content": {
+              "intro": "Face à une requête lente, la tentation est souvent d'ajouter un index à la va-vite. Mais en production, chaque index a un prix caché : voici comment viser juste, au millimètre près.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "L'illusion du bouton magique",
+                  "markdown": "En revue de code, tu verras souvent des développeurs proposer un index pour chaque colonne présente dans une clause `WHERE`.\n\nLe résultat en préproduction ? La requête de lecture va dix fois plus vite. Tout le monde est content.\n\nLe résultat en production six mois plus tard ?\n- Les écritures (`INSERT`, `UPDATE`, `DELETE`) deviennent poussives.\n- La mémoire vive (RAM) sature car la base de données doit garder en cache des dizaines d'arbres d'index gigantesques.\n- L'optimiseur hésite entre plusieurs index médiocres et prend de mauvaises décisions.\n\nLe rôle d'un Tech Lead n'est pas d'empiler des index, mais de concevoir une **stratégie d'indexation chirurgicale** : le minimum d'index pour un maximum d'impact."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📖",
+                  "title": "L'annuaire et les index composites",
+                  "markdown": "Un index standard fonctionne comme un arbre équilibré (**B-Tree**). Il trie les données pour trouver une valeur en quelques sauts seulement.\n\nQuand tu indexes plusieurs colonnes ensemble (index composite), imagine un **annuaire papier classé par Nom puis Prénom** :\n- Chercher `Nom = 'Dupont'` ? Très rapide, tu vas direct à la lettre D.\n- Chercher `Nom = 'Dupont' AND Prénom = 'Alice'` ? Ultra rapide, tu réduis immédiatement au sous-groupe.\n- Chercher seulement `Prénom = 'Alice'` ? **Impossible d'utiliser le tri** : tu dois lire l'annuaire entier de la première à la dernière page.\n\nC'est la **règle du préfixe** : une requête ne peut exploiter un index composite que si elle filtre au moins sur la toute première colonne de cet index."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📐",
+                  "title": "Ordonner les colonnes : la règle d'or",
+                  "markdown": "Comment choisir l'ordre des colonnes `(A, B)` dans ton index composite ?\n\n1. **D'abord les filtres stricts d'égalité (`=`) les plus sélectifs** : place en tête les colonnes qui éliminent immédiatement 99 % des lignes (ex: `statut = 'EN_COURS'` ou `organisation_id = 42`).\n2. **Ensuite les colonnes d'intervalle (`<`, `>`, `BETWEEN`) ou de tri (`ORDER BY`)** : dès que le moteur applique un intervalle sur une colonne, il ne peut plus utiliser le tri des colonnes suivantes pour filtrer.\n\n```sql\n-- Pour cette requête fréquente :\nSELECT *\nFROM commandes\nWHERE boutique_id = 12 \n  AND date_creation >= '2024-01-01'\nORDER BY date_creation DESC;\n\n-- L'index parfait est dans cet ordre exact :\nCREATE INDEX idx_commandes_boutique_date \nON commandes (boutique_id, date_creation);\n```"
+                },
+                {
+                  "kind": "example",
+                  "emoji": "✂️",
+                  "title": "Index partiel : ne paie que ce que tu lis",
+                  "markdown": "Imagine une table de 10 millions de tâches. 98 % sont terminées (`status = 'DONE'`), et seulement 2 % sont en attente (`status = 'PENDING'`). Tes utilisateurs n'interrogent jamais les tâches finies au quotidien.\n\nCréer un index sur toute la table gaspille de l'espace disque et du cache pour des millions de lignes inutiles. La solution ? **L'index partiel** (ou filtré) :\n\n```sql\nCREATE INDEX idx_taches_en_attente \nON taches (priorite, date_echeance) \nWHERE status = 'PENDING';\n```\n\n**Les avantages immédiats :**\n- L'index ne pèse que 2 % de la taille normale.\n- Les écritures sur les tâches déjà finies ne touchent absolument pas à cet index.\n- La mise en cache mémoire est quasi instantanée."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🚀",
+                  "title": "Index couvrant : zapper la table principale",
+                  "markdown": "D'ordinaire, quand un moteur trouve une ligne dans un index, il doit faire un aller-retour vers la table principale (le *Heap*) pour récupérer les autres colonnes demandées. On appelle cela un saut de page (ou *lookup*).\n\nSi ta requête demande seulement quelques colonnes supplémentaires, tu peux les intégrer avec la clause **`INCLUDE`** :\n\n```sql\nCREATE INDEX idx_clients_email_nom \nON clients (email) INCLUDE (nom, prenom);\n```\n\n- `email` est dans l'arbre de recherche : elle sert à filtrer ultra rapidement.\n- `nom` et `prenom` sont stockés dans les feuilles de l'index sans alourdir le tri de l'arbre.\n\nLe moteur trouve tout directement dans l'index : c'est un **Index Only Scan**. La table sur disque n'est même pas touchée !"
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚖️",
+                  "title": "Le coût caché : l'impôt sur les écritures",
+                  "markdown": "Pourquoi ne pas créer ces index partout ? Parce qu'un index n'est jamais gratuit.\n\nÀ chaque `INSERT`, la base doit insérer la ligne dans la table **plus** une entrée dans chacun de ses index. Sur une table avec 8 index, une écriture se transforme en 9 opérations d'écriture sur disque.\n\nÀ chaque `UPDATE`, modifier une colonne indexée force la réorganisation de l'arbre B-Tree, ce qui génère de la fragmentation (*bloat*) et des verrous.\n\n**Le réflexe Tech Lead :**\nAvant de valider un nouvel index en PR, vérifie s'il ne fait pas doublon avec un index existant (ex : un index sur `(A)` est inutile si tu as déjà un index sur `(A, B)`)."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "📋",
+                  "title": "La checklist d'audit d'index",
+                  "markdown": "Garde cette grille mentale lors de tes revues de code :\n\n1. **Sélectivité et ordre** : Égalités strictes en premier, colonnes d'intervalle ou de tri en second.\n2. **Règle du préfixe** : Vérifie que les requêtes ciblent bien les premières colonnes de l'index composite.\n3. **Ciblage partiel** : Si une condition `WHERE` exclut naturellement la majorité des données (ex : `archive = false`), impose un index partiel.\n4. **Économie de lookups** : Utilise `INCLUDE` pour les petites colonnes lues très fréquemment afin de viser l'Index Only Scan.\n5. **Bilan coût/bénéfice** : Supprime les index inutilisés ou redondants avant d'en créer de nouveaux."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Tu as un index composite sur `(boutique_id, date_creation)`. Quelle requête NE PEUT PAS utiliser cet index pour filtrer efficacement ?",
+                  "options": [
+                    "SELECT * FROM commandes WHERE date_creation >= '2024-01-01';",
+                    "SELECT * FROM commandes WHERE boutique_id = 42;",
+                    "SELECT * FROM commandes WHERE boutique_id = 42 AND date_creation >= '2024-01-01';"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Selon la règle du préfixe, un index B-Tree composite ne peut être parcouru que si la première colonne (`boutique_id`) est présente dans le filtre. Filtrer uniquement sur `date_creation` force un scan complet de la table."
+                },
+                {
+                  "question": "Quel est le principal bénéfice d'ajouter une colonne avec la clause `INCLUDE` plutôt que de l'ajouter dans la clé de l'index ?",
+                  "options": [
+                    "Elle permet d'obtenir un Index Only Scan sans alourdir la structure d'arbre ni modifier le tri de recherche.",
+                    "Elle permet de filtrer sur cette colonne avec des opérateurs d'intervalle sans contrainte d'ordre.",
+                    "Elle réduit l'espace disque occupé par rapport à une colonne non indexée."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Les colonnes sous `INCLUDE` sont stockées uniquement sur les feuilles terminales. Elles fournissent la donnée sans participer au tri ni alourdir les branches de l'arbre, permettant un Index Only Scan direct."
+                }
+              ],
+              "keyTakeaways": [
+                "L'ordre des colonnes composites suit la logique : d'abord les égalités strictes les plus sélectives, puis les intervalles et tris.",
+                "Un index partiel (`WHERE condition`) réduit drastiquement la taille de l'index et préserve les écritures sur les données froides.",
+                "La clause `INCLUDE` permet un Index Only Scan sans dégrader l'efficacité du B-Tree.",
+                "Chaque index ralentit les `INSERT`, `UPDATE` et `DELETE` : audite et supprime les index redondants."
+              ],
+              "mnemonic": "Pense à la règle **É-I-T** pour ordonner un index composite : **É**galité d'abord, **I**ntervalle ensuite, **T**ri enfin."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Anti-patterns de performance à bannir",
+            "summary": "Identification des anti-patterns fréquents : prédicats non sargeables (fonctions sur colonnes indexées), utilisation de LIKE '%terme', requêtes N+1 et SELECT *.",
+            "gameKind": null,
+            "content": {
+              "intro": "Passe en revue ces 8 pièges classiques pour repérer les requêtes lentes au premier coup d'œil lors de tes revues de code !",
+              "cards": [
+                {
+                  "front": "Qu'est-ce qu'un prédicat « non sargeable » ?",
+                  "back": "C'est une condition écrite de telle sorte que le moteur ne peut pas utiliser d'index. Il est forcé de scanner toute la table pour évaluer le résultat ligne par ligne.",
+                  "emoji": "🛑"
+                },
+                {
+                  "front": "Pourquoi `WHERE YEAR(date_creation) = 2024` détruit-il les perfs ?",
+                  "back": "Appliquer une fonction sur une colonne indexée masque sa valeur brute. Le moteur doit recalculer la fonction pour chaque ligne. Préfère un intervalle : `WHERE date_creation >= '2024-01-01' AND date_creation < '2025-01-01'`.",
+                  "emoji": "📅"
+                },
+                {
+                  "front": "Quel est le problème avec un filtre `LIKE '%terme'` ?",
+                  "back": "Le joker `%` en début de chaîne empêche le B-Tree de naviguer par ordre alphabétique. Cela déclenche un parcours complet de la table (*Seq Scan*).",
+                  "emoji": "🔍"
+                },
+                {
+                  "front": "Comment chercher efficacement du texte au milieu d'un champ ?",
+                  "back": "Utilise un index spécialisé comme un index inversé (GIN) avec l'extension pg_trgm (trigrammes), ou bascule sur un vrai moteur de recherche textuelle (*Full-Text Search*).",
+                  "emoji": "⚡"
+                },
+                {
+                  "front": "Qu'appelle-t-on le problème des requêtes « N+1 » ?",
+                  "back": "Un anti-pattern fréquent des ORM : faire 1 requête pour lister N éléments parents, puis déclencher N requêtes individuelles pour charger leurs enfants, au lieu de tout regrouper.",
+                  "emoji": "🔁"
+                },
+                {
+                  "front": "Comment éradiquer le problème N+1 ?",
+                  "back": "Remplace les boucles de requêtes par une seule jointure (`JOIN`), un `WHERE id IN (...)` ou l'option de préchargement de ton ORM (*eager loading*).",
+                  "emoji": "🛠️"
+                },
+                {
+                  "front": "Pourquoi le `SELECT *` est-il un poison en production ?",
+                  "back": "Il surcharge le réseau et la mémoire inutilement, surtout avec des colonnes volumineuses (JSON, texte). De plus, il empêche le moteur d'utiliser des index couvrants (*Index Only Scan*).",
+                  "emoji": "📦"
+                },
+                {
+                  "front": "Quel est l'impact de `SELECT *` sur les index couvrants ?",
+                  "back": "Un index couvrant ne stocke que quelques colonnes ciblées. Dès que tu demandes `*`, le moteur est obligé de charger la table sur le disque (*heap lookup*), annulant le gain.",
+                  "emoji": "🎯"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : traquer les goulets d'étranglement",
+            "summary": "Test pratique sur l'interprétation d'un plan d'exécution et le dimensionnement du bon index pour une requête critique.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à enfiler ta casquette d'enquêteur ? Mettons tes réflexes de Tech Lead à l'épreuve sur les plans d'exécution et les stratégies d'indexation.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "truefalse",
+                  "question": "En observant un plan d'exécution, la présence d'un `Seq Scan` (parcours séquentiel) indique systématiquement un problème de performance qu'il faut corriger par un index.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Parcourir séquentiellement une table minuscule ou lire une grande part de ses données est souvent bien plus rapide que de passer par un index."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Sur une petite table ou lorsque le filtre ramène une part importante des lignes, lire les blocs séquentiellement évite des allers-retours coûteux dans l'arbre d'un index."
+                    }
+                  ],
+                  "explanation": "Un `Seq Scan` n'est pas une anomalie en soi. Si une table tient dans quelques blocs mémoire ou si ta requête cible 40 % des lignes, lire la table d'un seul trait est souvent bien plus rapide pour le moteur que de sauter d'une adresse d'index à l'autre.",
+                  "hint": "Pense à ce qui se passe quand une table ne contient que quelques dizaines de lignes.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Lors d'un diagnostic, tu observes un écart massif entre `rows=10` (estimation) et `actual rows=250000` dans un `EXPLAIN ANALYZE`. Quelle en est la cause la plus fréquente ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Les statistiques de distribution de la table sont périmées.",
+                      "correct": true,
+                      "rationale": "L'optimiseur estime le volume théorique à partir de statistiques collectées ; si elles ne reflètent plus la réalité, ses calculs s'effondrent."
+                    },
+                    {
+                      "text": "L'index principal de la table est corrompu ou fragmenté.",
+                      "correct": false,
+                      "rationale": "La fragmentation ralentit les lectures, mais ne modifie pas les estimations du planificateur avant l'exécution."
+                    },
+                    {
+                      "text": "La mémoire vive allouée au moteur est saturée.",
+                      "correct": false,
+                      "rationale": "Un manque de mémoire force des opérations sur disque, mais n'explique pas une erreur de prédiction sur le volume de lignes."
+                    },
+                    {
+                      "text": "La requête utilise une jointure externe au lieu d'une jointure interne.",
+                      "correct": false,
+                      "rationale": "Le type de jointure modifie la logique métier, mais le planificateur sait estimer les deux si ses métadonnées sont à jour."
+                    }
+                  ],
+                  "explanation": "L'optimiseur est un calculateur : il prédit le plan idéal en s'appuyant sur des statistiques d'échantillonnage. Si la table a grossi rapidement sans mise à jour de ces chiffres, ses prédictions deviennent aveugles. Un simple `ANALYZE` permet généralement de tout remettre d'aplomb.",
+                  "hint": "Demande-toi sur quoi se base le moteur pour deviner le volume avant même d'exécuter la requête.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Cette requête tourne sur une table de 10 millions de clients. Malgré la présence d'un index sur `date_creation`, le plan affiche un parcours séquentiel complet. Pourquoi l'optimiseur ignore-t-il cet index ?",
+                  "code": "SELECT id, email\nFROM clients\nWHERE DATE(date_creation) = '2024-05-15';",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "Une comparaison d'égalité stricte n'est jamais prise en charge par un index standard.",
+                      "correct": false,
+                      "rationale": "C'est l'inverse : les index B-Tree sont optimisés en priorité pour l'égalité stricte."
+                    },
+                    {
+                      "text": "Le moteur refuse d'utiliser un index si la colonne filtrée n'apparaît pas dans le SELECT.",
+                      "correct": false,
+                      "rationale": "Le moteur peut parfaitement filtrer via un index puis aller chercher les colonnes demandées dans la table."
+                    },
+                    {
+                      "text": "Le format de la date fourni dans la chaîne de caractères est incompatible avec l'index.",
+                      "correct": false,
+                      "rationale": "Le format ISO standard est automatiquement converti, le blocage vient bien de la fonction enveloppante."
+                    },
+                    {
+                      "text": "L'appel de la fonction DATE() sur la colonne empêche l'utilisation directe de l'arbre B-Tree.",
+                      "correct": true,
+                      "rationale": "Transformer la valeur de la colonne empêche le moteur de naviguer dans l'index sans recalculer la fonction pour chaque ligne."
+                    }
+                  ],
+                  "explanation": "C'est le piège classique du prédicat non sargeable ! Quand tu appliques une fonction sur une colonne indexée, le moteur ne peut plus chercher directement dans l'arbre trié. Pour retrouver des performances fulgurantes, il faut filtrer par intervalle : `date_creation >= '2024-05-15' AND date_creation < '2024-05-16'`.",
+                  "hint": "Regarde ce que subit la colonne juste avant le signe égal.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quels scénarios décrivent un choix pertinent d'algorithme de jointure par l'optimiseur ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Une jointure Hash Join pour associer deux gros volumes non triés en construisant une table de hachage en mémoire.",
+                      "correct": true,
+                      "rationale": "Le hachage excelle sur les volumes importants sans ordre préalable lorsque la mémoire le permet."
+                    },
+                    {
+                      "text": "Une jointure Nested Loop lorsque la table externe ne renvoie qu'une poignée de lignes et que la table interne est indexée sur la clé.",
+                      "correct": true,
+                      "rationale": "C'est l'usage roi de la boucle imbriquée : quelques recherches ultra ciblées par index."
+                    },
+                    {
+                      "text": "Une jointure Nested Loop pour relier deux tables de plusieurs millions de lignes dépourvues d'index.",
+                      "correct": false,
+                      "rationale": "Sans index, ce choix multiplierait les lectures intégrales de la seconde table pour chaque ligne, provoquant un désastre de performance."
+                    },
+                    {
+                      "text": "Une jointure Merge Join lorsque les deux flux de données arrivent déjà triés sur leur clé de jointure.",
+                      "correct": true,
+                      "rationale": "Faire avancer deux curseurs synchronisés sur des flux triés est extrêmement rapide et très sobre en mémoire."
+                    }
+                  ],
+                  "explanation": "Chaque algorithme a son terrain de jeu : le `Nested Loop` est parfait pour un petit nombre d'itérations indexées, le `Hash Join` gère la masse sans tri préalable, et le `Merge Join` glisse sans effort sur deux ensembles déjà ordonnés.",
+                  "hint": "Demande-toi dans quelles conditions une boucle imbriquée devient une punition pour le processeur.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Une table `commandes` de 5 millions de lignes reçoit constamment la requête ci-dessous. Quel index composite répond le plus efficacement à ce besoin en respectant la règle du préfixe ?",
+                  "code": "SELECT id, total\nFROM commandes\nWHERE statut = 'LIVREE'\n  AND date_commande >= '2024-01-01'\nORDER BY date_commande DESC;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "CREATE INDEX idx_cmd ON commandes (total, statut, date_commande);",
+                      "correct": false,
+                      "rationale": "Comme la requête ne filtre pas sur total, le moteur ne peut même pas entrer dans l'index à cause de la règle du préfixe."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_cmd ON commandes (statut, date_commande);",
+                      "correct": true,
+                      "rationale": "Placer l'égalité stricte en premier puis la colonne d'intervalle et de tri permet d'exploiter pleinement l'arbre B-Tree."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_cmd ON commandes (date_commande);",
+                      "correct": false,
+                      "rationale": "Cet index ignore la colonne statut et force le moteur à éliminer manuellement les commandes non livrées."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_cmd ON commandes (date_commande, statut);",
+                      "correct": false,
+                      "rationale": "Dès qu'un intervalle est appliqué sur la première colonne, l'arbre ne peut plus filtrer efficacement sur les colonnes suivantes."
+                    }
+                  ],
+                  "explanation": "La règle d'or pour concevoir un index composite : d'abord les filtres stricts d'égalité (`statut`), puis les filtres d'intervalle ou de tri (`date_commande`). En plaçant la date en second, le moteur se positionne sur le groupe 'LIVREE' et lit directement les dates déjà ordonnées.",
+                  "hint": "Souviens-toi de la métaphore de l'annuaire : un filtre d'intervalle bloque le tri des colonnes qui le suivent.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Tu veux accélérer une requête qui ne lit QUE les comptes non vérifiés (`WHERE verifie = false`, soit 1 % des données). Tu as besoin de lire `email` et `date_creation` sans jamais faire d'accès à la table principale. Quelle solution recommandes-tu ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "CREATE INDEX idx_comptes ON utilisateurs (email) INCLUDE (date_creation) WHERE verifie = false;",
+                      "correct": true,
+                      "rationale": "L'index partiel cible uniquement le volume utile (1 %) et la clause INCLUDE fournit la colonne supplémentaire pour un Index Only Scan parfait."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_comptes ON utilisateurs (date_creation) INCLUDE (email, verifie);",
+                      "correct": false,
+                      "rationale": "Cet index n'est pas partiel ; il consomme de l'espace disque et de la mémoire pour l'ensemble des 99 % de comptes vérifiés."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_comptes ON utilisateurs (email) WHERE verifie = false;",
+                      "correct": false,
+                      "rationale": "Sans la colonne date_creation dans l'index, le moteur est obligé de faire un aller-retour vers la table principale pour chaque ligne."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_comptes ON utilisateurs (verifie, email, date_creation);",
+                      "correct": false,
+                      "rationale": "Cet index stocke inutilement 100 % des lignes de la table, ce qui alourdit le cache et ralentit les écritures sur les comptes déjà vérifiés."
+                    }
+                  ],
+                  "explanation": "C'est l'alliance parfaite du Tech Lead : l'index partiel (`WHERE verifie = false`) évite de gaspiller de la place pour les 99 % de données déjà traitées, tandis que la clause `INCLUDE (date_creation)` permet de lire toutes les données demandées directement dans l'index (`Index Only Scan`), sans jamais toucher au disque principal.",
+                  "hint": "Combine un filtre sur la minorité de lignes utiles avec une clause dédiée aux colonnes simplement lues.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Posture Tech Lead : revue de code, concurrence et prod",
+        "description": "Élève ton rôle : pilote les revues de PR, préviens les deadlocks et garantis des déploiements fluides sans downtime.",
+        "emoji": "🛡️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Concurrence, transactions et isolation",
+            "summary": "Propriétés ACID, anomalies de concurrence (Dirty Read, Non-repeatable Read, Phantom Read), niveaux d'isolation (Read Committed, Repeatable Read, Serializable), mécanismes de verrous et deadlocks.",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand plusieurs utilisateurs cliquent en même temps sur le dernier article en stock, que se passe-t-il vraiment sous le capot ? En tant que Tech Lead, maîtriser la concurrence est indispensable pour éviter que ta base ne mente à tes utilisateurs.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🚦",
+                  "title": "Le cauchemar des accès simultanés",
+                  "markdown": "Imagine deux clients qui achètent exactement le même billet de concert à la même seconde.\n\nSans garde-fous, la base lit le stock disponible (`stock = 1`), valide les deux paiements, et passe le stock à `0` deux fois. Résultat : un client furieux à l'entrée de la salle.\n\nC'est pour empêcher ce genre de drame qu'existent les **transactions** et leurs règles de **concurrence**. Elles garantissent qu'un ensemble d'opérations s'exécute de manière sûre, même sous le feu de milliers de requêtes par seconde."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🛡️",
+                  "title": "Le socle ACID en quatre lettres",
+                  "markdown": "Une transaction regroupe plusieurs requêtes SQL comme si elles ne formaient qu'un seul bloc inséparable. Elle repose sur quatre promesses fondamentales :\n\n* **Atomicité** : tout réussit ou tout est annulé. Pas d'entre-deux.\n* **Cohérence** : la base passe d'un état valide à un autre en respectant toutes les contraintes métier (clés étrangères, checks).\n* **Isolation** : les transactions en cours ne se marchent pas sur les pieds.\n* **Durabilité** : une fois validée (`COMMIT`), la donnée ne peut plus être perdue, même en cas de coupure de courant.\n\nL'**Isolation** est la promesse la plus complexe à arbitrer : plus on isole, plus on risque de ralentir le système."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🎭",
+                  "title": "Trois fantômes qui hantent tes requêtes",
+                  "markdown": "Quand le niveau d'isolation est trop permissif, trois anomalies bien précises peuvent survenir :\n\n1. **Dirty Read (Lecture sale)** : Tu lis un brouillon qu'un collègue annule finalement juste après. Tu as pris une décision sur une donnée qui n'a jamais existé officiellement.\n2. **Non-repeatable Read (Lecture non reproductible)** : Tu lis une ligne. Un collègue modifie cette ligne et valide. Tu relis la même ligne dans ta propre transaction : la valeur a changé sous tes yeux.\n3. **Phantom Read (Lecture fantôme)** : Tu comptes les factures impayées (disons 10). Un collègue en insère une nouvelle. Tu recomptes : il y en a 11. Une nouvelle ligne est apparue comme par magie."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🎚️",
+                  "title": "Les niveaux d'isolation au banc d'essai",
+                  "markdown": "La norme SQL propose 4 niveaux d'isolation pour choisir le bon compromis entre sécurité et vitesse :\n\n| Niveau | Dirty Read | Non-repeatable | Phantom Read |\n| :--- | :---: | :---: | :---: |\n| **Read Uncommitted** | Possible | Possible | Possible |\n| **Read Committed** | Protégé | Possible | Possible |\n| **Repeatable Read** | Protégé | Protégé | Possible (ou évité selon SGBD) |\n| **Serializable** | Protégé | Protégé | Protégé |\n\n*Note de Tech Lead* : **Read Committed** est le standard par défaut sur PostgreSQL et Oracle. **Repeatable Read** est le standard par défaut sur MySQL (InnoDB). **Serializable** offre une isolation totale, mais au prix de nombreux rejets de transactions qu'il faut savoir relancer dans ton code applicatif."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "🔒",
+                  "title": "Verrous et deadlocks : le piège mortel",
+                  "markdown": "Pour garantir l'isolation, le moteur pose des **verrous** (partagés pour lire, exclusifs pour écrire).\n\nLe piège classique en revue de code, c'est l'**interblocage (deadlock)** :\n* La Transaction A verrouille la ligne 1, puis veut la ligne 2.\n* La Transaction B verrouille la ligne 2, puis veut la ligne 1.\n\nChacune attend l'autre indéfiniment. Le moteur de base de données finit par tuer l'une des deux transactions pour débloquer la situation.\n\n**La règle d'or pour ton équipe** : mettez toujours à jour les tables et les lignes **dans le même ordre strict** partout dans votre code applicatif."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Le mémo du Tech Lead",
+                  "markdown": "Pour garder une base saine et véloce sous forte charge :\n\n* **Garde les transactions les plus courtes possible** : n'appelle jamais d'API externe ou de calcul lourd à l'intérieur d'un bloc transactionnel.\n* **Connais les valeurs par défaut de ton moteur** : adapter le niveau d'isolation (`SET TRANSACTION ISOLATION LEVEL...`) doit être un choix conscient, pas un hasard.\n* **Anticipe les écritures concurrentes** : utilise `SELECT ... FOR UPDATE` avec modération pour sécuriser un stock sans bloquer toute la table."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Une transaction T1 lit le solde d'un compte. T2 met à jour ce solde et valide. T1 relit le compte et découvre le nouveau montant. Quelle est cette anomalie ?",
+                  "options": [
+                    "Un Phantom Read",
+                    "Un Non-repeatable Read",
+                    "Un Dirty Read"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Il s'agit d'un Non-repeatable Read : une ligne existante a été modifiée par une autre transaction validée pendant l'exécution de la première."
+                },
+                {
+                  "question": "Pourquoi est-il déconseillé d'appeler une API externe (comme Stripe) à l'intérieur d'une transaction SQL ?",
+                  "options": [
+                    "Parce que les transactions SQL ne supportent pas le protocole HTTPS.",
+                    "Parce que la transaction reste ouverte trop longtemps, maintenant des verrous et risquant d'asphyxier la base.",
+                    "Parce que la base de données annule automatiquement la transaction après 100 millisecondes."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Une requête externe peut être lente ou échouer. Tant que la transaction reste ouverte, elle retient des verrous sur la base, ce qui bloque les autres utilisateurs."
+                }
+              ],
+              "keyTakeaways": [
+                "ACID définit la robustesse : Atomicité, Cohérence, Isolation et Durabilité.",
+                "Les trois anomalies majeures sont la lecture sale, la lecture non reproductible et la lecture fantôme.",
+                "Le niveau d'isolation par défaut varie selon le moteur (Read Committed sur Postgres, Repeatable Read sur MySQL).",
+                "Pour éviter les deadlocks, impose à ton équipe de verrouiller les ressources toujours dans le même ordre.",
+                "Une transaction doit être la plus courte possible : jamais d'appel réseau ni d'opération lourde dedans."
+              ],
+              "mnemonic": "Pour te souvenir de l'ordre croissant d'isolation : « Un Café Réellement Savoureux » (Uncommitted, Committed, Repeatable read, Serializable)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Associer concept de concurrence et symptôme",
+            "summary": "Relier chaque anomalie de concurrence (ex: lecture fantôme, perte de mise à jour) à son mécanisme explicatif et au niveau d'isolation qui la neutralise.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "Retrouve chaque concept de concurrence face à son symptôme concret ou sa parade technique !",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "Dirty Read",
+                    "b": "Symptôme : lire une valeur temporaire qui finit par être annulée."
+                  },
+                  {
+                    "a": "Non-repeatable Read",
+                    "b": "Symptôme : une même ligne change de valeur pendant ta transaction."
+                  },
+                  {
+                    "a": "Phantom Read",
+                    "b": "Symptôme : de nouvelles lignes apparaissent entre deux lectures identiques."
+                  },
+                  {
+                    "a": "Interblocage (Deadlock)",
+                    "b": "Symptôme : deux transactions se bloquent mutuellement en attendant leurs verrous."
+                  },
+                  {
+                    "a": "Niveau Repeatable Read",
+                    "b": "Garantit qu'une ligne déjà lue ne changera plus de valeur."
+                  },
+                  {
+                    "a": "Niveau Serializable",
+                    "b": "Isolation maximale qui neutralise l'apparition de nouvelles lignes fantômes."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Migrations sans coupure et checklist de revue de code",
+            "summary": "Techniques de migration zero-downtime (pattern Expand-Contract), ajout de colonnes NOT NULL sans verrouiller la table, création d'index en tâche de fond (CONCURRENTLY), grille d'évaluation pour la revue de PR SQL.",
+            "gameKind": null,
+            "content": {
+              "intro": "Déployer une modification de base de données en plein après-midi sans déconnecter un seul utilisateur : c'est le super-pouvoir indispensable de tout Tech Lead. Voyons comment transformer ce moment souvent stressant en une simple routine maîtrisée.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🛑",
+                  "title": "Une seule ligne peut tout paralyser",
+                  "markdown": "Imagine la scène : un développeur ajoute une colonne avec une valeur par défaut sur une table de plusieurs millions de lignes. Le script semble banal. Pourtant, dès le lancement en production, l'application ne répond plus. Les requêtes s'accumulent, la file d'attente explose, c'est l'incident.\n\nQue s'est-il passé ? La commande a posé un **verrou exclusif** sur la table. Pendant que la base réécrivait chaque ligne sur le disque, aucune lecture ni écriture ne pouvait passer.\n\nEn tant que Tech Lead, ton rôle n'est pas seulement de vérifier que le SQL produit le bon résultat. Tu dois t'assurer que son exécution ne perturbe pas le trafic en direct."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "Le pattern Expand-Contract",
+                  "markdown": "Pour modifier une structure sans couper le service, on applique la méthode **Expand-Contract** (ou Élargir puis Réduire). Au lieu de tout changer d'un coup, on procède en plusieurs étapes indépendantes :\n\n1. **Expand (Élargir)** : on ajoute la nouvelle structure à côté de l'ancienne (par exemple une nouvelle colonne), sans toucher à l'existant. L'application continue de fonctionner normalement.\n2. **Transition** : le code applicatif écrit désormais dans les deux colonnes à la fois, et un script en tâche de fond recopie l'historique par petits paquets.\n3. **Contract (Réduire)** : une fois que le nouveau code ne lit et n'écrit plus que sur la nouvelle structure, on supprime proprement l'ancienne colonne.\n\nChaque étape est courte, réversible et totalement transparente pour l'utilisateur."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🌉",
+                  "title": "Rénover un pont pendant que les voitures roulent",
+                  "markdown": "Imagine que tu doives élargir un pont routier très fréquenté. Si tu fermes le pont avec des barrières pendant trois semaines pour faire les travaux, la ville entière est bloquée : c'est la migration classique avec coupure de service.\n\nAvec l'approche sans coupure, tu construis d'abord une deuxième voie juste à côté du pont existant (**Expand**). Les voitures continuent de rouler sur l'ancienne voie pendant le chantier.\n\nUne fois la nouvelle voie prête, tu dévies progressivement la circulation dessus. Dès que plus personne n'emprunte l'ancien pont, tu peux enfin démolir l'ancienne structure en toute sécurité (**Contract**). Le trafic n'a jamais ralenti."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛠️",
+                  "title": "Deux réflexes indispensables en production",
+                  "markdown": "Sur des moteurs modernes comme PostgreSQL, deux opérations courantes demandent une attention toute particulière :\n\n* **Créer un index sans tout bloquer** :\nPar défaut, créer un index bloque toutes les écritures sur la table. En production, on utilise systématiquement l'option non bloquante :\n```sql\n-- Construit l'index en arrière-plan sans bloquer les écritures\nCREATE INDEX CONCURRENTLY idx_users_email \nON users (email);\n```\n\n* **Ajouter une contrainte NOT NULL en douceur** :\nVérifier des millions de lignes d'un coup pose un verrou lourd. La méthode propre consiste à ajouter une contrainte non validée, puis à la valider dans une seconde commande non bloquante :\n```sql\n-- 1. Ajout immédiat (ne vérifie que les futures lignes)\nALTER TABLE orders \nADD CONSTRAINT chk_orders_price \nCHECK (price > 0) NOT VALID;\n\n-- 2. Validation de l'historique sans bloquer les écritures\nALTER TABLE orders \nVALIDATE CONSTRAINT chk_orders_price;\n```"
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Les pièges à traquer lors des revues de code",
+                  "markdown": "Quand tu relis une Pull Request contenant une migration, garde l'œil ouvert sur ces erreurs fréquentes :\n\n* **Renommer directement une colonne** : l'ancien code en cours d'exécution plantera immédiatement car il cherchera toujours l'ancien nom pendant le déploiement.\n* **Faire un UPDATE massif dans la migration** : modifier 2 millions de lignes d'un coup sature les journaux de transactions (WAL) et verrouille la table pendant de longues minutes. Il faut toujours découper les mises à jour par petits lots (batches) de quelques milliers de lignes.\n* **Oublier les timeouts** : sans `lock_timeout`, une commande bloquée par une autre transaction attendra indéfiniment, formant un bouchon géant derrière elle."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "📋",
+                  "title": "La checklist du Tech Lead",
+                  "markdown": "Voici les quatre questions à te poser à chaque revue de code SQL :\n\n| Point de contrôle | Risque évité |\n| :--- | :--- |\n| **Rétrocompatibilité** | L'ancien code tourne-t-il encore avec le nouveau schéma ? |\n| **Type de verrou** | L'opération utilise-t-elle `CONCURRENTLY` ou une validation différée ? |\n| **Taille des lots** | Les reprises de données sont-elles découpées en petits paquets ? |\n| **Présence d'un timeout** | Un `lock_timeout` est-il configuré pour échouer vite au lieu de bloquer la base ? |\n\nEn appliquant cette grille, tu garantis des mises en production sereines, même le midi en plein pic de trafic."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi doit-on utiliser CREATE INDEX CONCURRENTLY en production ?",
+                  "options": [
+                    "Pour accélérer la création de l'index en utilisant plusieurs processeurs.",
+                    "Pour construire l'index en tâche de fond sans bloquer les écritures courantes.",
+                    "Pour forcer la base de données à ignorer les lignes en doublon."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Par défaut, la création d'un index bloque toute écriture sur la table. Le mot-clé CONCURRENTLY prend un peu plus de temps globalement, mais il permet aux utilisateurs de continuer à écrire sans aucune interruption."
+                },
+                {
+                  "question": "Dans le pattern Expand-Contract, que fait-on juste après avoir créé la nouvelle colonne ?",
+                  "options": [
+                    "On supprime immédiatement l'ancienne colonne.",
+                    "On fait écrire le code dans les deux colonnes et on rattrape l'historique.",
+                    "On coupe le serveur d'application pendant la copie des données."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "L'étape intermédiaire consiste à écrire dans les deux structures en parallèle tout en migrant l'historique en douceur, afin de s'assurer que le service reste disponible et cohérent."
+                }
+              ],
+              "keyTakeaways": [
+                "Le pattern Expand-Contract découpe les changements destructeurs en étapes rétrocompatibles sans interruption.",
+                "Les index sur des tables volumineuses doivent toujours être créés avec l'option CONCURRENTLY.",
+                "Les modifications de données massives se font par petits lots et jamais dans une seule transaction géante.",
+                "Une bonne revue de PR SQL vérifie toujours le type de verrou posé et la présence d'un timeout."
+              ],
+              "mnemonic": "Pense à la règle des 3 B : Bâtir à côté (Expand), Basculer le trafic en douceur, Balayer l'ancien schéma (Contract)."
+            }
+          },
+          {
+            "type": "boss",
+            "title": "Épreuve finale : L'audit du Tech Lead",
+            "summary": "Mise en situation complète : analyser un incident de production lié à un verrou bloquant, optimiser une requête complexe défaillante et valider un plan de migration critique sans interruption de service.",
+            "gameKind": null,
+            "content": {
+              "intro": "Bienvenue dans l'arène finale ! Le Grand Architecte des Systèmes met ton expertise de Tech Lead à l'épreuve : 10 défis critiques pour prouver que la modélisation, l'optimisation et la haute disponibilité n'ont plus aucun secret pour toi.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Un développeur souhaite filtrer directement le résultat d'un calcul de fenêtre dans la clause WHERE d'une requête. Pourquoi le moteur SQL refuse-t-il cette syntaxe ?",
+                  "code": "SELECT id, montant,\n       AVG(montant) OVER(PARTITION BY client_id) AS moyenne_client\nFROM commandes\nWHERE AVG(montant) OVER(PARTITION BY client_id) > 100;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "La clause WHERE est évaluée avant le calcul des fonctions de fenêtrage.",
+                      "correct": true,
+                      "rationale": "Le moteur filtre d'abord les lignes avec WHERE avant de calculer les fenêtres sur le jeu de données restant."
+                    },
+                    {
+                      "text": "Les fonctions de fenêtrage ne peuvent s'exécuter qu'avec une clause GROUP BY explicite.",
+                      "correct": false,
+                      "rationale": "Une fonction de fenêtrage n'impose pas de GROUP BY ; elle conserve au contraire chaque ligne individuelle."
+                    },
+                    {
+                      "text": "La fonction AVG() ne peut pas être combinée avec la clause OVER() en SQL standard.",
+                      "correct": false,
+                      "rationale": "AVG() est une fonction d'agrégation tout à fait valide au sein d'une clause OVER()."
+                    },
+                    {
+                      "text": "Il faut impérativement remplacer la clause WHERE par une clause HAVING directe.",
+                      "correct": false,
+                      "rationale": "HAVING sert à filtrer les groupes d'un GROUP BY, pas directement le résultat d'une fonction de fenêtrage sans CTE ou sous-requête."
+                    }
+                  ],
+                  "explanation": "Dans le cycle d'exécution SQL, le moteur applique le **WHERE** bien avant d'exécuter les fonctions de fenêtrage. Pour filtrer sur le résultat d'un `OVER()`, tu dois d'abord encapsuler ce calcul dans une sous-requête ou une CTE (`WITH`).",
+                  "hint": "Pense à l'ordre chronologique dans lequel le moteur filtre les données par rapport au moment où il calcule les fenêtres.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "L'instruction `EXPLAIN ANALYZE` exécute réellement la requête sur la base de données, ce qui signifie qu'un `DELETE` ou un `UPDATE` analysé de cette façon modifiera les données.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "Contrairement à un simple EXPLAIN qui se contente d'estimer, EXPLAIN ANALYZE exécute réellement l'ordre SQL pour mesurer ses performances réelles."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "EXPLAIN ANALYZE exécute bel et bien la requête, y compris les ordres de modification s'ils ne sont pas encapsulés dans un rollback."
+                    }
+                  ],
+                  "explanation": "C'est un piège classique en production : **`EXPLAIN ANALYZE` exécute la requête** pour mesurer les temps réels. Pour tester une écriture sans impacter la base, pense à ouvrir une transaction et à effectuer un `ROLLBACK` immédiatement après.",
+                  "hint": "Attention au mot-clé ANALYZE : le moteur a-t-il besoin de voir ce qui se passe en vrai pour mesurer le temps d'exécution ?",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Pourquoi privilégie-t-on généralement l'UUID v7 plutôt que l'UUID v4 pour servir de clé primaire dans une table à fort volume d'écritures ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "L'UUID v7 permet au moteur d'ignorer les verrous de concurrence lors de l'insertion.",
+                      "correct": false,
+                      "rationale": "Le type d'identifiant ne modifie en rien la gestion transactionnelle des verrous de ligne."
+                    },
+                    {
+                      "text": "L'UUID v7 est préfixé par un horodatage, ce qui préserve l'ordre séquentiel et limite la fragmentation du B-Tree.",
+                      "correct": true,
+                      "rationale": "Le composant temporel de l'UUID v7 permet d'insérer en fin d'index B-Tree, évitant ainsi les coûteux réarrangements de pages (page splits)."
+                    },
+                    {
+                      "text": "L'UUID v7 occupe moitié moins d'espace disque en mémoire que l'UUID v4.",
+                      "correct": false,
+                      "rationale": "Les deux versions occupent exactement la même taille : 128 bits (16 octets)."
+                    },
+                    {
+                      "text": "L'UUID v7 garantit l'absence totale de collisions même sans clé UNIQUE.",
+                      "correct": false,
+                      "rationale": "Aucun UUID ne dispense de déclarer une contrainte d'unicité, et la probabilité de collision reste similaire."
+                    }
+                  ],
+                  "explanation": "L'**UUID v4** est totalement aléatoire, ce qui disperse les écritures un peu partout dans l'arbre d'indexation (fragmentation et saturation du cache). L'**UUID v7** intègre un horodatage au début de la valeur : les nouvelles lignes s'ajoutent à la suite, ce qui maximise le maintien des pages chaudes en mémoire vive.",
+                  "hint": "Réfléchis à la manière dont un index B-Tree range les valeurs aléatoires par rapport à des valeurs chronologiques.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Tu analyses les scores d'un concours. Deux participants partagent la première place avec 100 points, et le suivant a 90 points. Quelle fonction attribue le rang 2 à ce dernier ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "NTILE(2)",
+                      "correct": false,
+                      "rationale": "NTILE découpe le jeu d'enregistrements en seaux de taille égale, il n'attribue pas un rang continu."
+                    },
+                    {
+                      "text": "DENSE_RANK()",
+                      "correct": true,
+                      "rationale": "DENSE_RANK ne laisse aucun trou dans la numérotation après des ex aequo : la séquence donne 1, 1, puis 2."
+                    },
+                    {
+                      "text": "RANK()",
+                      "correct": false,
+                      "rationale": "RANK saute des numéros pour compenser les doublons : il produit ici 1, 1, puis 3."
+                    },
+                    {
+                      "text": "ROW_NUMBER()",
+                      "correct": false,
+                      "rationale": "ROW_NUMBER attribue un numéro unique arbitraire à chaque ligne : il produirait 1, 2, puis 3."
+                    }
+                  ],
+                  "explanation": "**`DENSE_RANK()`** attribue le même rang aux valeurs identiques sans jamais sauter de valeur ensuite : on obtient ainsi 1, 1, 2. À l'inverse, **`RANK()`** aurait produit 1, 1, 3 en sautant le rang 2.",
+                  "hint": "Cherche la fonction dont le nom évoque une séquence 'dense', c'est-à-dire sans aucun trou.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Sur un plan d'exécution, tu constates : `rows=10` (estimation) et `actual rows=250000`. Quelle est la cause la plus probable et l'action prioritaire à mener ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le moteur a choisi un Hash Join par erreur ; il faut forcer un Nested Loop.",
+                      "correct": false,
+                      "rationale": "Le problème fondamental réside dans la mauvaise estimation qui trompe l'optimiseur, pas dans le type d'opérateur lui-même."
+                    },
+                    {
+                      "text": "L'index est corrompu ; il faut obligatoirement redémarrer le serveur de base de données.",
+                      "correct": false,
+                      "rationale": "Un écart d'estimation provient des métadonnées statistiques, pas d'une corruption de fichier d'index."
+                    },
+                    {
+                      "text": "Les statistiques du planificateur sont obsolètes ; il faut lancer un ANALYZE sur la table.",
+                      "correct": true,
+                      "rationale": "Un écart majeur entre les prédictions et la réalité prouve que le planificateur s'appuie sur des métadonnées périmées."
+                    },
+                    {
+                      "text": "La table contient trop de clés étrangères ; il faut supprimer temporairement les contraintes.",
+                      "correct": false,
+                      "rationale": "Les contraintes d'intégrité ne faussent pas l'estimation du nombre de lignes parcourues par un filtre."
+                    }
+                  ],
+                  "explanation": "L'optimiseur choisit sa stratégie en se basant sur des échantillons statistiques. Si les données ont massivement changé sans rafraîchissement, il sous-estime le volume et peut choisir un mauvais plan (comme un Nested Loop inadapté). Exécuter un **`ANALYZE`** remet ces statistiques à jour.",
+                  "hint": "Sur quoi l'optimiseur se base-t-il pour deviner le nombre de lignes avant d'exécuter la requête ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Tu dois optimiser la requête ci-dessous exécutée plusieurs milliers de fois par minute. Quel index composite offre la meilleure sélectivité ?",
+                  "code": "SELECT id, montant \nFROM paiements \nWHERE statut = 'VALIDÉ' \n  AND created_at >= '2024-01-01' \nORDER BY created_at DESC;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "CREATE INDEX idx_paiements ON paiements (statut, created_at);",
+                      "correct": true,
+                      "rationale": "On positionne d'abord la colonne filtrée par égalité stricte (statut), puis celle de l'intervalle et du tri (created_at)."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_paiements ON paiements (created_at, statut);",
+                      "correct": false,
+                      "rationale": "Placer la colonne d'intervalle en premier empêche le B-Tree d'exploiter efficacement la seconde colonne pour l'égalité."
+                    },
+                    {
+                      "text": "Deux index séparés : un sur (statut) et un second sur (created_at).",
+                      "correct": false,
+                      "rationale": "Deux index séparés sont moins efficaces qu'un index composite ciblé combinant le filtrage et l'ordre de tri."
+                    },
+                    {
+                      "text": "CREATE INDEX idx_paiements ON paiements (montant, statut, created_at);",
+                      "correct": false,
+                      "rationale": "Placer montant en tête rend l'index totalement inutile pour le filtre WHERE car montant n'y figure pas."
+                    }
+                  ],
+                  "explanation": "La règle d'or pour un index composite B-Tree est de placer les **égalités strictes en premier** (`statut`), puis les **intervalles ou colonnes de tri en second** (`created_at`). Cela permet au moteur de sauter directement au bon statut, puis de lire les dates ordonnées sans tri supplémentaire en mémoire.",
+                  "hint": "Rappelle-toi la règle d'agencement d'un index composite : égalités d'abord, intervalles et tris ensuite.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q7",
+                  "kind": "single",
+                  "question": "En production, deux transactions concurrentes se bloquent mutuellement et déclenchent une erreur de verrouillage mortel (deadlock). Quelle est la meilleure pratique d'architecture pour l'éradiquer ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Passer le niveau d'isolation global de la base de données en Read Uncommitted.",
+                      "correct": false,
+                      "rationale": "Read Uncommitted ne concerne que les lectures et n'empêche nullement les verrous exclusifs en écriture de s'affronter."
+                    },
+                    {
+                      "text": "Imposer à l'ensemble du code applicatif de verrouiller et mettre à jour les ressources toujours dans le même ordre.",
+                      "correct": true,
+                      "rationale": "Si toutes les transactions réservent les lignes A puis B dans le même ordre séquentiel, une boucle d'attente circulaire devient impossible."
+                    },
+                    {
+                      "text": "Augmenter indéfiniment la valeur du timeout de verrouillage (lock_timeout) du serveur.",
+                      "correct": false,
+                      "rationale": "Augmenter le timeout ne résout pas la cause sous-jacente et paralyse davantage les connexions en attente."
+                    },
+                    {
+                      "text": "Envelopper chaque transaction dans une boucle infinie de réessais automatiques sans délai.",
+                      "correct": false,
+                      "rationale": "Réessayer aveuglément sans résoudre l'ordre d'accès crée une tempête de requêtes et sature le pool de connexions."
+                    }
+                  ],
+                  "explanation": "Un **deadlock** survient quand deux transactions attendent chacune une ressource détenue par l'autre (attente circulaire). La solution structurelle consiste à **trier les identifiants** avant de les verrouiller : si chaque flux accède aux lignes dans le même ordre, le blocage circulaire ne peut mathématiquement plus se produire.",
+                  "hint": "Comment casser une boucle où le premier attend le second pendant que le second attend le premier ?",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q8",
+                  "kind": "multiple",
+                  "question": "Tu prépares l'ajout d'un index sur une table critique de 80 millions de lignes sans impacter les utilisateurs. Quelles précautions devez-vous impérativement appliquer ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Utiliser la directive CONCURRENTLY pour éviter la pose d'un verrou exclusif en écriture sur la table.",
+                      "correct": true,
+                      "rationale": "CONCURRENTLY construit l'index en arrière-plan sans bloquer les INSERT, UPDATE et DELETE des utilisateurs."
+                    },
+                    {
+                      "text": "Envelopper obligatoirement le CREATE INDEX CONCURRENTLY dans un bloc de transaction explicite (BEGIN ... COMMIT).",
+                      "correct": false,
+                      "rationale": "Au contraire, les moteurs comme PostgreSQL interdisent formellement d'exécuter CONCURRENTLY au sein d'une transaction manuelle."
+                    },
+                    {
+                      "text": "Configurer un lock_timeout court pour la session de migration avant de lancer l'opération.",
+                      "correct": true,
+                      "rationale": "Un timeout court évite que la demande de verrou initial ne reste bloquée en file d'attente et ne paralyse toute l'application."
+                    },
+                    {
+                      "text": "Désactiver temporairement les sauvegardes automatiques de la base de données durant la commande.",
+                      "correct": false,
+                      "rationale": "Désactiver les mécanismes de sécurité et de sauvegarde en production est un anti-pattern dangereux et injustifié."
+                    }
+                  ],
+                  "explanation": "Pour créer un index lourd en production, **`CONCURRENTLY`** est indispensable afin de ne pas paralyser les écritures des clients. De plus, fixer un **`lock_timeout`** strict garantit que si la table est déjà trop sollicitée, la migration s'interrompt proprement sans créer d'embouteillage géant de connexions.",
+                  "hint": "Deux règles de protection : libérer l'accès aux écritures concurrentes et empêcher l'opération d'attendre un verrou indéfiniment.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q9",
+                  "kind": "single",
+                  "question": "Tu développes une CTE récursive pour parcourir une hiérarchie d'organisations. Certaines données comportent une dépendance circulaire. Que se passe-t-il sans garde-fou, et comment l'éviter ?",
+                  "code": "WITH RECURSIVE hierarchie AS (\n  SELECT id, parent_id, 1 AS profondeur FROM entites WHERE parent_id IS NULL\n  UNION ALL\n  SELECT e.id, e.parent_id, h.profondeur + 1 \n  FROM entites e\n  JOIN hierarchie h ON e.parent_id = h.id\n)\nSELECT * FROM hierarchie;",
+                  "codeLanguage": "sql",
+                  "options": [
+                    {
+                      "text": "La requête boucle à l'infini jusqu'à saturation mémoire ou dépassement du temps limite ; on l'évite en bornant la profondeur ou en traquant les cycles dans un tableau.",
+                      "correct": true,
+                      "rationale": "Une boucle de données entraîne une récursion sans fin si aucune condition d'arrêt sur la profondeur ou l'historique des nœuds n'est posée."
+                    },
+                    {
+                      "text": "Le moteur convertit automatiquement la requête récursive en une table temporaire sans profondeur.",
+                      "correct": false,
+                      "rationale": "Une CTE récursive exécute son algorithme itératif jusqu'à épuisement du flux sans réécrire sa structure logique."
+                    },
+                    {
+                      "text": "La requête lève immédiatement une erreur de syntaxe à la compilation.",
+                      "correct": false,
+                      "rationale": "La syntaxe est parfaitement valide ; le dysfonctionnement n'apparaît qu'au moment de l'exécution sur les données."
+                    },
+                    {
+                      "text": "Le moteur détecte automatiquement la boucle et élimine silencieusement les doublons.",
+                      "correct": false,
+                      "rationale": "Avec UNION ALL, le moteur empile les lignes sans tester l'unicité et ne peut pas deviner l'intention métier."
+                    }
+                  ],
+                  "explanation": "Sans condition d'arrêt face à un cycle (par exemple A parent de B qui est parent de A), l'étape récursive empile des lignes indéfiniment. Pour sécuriser tes CTE en production, ajoute toujours un filtre sur une **profondeur maximale** (`WHERE profondeur < 20`) ou trace le chemin parcouru dans un tableau pour stopper l'itération dès qu'un identifiant réapparaît.",
+                  "hint": "Que fait UNION ALL quand une ligne fait référence à son propre ancêtre ?",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q10",
+                  "kind": "single",
+                  "question": "Tu dois renommer une colonne très sollicitée (`contact_email` vers `email`) sans la moindre seconde d'interruption. Quelle est la démarche 'Expand-Contract' conforme aux standards Tech Lead ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Créer une vue temporaire qui masque l'ancienne colonne et rediriger l'ensemble du trafic d'un coup.",
+                      "correct": false,
+                      "rationale": "Une vue ne résout pas la compatibilité descendante des écritures et peut bloquer les requêtes en production."
+                    },
+                    {
+                      "text": "Modifier directement le dictionnaire système de la base pour changer le nom du pointeur de métadonnées.",
+                      "correct": false,
+                      "rationale": "Éditer les tables internes du catalogue système est extrêmement dangereux et fortement déconseillé par tous les éditeurs."
+                    },
+                    {
+                      "text": "Créer la nouvelle colonne, synchroniser les écritures sur les deux colonnes (code ou trigger), migrer l'historique, basculer les lectures sur la nouvelle colonne, puis supprimer l'ancienne.",
+                      "correct": true,
+                      "rationale": "Ce cycle en plusieurs versions garantit que l'ancienne et la nouvelle version du code applicatif peuvent coexister sans coupure."
+                    },
+                    {
+                      "text": "Lancer un simple `ALTER TABLE ... RENAME COLUMN` lors d'une fenêtre de maintenance de nuit avec arrêt complet de l'API.",
+                      "correct": false,
+                      "rationale": "Cette approche implique une indisponibilité (downtime) et viole l'objectif de continuité de service."
+                    }
+                  ],
+                  "explanation": "Le pattern **Expand-Contract** (ou Parallel Change) est le pilier des migrations zéro interruption. Tu ajoutes la nouvelle colonne (Expand), tu fais vivre les deux en parallèle pendant la transition, tu bascules les lectures vers le nouveau champ, et tu ne nettoies l'ancien (Contract) qu'une fois la bascule entièrement stabilisée.",
+                  "hint": "Décompose le changement destructeur en plusieurs étapes compatibles avec deux versions consécutives de ton application.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

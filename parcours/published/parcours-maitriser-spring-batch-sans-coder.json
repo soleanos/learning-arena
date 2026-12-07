@@ -1,0 +1,1951 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-07T20:59:24.979Z",
+  "published": {
+    "slug": "maitriser-spring-batch-sans-coder",
+    "authorName": null,
+    "authorAvatar": null,
+    "publishedAt": "2026-12-07T20:55:26.201Z"
+  },
+  "brief": {
+    "topic": "Spring Batch",
+    "level": "intermediaire",
+    "goal": "Curiosite et montee en competences",
+    "timePerDay": "30 minutes a 1 heure",
+    "isTechnical": false,
+    "codeLanguage": null,
+    "codeExercises": "none",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Maîtriser Spring Batch sans coder",
+    "tagline": "Comprenez l'architecture, la résilience et la puissance du traitement de données en masse.",
+    "description": "Découvrez les coulisses des traitements de données volumineuses avec Spring Batch. Ce parcours vous guide à travers l'architecture des jobs, la gestion des transactions par morceaux et les stratégies industrielles pour traiter des millions de données sans faillir.",
+    "emoji": "🌱",
+    "color": "emerald",
+    "skills": [
+      "Comprendre le modèle d'exécution d'un Job et d'un Step",
+      "Maîtriser le fonctionnement du Chunk Processing (Reader, Processor, Writer)",
+      "Concevoir une stratégie de reprise sur incident avec Skip et Retry",
+      "Optimiser la performance via le partitionnement et le multi-threading",
+      "Superviser les traitements par lots en environnement de production"
+    ],
+    "estimatedMinutes": 180,
+    "modules": [
+      {
+        "title": "Les fondations du traitement par lots",
+        "description": "Posez des bases solides en découvrant pourquoi et comment découper un travail massif en petites étapes maîtrisées.",
+        "emoji": "🧱",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Pourquoi le batch et que fait Spring Batch ?",
+            "summary": "Définition d'un traitement par lots (batch), différences avec le traitement en temps réel (API/Web), problématiques clés (volume, mémoire, coupures), rôle du framework Spring Batch et présentation globale de son écosystème.",
+            "gameKind": null,
+            "content": {
+              "intro": "As-tu déjà remarqué que ton relevé bancaire ou tes factures mensuelles arrivent souvent au milieu de la nuit, sans que personne n'ait cliqué sur un bouton ? C'est le monde discret mais colossal du traitement par lots, couramment appelé le « batch ».",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🌙",
+                  "title": "Le monde invisible qui tourne la nuit",
+                  "markdown": "Quand tu utilises une application sur ton téléphone, chaque clic déclenche une action immédiate. Tu commandes un repas, tu reçois une confirmation deux secondes plus tard : c'est le **temps réel**.\n\nMais que se passe-t-il quand une entreprise doit recalculer les intérêts de 10 millions de comptes bancaires ou générer les fiches de paie de milliers d'employés ?\n\nFaire cela au fil de l'eau, à chaque seconde, saturerait complètement les serveurs. C'est là qu'intervient le **traitement par lots** (*batch*) : regrouper d'immenses volumes de données pour les traiter d'un seul coup, sans intervention humaine, souvent pendant les heures creuses."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚖️",
+                  "title": "Temps réel contre traitement par lots",
+                  "markdown": "Pour bien comprendre le rôle d'un batch, comparons-le à ce que l'on connaît tous sur le web :\n\n| Critère | Application Web / API | Traitement par lots (Batch) |\n| :--- | :--- | :--- |\n| **Déclencheur** | L'utilisateur clique | Une horloge ou un événement programmé |\n| **Volume** | Une seule opération à la fois | Des milliers ou des millions de lignes |\n| **Attente** | Réponse immédiate (quelques millisecondes) | Tâche de fond (quelques minutes à plusieurs heures) |\n| **Priorité** | La réactivité | L'efficacité et le débit global |\n\nLe batch n'a donc pas besoin d'un écran joli ou réactif. Sa mission est simple : **avaler une montagne de données sans faillir**."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🧺",
+                  "title": "La machine à laver du système d'information",
+                  "markdown": "Imagine que tu laves tes vêtements.\n\n* En mode **temps réel**, tu laverais chaque chaussette individuellement au lavabo dès que tu la retires. C'est immédiat, mais cela prend un temps fou et gaspille une énergie folle.\n* En mode **batch**, tu attends que le panier de linge soit plein. Tu lances la machine à laver pendant la nuit avec un programme précis : lavage, rinçage, essorage. Tu dors pendant ce temps-là, et au réveil, tout le panier est propre d'un coup.\n\nLe traitement par lots fonctionne exactement comme cette machine : il rassemble, attend le bon moment, puis exécute une séquence bien réglée."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Les 3 pièges mortels des gros volumes",
+                  "markdown": "Traiter des millions de lignes d'un coup ne se fait pas avec un simple script bricolé. Trois défis majeurs guettent les équipes :\n\n1. **L'explosion de la mémoire** : Si tu tentes de charger un fichier de 50 millions de clients d'un seul coup dans l'ordinateur, le serveur s'étouffe et plante instantanément.\n2. **La panne au pire moment** : Si une coupure d'électricité survient à la ligne 4 999 999 sur 5 millions, dois-tu vraiment tout recommencer depuis le début ? Hors de question.\n3. **Les données toxiques** : Sur des millions de lignes, il y en aura forcément une mal écrite ou corrompue. Faut-il annuler toute la nuit de calcul pour une seule virgule manquante ?\n\nC'est précisément pour résoudre ces trois problèmes qu'a été créé **Spring Batch**."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛠️",
+                  "title": "Le chef d'orchestre : Spring Batch",
+                  "markdown": "**Spring Batch** est un cadre logiciel standardisé (un *framework*) pensé pour décharger les développeurs de toute la mécanique complexe des traitements lourds.\n\nAu lieu de réinventer la roue, Spring Batch fournit une boîte à outils prête à l'emploi qui prend en charge :\n* **Le découpage par petits paquets** : lire et traiter les données par lots de 100 ou 1 000 pour ne jamais saturer la mémoire.\n* **La mémoire des opérations** : garder une trace exacte de chaque étape réussie dans une base de données dédiée.\n* **La reprise automatique** : si l'ordinateur s'arrête, le batch sait exactement où il s'est arrêté et reprend sans doublon.\n* **La gestion des erreurs** : ignorer une ligne invalide en consignant l'erreur, tout en continuant à traiter le reste."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "L'essentiel en un coup d'œil",
+                  "markdown": "En résumé, retiens bien cette vue d'ensemble :\n\n* Un **batch** est un travail automatisé qui traite une grande masse de données sans utilisateur devant l'écran.\n* Il s'oppose au temps réel par son volume, son exécution en tâche de fond et sa tolérance au délai.\n* Ses ennemis jurés sont la **saturation mémoire**, les **pannes au milieu du travail** et les **données incorrectes**.\n* **Spring Batch** est l'outil de référence dans l'écosystème Java/Spring qui offre une structure robuste pour découper, sécuriser et suivre ces traitements géants."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle est la différence fondamentale entre une API Web classique et un traitement Batch ?",
+                  "options": [
+                    "L'API traite une demande immédiate par utilisateur, le Batch traite de gros volumes de données en tâche de fond sans intervention humaine.",
+                    "L'API ne peut traiter que des chiffres, alors que le Batch ne traite que des fichiers texte.",
+                    "Le Batch s'exécute toujours plus vite que l'API pour chaque opération individuelle."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "L'API Web est conçue pour répondre instantanément à un utilisateur, tandis que le Batch traite de manière autonome d'immenses masses de données de façon différée."
+                },
+                {
+                  "question": "Face à un fichier de 10 millions de lignes, pourquoi un programme ordinaire risque-t-il de planter sans un outil comme Spring Batch ?",
+                  "options": [
+                    "Parce qu'un ordinateur refuse d'exécuter un fichier dont le nom comporte plus de 10 caractères.",
+                    "Parce qu'il essaie souvent de charger toutes les données en mémoire d'un coup ou ne sait pas où reprendre après une coupure.",
+                    "Parce que les fichiers de plus d'un million de lignes sont obligatoirement cryptés par le système d'exploitation."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Sans découpage par petits blocs et sans journal de suivi des opérations, un programme ordinaire sature la mémoire vive ou perd tout le travail accompli au moindre incident."
+                }
+              ],
+              "keyTakeaways": [
+                "Le traitement par lots (batch) manipule des volumes massifs de données sans intervention humaine directe.",
+                "Le batch privilégie le débit global et l'efficacité plutôt que l'immédiateté d'une réponse utilisateur.",
+                "Ses grands défis techniques sont la gestion de la mémoire, la tolérance aux pannes et le traitement des erreurs.",
+                "Spring Batch apporte un cadre industriel éprouvé pour découper les données en paquets et reprendre le travail là où il s'est arrêté."
+              ],
+              "mnemonic": "Pour retenir le rôle du batch face au web, pense à la règle du **SAC** : **S**ans écran (autonome), **A**ccumulé (gros volume différé), **C**alculé en fond (tâche de nuit)."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "L'anatomie d'un Job et de ses composants",
+            "summary": "Hiérarchie fondamentale : Job, Step, JobParameters. Différence conceptuelle cruciale entre JobInstance (l'intention avec paramètres précis) et JobExecution (la tentative réelle d'exécution avec son statut).",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand tu confies une tâche monumentale à une machine, il faut lui donner un plan d'action d'une clarté absolue. Découvrons ensemble comment Spring Batch découpe le travail et garde trace de tout ce qui se passe.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le grand chef d'orchestre et sa partition",
+                  "markdown": "Imagine que tu doives préparer le repas d'un mariage de 500 invités.\n\nSi tu dis simplement en cuisine : « Faites à manger », c'est la panique assurée. En revanche, si tu prépares un grand menu divisé en étapes précises — d'abord éplucher les légumes, ensuite cuire les viandes, enfin dresser les assiettes —, tout le monde sait exactement quoi faire.\n\nDans Spring Batch, c'est la même chose : on ne lance jamais un travail massif d'un seul bloc. On le structure avec une hiérarchie très claire."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "La hiérarchie de base : Job et Step",
+                  "markdown": "Au sommet de l'édifice, il y a le **Job** (le travail global). C'est le projet complet, par exemple « Clôturer les comptes du mois » ou « Importer le catalogue de produits ».\n\nMais un Job ne travaille pas directement dans le cambouis. Il délègue l'effort à des sous-tâches appelées des **Steps** (les étapes).\n\n* Un **Job** contient un ou plusieurs Steps ordonnés.\n* Un **Step** est une phase de travail autonome et bien délimitée.\n\nSi le deuxième Step plante, Spring Batch sait exactement où le travail s'est arrêté. On n'a pas besoin de tout recommencer depuis le début."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🏃",
+                  "title": "L'analogie du marathon",
+                  "markdown": "Pour bien comprendre, prenons l'exemple d'un marathon officiel :\n\n* Le **Job**, c'est le concept de l'épreuve : « Le Marathon de Paris ».\n* Les **Steps**, ce sont les tronçons du parcours : le départ sur les Champs-Élysées, la traversée du Bois de Vincennes, puis la ligne d'arrivée.\n* Les **JobParameters** (les paramètres), ce sont les informations qui rendent cette course unique : la date de l'épreuve (ex: `date=2025-04-13`) ou l'édition.\n\nSans paramètres, le marathon reste une idée abstraite. Avec une date, il devient un événement bien réel dans le calendrier."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚖️",
+                  "title": "Le duo clé : JobInstance vs JobExecution",
+                  "markdown": "C'est ici que se trouve le secret le plus important de Spring Batch. Beaucoup de personnes les confondent, alors faisons simple :\n\n* **JobInstance** : c'est l'**intention logique** de faire un travail avec des paramètres précis. Exemple : « Traiter les factures du 1er mai ».\n* **JobExecution** : c'est la **tentative physique** d'exécuter cette intention. \n\nPourquoi cette distinction ? Parce qu'un travail peut échouer !\n\nSi la tentative du matin plante après 10 minutes, la première `JobExecution` est marquée en **ÉCHEC**. Tu corriges le problème de réseau et tu relances : cela crée une deuxième `JobExecution`. Mais les deux tentatives appartiennent à la **même** `JobInstance`, car le but n'a pas changé : traiter les factures du 1er mai."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : vouloir rejouer une réussite",
+                  "markdown": "Par défaut, Spring Batch a une règle d'or pour protéger tes données : **une JobInstance qui a réussi ne peut plus jamais être relancée**.\n\nSi le traitement des factures du 1er mai s'est terminé avec succès, le relancer par erreur pourrait prélever deux fois tes clients ! Spring Batch dira donc tout simplement : *« Non merci, ce travail est déjà accompli »*.\n\nSi tu veux vraiment faire tourner le même traitement le lendemain, tu devras lui donner de nouveaux paramètres (par exemple `date=2025-05-02`). Nouvelle date = nouvelle `JobInstance`."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "L'anatomie en un coup d'œil",
+                  "markdown": "Voici comment tout s'emboîte parfaitement :\n\n* **Job** : la recette globale du travail à faire.\n* **Step** : chaque étape séquentielle de la recette.\n* **JobParameters** : les critères qui personnalisent l'exécution (la date, le pays, un identifiant).\n* **JobInstance** : le couple unique `Job + Paramètres` (l'objectif ciblé).\n* **JobExecution** : l'histoire de la tentative réelle (heure de début, heure de fin, statut : succès ou échec).\n\nGrâce à cette mécanique, Spring Batch sait à chaque instant ce qui a été tenté, ce qui a marché et ce qui doit être repris."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Si un Job lancé avec la date d'aujourd'hui plante au milieu de la nuit puis est relancé ce matin avec les mêmes paramètres, combien a-t-on de JobInstance(s) et de JobExecution(s) ?",
+                  "options": [
+                    "1 JobInstance et 2 JobExecutions",
+                    "2 JobInstances et 2 JobExecutions",
+                    "1 JobInstance et 1 JobExecution"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "L'objectif logique reste identique (traiter les données d'aujourd'hui), donc il n'y a qu'une seule JobInstance. En revanche, il y a eu deux essais distincts, donc deux JobExecutions."
+                },
+                {
+                  "question": "Que se passe-t-il si tu tentes de relancer un Job avec exactement les mêmes paramètres qu'une exécution passée qui s'est terminée avec SUCCÈS ?",
+                  "options": [
+                    "Spring Batch écrase les données précédentes et recommence",
+                    "Spring Batch refuse de relancer le traitement car la tâche est déjà accomplie",
+                    "Spring Batch crée automatiquement une nouvelle JobInstance"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Par sécurité, Spring Batch interdit de réexécuter une JobInstance déjà terminée avec succès, afin d'éviter les doubles traitements accidentels."
+                }
+              ],
+              "keyTakeaways": [
+                "Un **Job** est un projet global découpé en plusieurs étapes autonomes appelées **Steps**.",
+                "Les **JobParameters** précisent l'exécution (souvent une date ou un fichier) et définissent l'identité du travail.",
+                "La **JobInstance** représente l'intention logique (`Job + Paramètres`), tandis que la **JobExecution** représente chaque tentative réelle.",
+                "Si un traitement échoue, on peut relancer la même `JobInstance` : une nouvelle `JobExecution` prendra le relais sans refaire ce qui est déjà validé."
+              ],
+              "mnemonic": "Pense au mot **PIE** : **P**aramètres donnent une **I**nstance, qui tente une ou plusieurs **E**xécutions."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Le grand tri de l'architecture",
+            "summary": "Identifier et classer les concepts clés (Job, Step, JobInstance, JobExecution, ExecutionContext) selon leur rôle : définition statique, exécution dynamique ou contexte de données.",
+            "gameKind": "categorize",
+            "content": {
+              "intro": "Voyons si tu as bien en tête l'architecture : aide-moi à ranger chaque pièce du puzzle à sa juste place !",
+              "game": {
+                "kind": "categorize",
+                "prompt": "Classe chaque concept de Spring Batch selon son rôle dans l'architecture.",
+                "categories": [
+                  {
+                    "id": "def",
+                    "label": "Définition statique",
+                    "emoji": "📐"
+                  },
+                  {
+                    "id": "exec",
+                    "label": "Exécution dynamique",
+                    "emoji": "⚡"
+                  },
+                  {
+                    "id": "ctx",
+                    "label": "Contexte de données",
+                    "emoji": "💾"
+                  }
+                ],
+                "items": [
+                  {
+                    "text": "Le Job",
+                    "categoryId": "def",
+                    "explanation": "Le Job représente le plan d'ensemble configuré une fois pour toutes dans le code."
+                  },
+                  {
+                    "text": "Le Step",
+                    "categoryId": "def",
+                    "explanation": "Un Step est une étape figée dans la recette du traitement, définie avant tout lancement."
+                  },
+                  {
+                    "text": "La JobExecution",
+                    "categoryId": "exec",
+                    "explanation": "Elle retrace une tentative réelle et vivante, avec son heure de début et son résultat."
+                  },
+                  {
+                    "text": "La StepExecution",
+                    "categoryId": "exec",
+                    "explanation": "Elle mesure le déroulement concret d'une étape précise pendant qu'elle s'exécute."
+                  },
+                  {
+                    "text": "L'état d'avancement (BatchStatus)",
+                    "categoryId": "exec",
+                    "explanation": "Ce statut change en direct pendant la tentative pour indiquer si le traitement tourne ou échoue."
+                  },
+                  {
+                    "text": "Les JobParameters",
+                    "categoryId": "ctx",
+                    "explanation": "Ce sont les données transmises au lancement pour donner au traitement son contexte précis."
+                  },
+                  {
+                    "text": "L'ExecutionContext",
+                    "categoryId": "ctx",
+                    "explanation": "C'est le carnet de notes partagé où le batch stocke ses repères pour reprendre après un arrêt."
+                  },
+                  {
+                    "text": "La JobInstance",
+                    "categoryId": "ctx",
+                    "explanation": "Elle ancre le travail dans un contexte précis en reliant le Job à ses paramètres spécifiques."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Le vocabulaire officiel de Spring Batch",
+            "summary": "Mémoriser les termes pivots : JobRepository, JobLauncher, StepExecution, ExitStatus, BatchStatus et métadonnées d'exécution.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à fixer le vocabulaire officiel de Spring Batch ? Faisons un petit tour de cartes pour retenir les mots clés sans prise de tête !",
+              "cards": [
+                {
+                  "front": "Qu'est-ce que le **JobRepository** ?",
+                  "back": "C'est le **journal de bord** de Spring Batch. Il enregistre tout dans une base de données : qui a tourné, quand, avec quels paramètres et si l'étape a réussi.",
+                  "emoji": "📔"
+                },
+                {
+                  "front": "Quel est le rôle du **JobLauncher** ?",
+                  "back": "C'est le **démarreur**. Il reçoit un Job et des paramètres précis, vérifie que le lancement est autorisé, puis actionne la machine pour démarrer le traitement.",
+                  "emoji": "🚀"
+                },
+                {
+                  "front": "Qu'est-ce qu'une **StepExecution** ?",
+                  "back": "C'est l'histoire d'une **tentative sur une seule étape**. Elle consigne l'heure, le nombre de lignes traitées et le résultat de cette étape précise.",
+                  "emoji": "⏱️"
+                },
+                {
+                  "front": "À quoi sert le **BatchStatus** ?",
+                  "back": "C'est le **statut technique** attribué par le système (`STARTED`, `COMPLETED`, `FAILED`). Il indique simplement où en est Spring Batch au niveau informatique.",
+                  "emoji": "🚦"
+                },
+                {
+                  "front": "À quoi sert l'**ExitStatus** ?",
+                  "back": "C'est le **code de sortie** d'une étape. Il sert d'aiguillage pour décider de la suite : selon ce code, le Job sait vers quel Step enchaîner.",
+                  "emoji": "🔀"
+                },
+                {
+                  "front": "Quelle est la différence entre **BatchStatus** et **ExitStatus** ?",
+                  "back": "Le **BatchStatus** constate l'état technique (`COMPLETED`, `FAILED`). L'**ExitStatus** sert à orienter le flux du travail (*« si terminé avec alerte, passer au Step B »*).",
+                  "emoji": "⚖️"
+                },
+                {
+                  "front": "Qu'est-ce que l'**ExecutionContext** ?",
+                  "back": "C'est un **bloc-notes** sauvegardé automatiquement. Il stocke des repères (comme le numéro de la dernière ligne lue) pour reprendre exactement au bon endroit en cas de coupure.",
+                  "emoji": "📝"
+                },
+                {
+                  "front": "Que désignent les **métadonnées d'exécution** ?",
+                  "back": "Ce sont les **tables en base de données** où Spring Batch note tout : historique des lancements, paramètres utilisés, durées et compteurs de lignes traitées.",
+                  "emoji": "🗄️"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Valider les concepts de base",
+            "summary": "Évaluation de la compréhension du cycle de vie d'un job, du rôle des paramètres et de la persistance de l'état d'exécution.",
+            "gameKind": null,
+            "content": {
+              "intro": "Vérifions ensemble que les fondations de Spring Batch sont bien solides avant de passer aux rouages internes !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Quelle est la caractéristique principale d'un traitement par lots (batch) par rapport à une application web classique ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il a pour priorité absolue de répondre en quelques millisecondes à une requête.",
+                      "correct": false,
+                      "rationale": "La réactivité immédiate est l'objectif des API et des pages web, tandis que le batch privilégie le débit global."
+                    },
+                    {
+                      "text": "Il attend une interaction de l'utilisateur à chaque nouvelle ligne à traiter.",
+                      "correct": false,
+                      "rationale": "C'est le fonctionnement des applications interactives ou de bureau, tout l'inverse de l'automatisation du batch."
+                    },
+                    {
+                      "text": "Il traite d'immenses volumes de données en tâche de fond, sans intervention humaine directe.",
+                      "correct": true,
+                      "rationale": "C'est l'essence même du batch : avaler de gros volumes de données au moment opportun sans mobiliser d'utilisateur."
+                    },
+                    {
+                      "text": "Il charge obligatoirement l'intégralité des données en mémoire dès le démarrage.",
+                      "correct": false,
+                      "rationale": "Au contraire, charger tout d'un coup ferait exploser la mémoire du serveur ; le batch découpe le travail en petits paquets."
+                    }
+                  ],
+                  "explanation": "Un traitement par lots est conçu pour travailler de façon autonome sur de gros volumes. Là où le web privilégie la réactivité immédiate pour un internaute, le batch optimise le débit global et la fiabilité en arrière-plan.",
+                  "hint": "Pense à la métaphore de la machine à laver qui tourne toute seule pendant la nuit.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Par défaut dans Spring Batch, si une JobInstance s'est terminée avec succès, le framework refuse de la réexécuter avec ces mêmes paramètres.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "C'est une sécurité fondamentale pour éviter d'exécuter deux fois une tâche terminée, comme prélever deux fois un client."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "Spring Batch bloque formellement la relance d'une JobInstance déjà réussie pour protéger l'intégrité des données."
+                    }
+                  ],
+                  "explanation": "C'est tout à fait vrai ! Une JobInstance réussie est considérée comme accomplie pour de bon. Si l'on souhaite relancer le même type de traitement, il faut lui fournir de nouveaux paramètres (par exemple la date du lendemain).",
+                  "hint": "Imagine le risque de prélever deux fois les mêmes factures si on appuyait par erreur sur 'rejouer'.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Un traitement quotidien plante après 15 minutes. Après avoir corrigé la panne, vous relancez le traitement avec les mêmes paramètres. Que se passe-t-il dans Spring Batch ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Spring Batch crée une nouvelle JobInstance et supprime la trace de l'échec précédent.",
+                      "correct": false,
+                      "rationale": "L'historique n'est jamais effacé : l'échec reste enregistré et rattaché à cette même intention logique."
+                    },
+                    {
+                      "text": "Spring Batch redéfinit un tout nouveau Job avec un identifiant aléatoire temporaire.",
+                      "correct": false,
+                      "rationale": "La définition du Job reste fixe dans l'application, aucun nouveau Job n'est créé."
+                    },
+                    {
+                      "text": "Spring Batch refuse le démarrage car tout travail ayant échoué une fois est définitivement verrouillé.",
+                      "correct": false,
+                      "rationale": "Une exécution en échec peut justement être relancée ; seul un succès passé bloque une nouvelle tentative."
+                    },
+                    {
+                      "text": "Spring Batch réutilise la même JobInstance et crée une nouvelle JobExecution pour cette tentative.",
+                      "correct": true,
+                      "rationale": "L'intention de départ reste identique (même JobInstance), mais chaque essai concret produit une nouvelle tentative (JobExecution)."
+                    }
+                  ],
+                  "explanation": "La JobInstance représente l'intention logique (« traiter les données du jour X »). Comme la première tentative (JobExecution) s'est soldée par un échec, la relance ouvre une deuxième JobExecution rattachée à la même JobInstance pour terminer la mission.",
+                  "hint": "Distingue l'objectif global à accomplir de chaque essai individuel pour y parvenir.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quels rôles jouent les JobParameters dans l'écosystème Spring Batch ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Distinguer une JobInstance d'une autre pour un même Job.",
+                      "correct": true,
+                      "rationale": "L'identité d'une JobInstance repose précisément sur le couple unique formé par le nom du Job et ses paramètres."
+                    },
+                    {
+                      "text": "Transmettre des valeurs dynamiques utiles au traitement, comme une date d'exécution ou un chemin de fichier.",
+                      "correct": true,
+                      "rationale": "Les paramètres permettent de personnaliser chaque exécution sans modifier le code du Job."
+                    },
+                    {
+                      "text": "Supprimer automatiquement de la base de données toutes les lignes contenant des erreurs.",
+                      "correct": false,
+                      "rationale": "Les paramètres ne filtrent ni ne nettoient les données : ils servent uniquement de configuration et d'identifiant."
+                    },
+                    {
+                      "text": "Désactiver le découpage en étapes pour tout charger d'un coup dans la mémoire.",
+                      "correct": false,
+                      "rationale": "Les paramètres ne modifient pas l'architecture par étapes d'un Job."
+                    }
+                  ],
+                  "explanation": "Les JobParameters ont une double casquette : ils injectent des informations contextuelles au traitement (comme la date du jour) et servent de clé d'identification pour créer une JobInstance unique dans l'historique.",
+                  "hint": "Pense à ce qui différencie la course du 1er mai de celle du 2 mai dans un même marathon.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Pourquoi organise-t-on un Job en plusieurs Steps séquentiels plutôt qu'en une seule action géante ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Pour forcer un être humain à valider chaque étape sur un écran avant de passer à la suite.",
+                      "correct": false,
+                      "rationale": "Un traitement par lots est entièrement automatisé et ne nécessite pas de validation manuelle."
+                    },
+                    {
+                      "text": "Pour isoler des phases logiques distinctes et pouvoir reprendre précisément à l'étape en échec.",
+                      "correct": true,
+                      "rationale": "Découper en étapes claires permet de ne pas recommencer ce qui est déjà validé en cas d'interruption."
+                    },
+                    {
+                      "text": "Pour empêcher le framework d'enregistrer l'avancement dans sa base de données.",
+                      "correct": false,
+                      "rationale": "Au contraire, chaque Step donne lieu à un suivi précis enregistré dans les métadonnées."
+                    },
+                    {
+                      "text": "Pour contourner l'obligation d'avoir une JobInstance.",
+                      "correct": false,
+                      "rationale": "La hiérarchie Job / Step n'a aucun impact sur l'existence obligatoire de la JobInstance."
+                    }
+                  ],
+                  "explanation": "Découper un travail en Steps permet de compartimenter l'effort : préparer des fichiers, charger des tables, puis nettoyer les dossiers temporaires. Si la deuxième étape plante, Spring Batch sait où reprendre sans réexécuter la première.",
+                  "hint": "Songe à une recette de cuisine : si la cuisson rate, inutile de rééplucher tous les légumes déjà prêts.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Après une coupure de courant brutale du serveur, comment Spring Batch sait-il exactement ce qui a déjà été traité ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il est incapable de le savoir et doit systématiquement tout effacer pour repartir de zéro.",
+                      "correct": false,
+                      "rationale": "La reprise sur panne sans tout recommencer est justement l'une des forces majeures de Spring Batch."
+                    },
+                    {
+                      "text": "Il envoie un message à l'opérateur pour qu'il saisisse à la main le numéro de la dernière ligne lue.",
+                      "correct": false,
+                      "rationale": "La reprise s'effectue automatiquement grâce aux tables de métadonnées, sans saisie manuelle."
+                    },
+                    {
+                      "text": "Il consulte son JobRepository, qui conserve en permanence l'état d'avancement et les métadonnées en base.",
+                      "correct": true,
+                      "rationale": "Le JobRepository agit comme le grand journal de bord persistant où chaque étape et tentative est notée."
+                    },
+                    {
+                      "text": "Il conserve les données en mémoire vive grâce à une batterie interne logicielle.",
+                      "correct": false,
+                      "rationale": "La mémoire vive (RAM) est immédiatement perdue lors d'une coupure électrique."
+                    }
+                  ],
+                  "explanation": "Spring Batch s'appuie sur le JobRepository, une base de données dédiée où sont enregistrés les états, dates et contextes d'exécution de chaque Job et Step. Lors du redémarrage, il consulte ce journal pour reprendre le fil sans doublon.",
+                  "hint": "Cherche le nom du registre officiel qui enregistre l'histoire de chaque exécution.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Le moteur : le traitement par morceaux",
+        "description": "Plongez dans le fonctionnement intime du traitement par lots : lire, transformer et écrire de manière économe en mémoire.",
+        "emoji": "⚙️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Le triptyque Reader, Processor et Writer",
+            "summary": "Le patron ItemReader (lecture unitaire), ItemProcessor (transformation ou filtrage unitaire) et ItemWriter (écriture par liste). Notion de chunk size (taille du lot) et gestion de la mémoire vive.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine que tu doives déménager une bibliothèque entière de cent mille livres. Si tu essaies de tout porter d'un coup, tu t'écroules ; si tu portes les livres un par un jusqu'au bout de la ville, tu y passeras ta vie.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🛒",
+                  "title": "L'art du chariot de supermarché",
+                  "markdown": "Pour traiter des millions de lignes sans faire planter un ordinateur, Spring Batch utilise une règle d'or : le **traitement par morceaux** (ou *chunk processing* en anglais).\n\nPlutôt que de charger toutes les données d'un coup dans la mémoire vive, la machine travaille avec un panier de taille fixe, par exemple 100 éléments.\n\nCe mécanisme repose sur trois acteurs inséparables qui travaillent à la chaîne :\n- Celui qui attrape l'objet : le **Reader**\n- Celui qui le prépare : le **Processor**\n- Celui qui range tout le panier d'un coup : le **Writer**\n\nGrâce à ce rythme, la mémoire de la machine reste légère, qu'il y ait 1 000 ou 50 millions de lignes à traiter."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📖",
+                  "title": "L'ItemReader : piocher un à un",
+                  "markdown": "Le rôle du **Reader** est limpide : il va chercher les données brutes là où elles dorment (un fichier texte, un tableau Excel ou une base de données).\n\nSa particularité ? **Il ne lit qu'un seul élément à la fois.**\n\nÀ chaque appel, il dit en quelque sorte : *« Tiens, voilà la ligne suivante »*. Il répète ce geste sans se soucier du reste. Et quand le fichier ou la table est vide, il prévient simplement le système qu'il n'y a plus rien à lire pour clore le travail."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚙️",
+                  "title": "L'ItemProcessor : examiner et transformer",
+                  "markdown": "Dès que le Reader attrape une donnée, il la passe immédiatement au **Processor**.\n\nLui aussi travaille **un par un**. Il s'occupe de la logique métier :\n- **Nettoyer ou formater** : passer un nom en majuscules, convertir un montant en euros.\n- **Enrichir** : ajouter une information manquante.\n- **Filtrer** : si une ligne est périmée ou incorrecte, le Processor l'écarte discrètement en renvoyant du « vide ». La donnée est alors ignorée et n'ira pas plus loin.\n\n*Bon à savoir :* le Processor est le seul membre optionnel du trio. Si tes données sont déjà parfaites, tu peux t'en passer !"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📦",
+                  "title": "L'ItemWriter : déposer tout le panier",
+                  "markdown": "C'est ici que le rythme change, et c'est un point capital à retenir !\n\nContrairement aux deux premiers, **l'ItemWriter ne travaille jamais à l'unité**. Il attend sagement que le panier (le lot) soit rempli avec le nombre d'éléments prévu.\n\nUne fois le panier plein (disons 100 éléments traités) :\n1. L'ordinateur confie **la liste entière** au Writer.\n2. Le Writer écrit ces 100 lignes d'un seul coup vers leur destination finale (une base de données ou un nouveau fichier).\n\nFaire un seul voyage avec 100 colis est infiniment plus rapide pour l'ordinateur que de faire 100 allers-retours vers la base de données."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la taille du lot (chunk size)",
+                  "markdown": "La taille du panier, appelée **chunk size**, est un choix d'équilibre délicat :\n\n| Choix | Ce qui se passe | Risque |\n| :--- | :--- | :--- |\n| **Trop petit** (ex. 1 par 1) | Trop d'allers-retours vers le disque ou la base | Le traitement est d'une lenteur désespérante |\n| **Trop grand** (ex. 500 000) | Le panier sature la mémoire vive (RAM) | L'ordinateur manque de mémoire et plante brutalement |\n\nEn pratique, une taille de **100 à 1 000 éléments** par lot est souvent une excellente zone de départ pour garder la mémoire sous contrôle."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "La ronde du Chunk Processing",
+                  "markdown": "Voici le cycle complet à visualiser :\n\n1. **Reader** lit 1 élément.\n2. **Processor** transforme ou valide cet élément.\n3. L'élément prêt est déposé dans le panier temporaire.\n4. On recommence les étapes 1 à 3 jusqu'à atteindre la taille du lot (ex. 100).\n5. **Writer** prend les 100 éléments d'un coup et les sauvegarde.\n6. Le panier se vide, et on repart pour un tour !"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quelle est la grande différence de fonctionnement entre l'ItemWriter et les deux autres (Reader / Processor) ?",
+                  "options": [
+                    "L'ItemWriter reçoit un lot complet d'éléments, alors que le Reader et le Processor travaillent un par un.",
+                    "L'ItemWriter est optionnel, alors que le Processor est obligatoire.",
+                    "L'ItemWriter lit les données brutes dans le fichier d'origine."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Le Reader et le Processor travaillent élément par élément. Dès que la taille du lot est atteinte, l'ItemWriter reçoit l'ensemble de la liste pour l'écrire d'un seul coup."
+                },
+                {
+                  "question": "Que fait l'ItemProcessor s'il décide qu'une ligne de données ne doit pas être enregistrée ?",
+                  "options": [
+                    "Il arrête immédiatement tout le programme avec une alerte rouge.",
+                    "Il renvoie un signal vide (null), ce qui écarte l'élément sans l'envoyer au Writer.",
+                    "Il oblige le Reader à relire tout le fichier depuis le début."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le Processor a le pouvoir de filtrer : s'il renvoie du vide, Spring Batch ignore simplement cet élément et continue avec le suivant."
+                }
+              ],
+              "keyTakeaways": [
+                "Le traitement par morceaux (*chunk*) traite les gros volumes sans saturer la mémoire vive.",
+                "L'ItemReader lit une donnée à la fois à partir de la source.",
+                "L'ItemProcessor transforme ou filtre une donnée à la fois (et il est optionnel).",
+                "L'ItemWriter sauvegarde les données par groupe (une liste entière par lot).",
+                "La taille du lot (*chunk size*) équilibre la rapidité et la consommation de mémoire."
+              ],
+              "mnemonic": "Retiens la règle du « Un, Un, Tous » : le Reader lit UN, le Processor ajuste UN, le Writer enregistre TOUS."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Le ballet du Chunk Processing",
+            "summary": "Remettre dans le bon ordre chronologique le cycle complet d'un lot : boucle de lecture unitaire, transformation unitaire, regroupement, écriture collective et validation de la transaction.",
+            "gameKind": "order",
+            "content": {
+              "intro": "Prêt à mener la danse des données ? Remets chaque étape dans le bon tempo pour faire tourner le moteur sans accroc !",
+              "game": {
+                "kind": "order",
+                "prompt": "Remets dans l'ordre chronologique les étapes traversées par un lot de données dans Spring Batch, de la première ligne piochée jusqu'à l'enregistrement définitif.",
+                "items": [
+                  "Le **Reader** lit un premier élément brut depuis la source de données.",
+                  "Le **Processor** prend cet élément seul pour le nettoyer, le modifier ou le filtrer.",
+                  "L'élément transformé est déposé dans le panier temporaire du lot.",
+                  "La lecture et la transformation se répètent unitairement jusqu'à remplir le panier.",
+                  "Le **Writer** reçoit la liste complète du panier et l'envoie en une seule opération vers la destination.",
+                  "La transaction est validée pour confirmer l'enregistrement définitif du lot."
+                ],
+                "explanation": "Voici le secret du traitement par morceaux (*chunk processing*) :\n\n1. **Lecture unitaire** : l'ItemReader ne pioche qu'une ligne à la fois pour économiser les ressources.\n2. **Transformation unitaire** : l'ItemProcessor applique immédiatement les règles métier à cet objet unique.\n3. **Mise en attente** : la donnée prête rejoint le panier temporaire en mémoire vive.\n4. **Remplissage** : la boucle lecture/transformation tourne jusqu'à atteindre le nombre prévu (*chunk size*).\n5. **Écriture par lot** : l'ItemWriter expédie d'un seul bloc tous les éléments du panier, ce qui est bien plus performant que des allers-retours individuels.\n6. **Validation** : la transaction est scellée (commit) pour valider l'ensemble du lot avant de vider le panier et d'entamer le suivant."
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Transactions et JobRepository",
+            "summary": "Gestion transactionnelle à l'échelle du chunk : commit, rollback et sauvegarde automatique des points de reprise dans la base de données via le JobRepository.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine que tu doives recopier un millier de lignes comptables à la main : si une coupure de courant survient à la ligne 850, vas-tu tout recommencer depuis le début ? Heureusement, Spring Batch a prévu deux précieux gardiens pour t'éviter ce cauchemar.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le filet de sécurité indispensable",
+                  "markdown": "Traiter des millions de lignes prend du temps. Et dans le monde réel, un serveur peut redémarrer, le réseau peut flancher, ou une ligne de données peut être corrompue.\n\nSans mécanisme de protection, deux catastrophes te guettent :\n* **Les doublons** : réinsérer des données déjà traitées.\n* **La perte de temps** : devoir tout relancer depuis la toute première ligne.\n\nC'est ici qu'entrent en jeu deux concepts inséparables : la **transaction** (qui valide ou annule un paquet) et le **JobRepository** (qui note l'avancement dans un journal de bord)."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧱",
+                  "title": "La transaction : tout ou rien, paquet par paquet",
+                  "markdown": "Dans Spring Batch, la transaction ne s'applique pas à l'ensemble du fichier d'un coup, mais **morceau par morceau** (*chunk*).\n\nVoici ce qui se passe pour chaque lot (imaginons un lot de 100 lignes) :\n1. **Ouverture** : une transaction démarre au tout début de la lecture du lot.\n2. **Travail en mémoire** : le *Reader* lit 100 lignes, le *Processor* les transforme, le *Writer* prépare l'écriture.\n3. **Le dénouement** :\n   * **Succès (*Commit*)** : les 100 lignes sont validées définitivement en base de données.\n   * **Erreur (*Rollback*)** : si un pépin survient, l'ensemble des 100 lignes de ce lot est annulé. Rien d'incomplet n'est sauvé."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "💡",
+                  "title": "La sauvegarde dans un jeu vidéo",
+                  "markdown": "Pense à un jeu vidéo d'aventure sans sauvegarde libre.\n\n* **Le chunk**, c'est une salle remplie d'obstacles. Tu dois traverser toute la salle d'un coup.\n* Si tu franchis la porte de sortie sans encombre, tu atteins un **point de contrôle** (*commit*).\n* Si tu tombes dans un piège au milieu de la salle, tu reviens au début de cette salle précise (*rollback*), mais tu ne recommences pas tout le jeu depuis le niveau 1 !\n* Et ta carte mémoire qui se souvient des salles déjà validées ? C'est exactement le rôle du **JobRepository**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🏛️",
+                  "title": "Le JobRepository : le greffier infatigable",
+                  "markdown": "Le **JobRepository** est la mémoire vivante de tes traitements. C'est une base de données technique gérée discrètement par Spring Batch.\n\nÀ chaque fois qu'un chunk est validé (*commit*), le JobRepository enregistre aussitôt :\n* Le numéro de la dernière ligne lue avec succès (**point de reprise**).\n* L'heure de début et de fin du traitement.\n* Le statut : en cours, réussi ou échoué.\n* Le nombre exact de lignes lues, filtrées et écrites.\n\nGrâce à ces tables d'historique, le système sait toujours précisément où il en est, à la seconde près."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🔍",
+                  "title": "Un incident en plein vol",
+                  "markdown": "Prenons un cas concret : un traitement de **10 000 factures** découpé en lots de **1 000**.\n\n* Les lots 1 à 4 passent sans souci : 4 000 factures sont écrites et validées en base. Le JobRepository note : « 4 000 lignes validées ».\n* Au milieu du lot 5 (à la 4 620ᵉ facture), le serveur de base de données tombe en panne.\n* **Que se passe-t-il ?**\n  1. Le lot 5 est intégralement annulé (*rollback*) : les 620 factures en cours ne sont pas enregistrées.\n  2. Le job passe en état « Échec » dans le JobRepository.\n* **À la relance** : Spring Batch consulte le JobRepository, constate que 4 000 factures sont déjà bien au chaud, et reprend directement à la **4 001ᵉ facture**."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la taille extrême",
+                  "markdown": "Puisque la transaction protège les données par lot, on pourrait être tenté d'ajuster la taille du lot à l'extrême :\n\n* **Un lot trop petit (ex. 1 ligne)** : tu fais un *commit* et un enregistrement dans le JobRepository pour chaque ligne. C'est très sûr, mais affreusement lent à cause des allers-retours permanents en base.\n* **Un lot trop grand (ex. 500 000 lignes)** : le traitement va vite, mais en cas de souci à la fin, tu annules 500 000 lignes d'un coup et tu satures la mémoire vive.\n\nLa bonne pratique consiste à choisir un juste milieu (souvent entre 50 et 1 000 lignes selon la complexité)."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "📌",
+                  "title": "En résumé",
+                  "markdown": "* **Transaction par chunk** : le principe du « tout ou rien » s'applique à chaque lot. En cas d'erreur, seul le lot en cours est annulé (*rollback*).\n* **Commit** : validation définitive d'un lot entier en base de données.\n* **JobRepository** : le journal de bord technique qui sauvegarde l'état, les statistiques et le point de reprise de chaque étape.\n* **Reprise sur panne** : grâce à ce tandem, un job interrompu peut redémarrer exactement là où le dernier lot réussi s'est arrêté."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Si une erreur survient à la ligne 25 d'un lot qui en compte 50, que devient ce lot ?",
+                  "options": [
+                    "Les 24 premières lignes sont gardées et la 25e est annulée.",
+                    "L'ensemble des 50 lignes du lot est annulé par un rollback.",
+                    "Le lot s'arrête et attend une validation manuelle."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La transaction fonctionne selon le principe du tout ou rien : si une erreur survient au milieu d'un lot, l'intégralité du lot en cours est annulée (*rollback*)."
+                },
+                {
+                  "question": "Quel est le rôle principal du JobRepository ?",
+                  "options": [
+                    "Accélérer la vitesse du processeur de la machine.",
+                    "Enregistrer l'état d'avancement et l'historique du job pour permettre la reprise.",
+                    "Nettoyer automatiquement les fichiers texte corrompus."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le JobRepository sert de journal de bord : il garde en mémoire les métadonnées (statuts, compteurs, points de reprise) pour savoir où reprendre en cas de coupure."
+                }
+              ],
+              "keyTakeaways": [
+                "Chaque lot (chunk) s'exécute dans sa propre transaction isolée.",
+                "En cas d'erreur, seul le lot courant subit un rollback, pas les lots précédents.",
+                "Le JobRepository conserve l'historique d'exécution et les points d'arrêt en base.",
+                "Un job interrompu redémarre au premier élément du lot qui a échoué."
+              ],
+              "mnemonic": "Pense au mot CARTE : Chunk validé, Actes enregistrés, Rollback si pépin, Toujours reprendre, Empreinte dans le JobRepository."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou Faux sur les Chunks et Transactions",
+            "summary": "Démêler les idées reçues sur la taille des chunks, le comportement en cas d'erreur de lecture versus d'écriture, et le rôle du JobRepository.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Prêt pour un sprint sur les rouages des chunks et des transactions ? C'est parti !",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Choisir un lot de 500 000 éléments permet d'accélérer le traitement sans aucun risque pour la mémoire vive.",
+                    "answer": false,
+                    "explanation": "Un lot aussi gigantesque sature la mémoire vive (RAM) et risque de faire planter le serveur."
+                  },
+                  {
+                    "text": "Si une erreur survient au milieu d'un lot, seuls les éléments de ce lot précis sont annulés.",
+                    "answer": true,
+                    "explanation": "Chaque lot forme une bulle isolée : les lots validés auparavant restent bien enregistrés en base."
+                  },
+                  {
+                    "text": "L'ItemReader extrait toujours les données en bloc pour remplir le lot le plus vite possible.",
+                    "answer": false,
+                    "explanation": "L'ItemReader pioche toujours un seul élément à la fois. C'est l'ItemWriter qui prend tout le panier."
+                  },
+                  {
+                    "text": "Le JobRepository sert de journal de bord en enregistrant l'avancement et le point de reprise du job.",
+                    "answer": true,
+                    "explanation": "C'est la carte mémoire du traitement : il note l'état du job et le nombre exact de lignes traitées."
+                  },
+                  {
+                    "text": "Dans un traitement par morceaux, la présence de l'ItemProcessor est strictement obligatoire.",
+                    "answer": false,
+                    "explanation": "Le Processor est optionnel. Si tes données sont déjà prêtes à être écrites, tu peux t'en passer."
+                  },
+                  {
+                    "text": "Après une panne, un job relancé doit impérativement recommencer depuis la toute première ligne du fichier.",
+                    "answer": false,
+                    "explanation": "Grâce au JobRepository, le job reprend directement au premier élément du lot qui avait échoué."
+                  },
+                  {
+                    "text": "L'ItemWriter attend que le lot soit complet pour enregistrer tous les éléments en une seule fois.",
+                    "answer": true,
+                    "explanation": "Il reçoit la liste entière d'un coup, évitant ainsi des allers-retours permanents et coûteux en base."
+                  },
+                  {
+                    "text": "La validation de la transaction (le commit) a lieu à chaque lot terminé avec succès.",
+                    "answer": true,
+                    "explanation": "Chaque morceau validé est définitivement scellé en base avant de passer au panier suivant."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Contrôle de maîtrise du Chunk Processing",
+            "summary": "Valider la maîtrise du flux de données, du découpage transactionnel et de l'impact du choix de la taille de chunk sur les ressources système.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt pour un petit vol au-dessus du moteur de Spring Batch ? Découvrons ensemble si le traitement par morceaux n'a plus de secrets pour toi !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Comment l'ItemWriter reçoit-il les données préparées par rapport au Reader et au Processor ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il reçoit toute la liste des éléments du lot en une seule fois.",
+                      "correct": true,
+                      "rationale": "Le Reader et le Processor travaillent un par un, mais le Writer attend que le lot soit complet pour enregistrer la liste entière d'un coup."
+                    },
+                    {
+                      "text": "Il charge l'intégralité du fichier source avant de commencer à écrire.",
+                      "correct": false,
+                      "rationale": "Charger tout le fichier d'un coup saturerait la mémoire ; Spring Batch découpe précisément le travail en petits paniers."
+                    },
+                    {
+                      "text": "Il pioche directement dans la base de données sans passer par les autres.",
+                      "correct": false,
+                      "rationale": "Le Writer se charge d'écrire ce qui lui est transmis par le moteur du chunk, il ne va pas piocher lui-même les données d'entrée."
+                    },
+                    {
+                      "text": "Il reçoit chaque élément un à un au fil de l'eau.",
+                      "correct": false,
+                      "rationale": "Recevoir un seul élément à la fois correspond au travail du Reader et du Processor, pas du Writer."
+                    }
+                  ],
+                  "explanation": "C'est la grande différence de rythme ! Le **Reader** cueille les données une à une, le **Processor** les peaufine une à une, puis le **Writer** prend tout le panier bien rempli pour le déposer en un seul voyage.",
+                  "hint": "Pense à l'image du panier de courses : on ne passe pas en caisse pour chaque article individuel, on attend qu'il soit rempli.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Dans une étape de traitement par morceaux, la présence de l'ItemProcessor est obligatoire pour faire fonctionner le flux.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "L'ItemProcessor n'est pas indispensable : si les données n'ont besoin d'aucune transformation ni d'aucun filtre, on peut s'en passer."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "L'ItemProcessor est le seul membre optionnel du trio. Le Reader peut transmettre directement les éléments au Writer."
+                    }
+                  ],
+                  "explanation": "L'**ItemProcessor** est un intermédiaire bien pratique pour transformer ou filtrer, mais il reste **optionnel**. Si tes données brutes sont déjà parfaites pour l'écriture finale, le Reader peut passer le relais directement au Writer sans détour !",
+                  "hint": "Demande-toi si une transformation est toujours indispensable quand les données d'origine sont déjà impeccables.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Pendant le traitement d'un lot de 100 éléments, une panne survient au moment de transformer le 45ᵉ élément. Que devient ce lot ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le traitement ignore l'erreur et valide les 55 éléments restants.",
+                      "correct": false,
+                      "rationale": "Sans configuration spécifique de tolérance, une erreur interrompt la transaction sans valider les éléments suivants."
+                    },
+                    {
+                      "text": "L'ensemble des 100 éléments du lot est annulé (rollback).",
+                      "correct": true,
+                      "rationale": "La transaction applique la règle du tout ou rien à l'échelle du lot : si un élément plante, tout le lot en cours est rejeté."
+                    },
+                    {
+                      "text": "Tous les lots précédents traités depuis le début du job sont effacés.",
+                      "correct": false,
+                      "rationale": "Les lots précédents ont déjà fait l'objet d'un commit indépendant ; ils restent bien au chaud dans la base."
+                    },
+                    {
+                      "text": "Les 44 premiers éléments sont définitivement validés en base.",
+                      "correct": false,
+                      "rationale": "Le commit ne se fait jamais au milieu d'un lot : les 44 éléments restent en mémoire et ne sont pas sauvegardés."
+                    }
+                  ],
+                  "explanation": "La transaction fonctionne par **tout ou rien** à l'échelle du lot. Si un incident survient au beau milieu, Spring Batch déclenche un **rollback** : rien de ce lot inachevé n'est sauvé, ce qui évite d'avoir des fragments de données corrompues en base.",
+                  "hint": "Rappelle-toi du principe d'une salle dans un jeu vidéo : si tu trébuches avant la porte de sortie, la salle n'est pas validée.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles informations le JobRepository consigne-t-il dans son journal de bord lors de la validation d'un lot ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "L'état d'exécution du traitement (en cours, succès ou échec).",
+                      "correct": true,
+                      "rationale": "Le statut technique de l'étape et du job est précieusement conservé dans les tables du JobRepository."
+                    },
+                    {
+                      "text": "Le nombre précis d'éléments lus, filtrés et écrits.",
+                      "correct": true,
+                      "rationale": "Le JobRepository met à jour les compteurs statistiques à chaque lot pour suivre l'avancée du travail."
+                    },
+                    {
+                      "text": "Le point de reprise indiquant où reprendre la lecture en cas de redémarrage.",
+                      "correct": true,
+                      "rationale": "Il mémorise la position exacte de la dernière ligne validée pour pouvoir relancer le job sans repartir de zéro."
+                    },
+                    {
+                      "text": "Une copie complète de toutes les données métier transformées dans le lot.",
+                      "correct": false,
+                      "rationale": "Le JobRepository gère uniquement la supervision technique, il ne stocke jamais les données métier elles-mêmes."
+                    }
+                  ],
+                  "explanation": "Le **JobRepository** est un greffier technique hors pair ! Il enregistre les compteurs (lus, écrits), l'état du traitement et le fameux **point de reprise**. En revanche, les données de ton fichier ou de tes clients vont vers la destination finale de ton Writer, pas dans le JobRepository.",
+                  "hint": "Pense à ce qui relève du journal de bord de l'ordinateur par rapport aux données de tes clients.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Pourquoi déconseille-t-on de fixer une taille de lot (chunk size) démesurée, comme 500 000 éléments d'un coup ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "L'ItemReader refuse techniquement de lire plus de 1 000 éléments.",
+                      "correct": false,
+                      "rationale": "L'ItemReader ne connaît pas de limite arbitraire : il continuera de lire tant qu'on lui demande et qu'il y a des données."
+                    },
+                    {
+                      "text": "Cela force l'ItemProcessor à transformer tous les éléments en parallèle.",
+                      "correct": false,
+                      "rationale": "La taille du lot ne transforme pas automatiquement le traitement en calcul parallèle ; le Processor travaille toujours séquentiellement."
+                    },
+                    {
+                      "text": "Le JobRepository n'est pas capable d'enregistrer des chiffres supérieurs à 10 000.",
+                      "correct": false,
+                      "rationale": "Le JobRepository est une base de données tout à fait capable de gérer des compteurs de plusieurs millions."
+                    },
+                    {
+                      "text": "Le panier accumule trop d'éléments en mémoire vive (RAM) et risque de faire planter la machine.",
+                      "correct": true,
+                      "rationale": "Garder des centaines de milliers d'objets en attente d'écriture sature la mémoire vive et provoque une panne brutale."
+                    }
+                  ],
+                  "explanation": "Tout est une question de dosage ! Un panier trop géant oblige la machine à retenir trop de données avant d'écrire, ce qui risque de **saturer la mémoire vive**. De plus, si une erreur survient au bout de 499 999 lignes, tu perds tout le travail de ce lot immense lors du rollback.",
+                  "hint": "Songe à la capacité de ton chariot de courses si tu tentais d'y charger les rayons entiers du magasin.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Un job de 10 000 lignes configuré avec des lots de 1 000 plante brutalement à la ligne 4 600. Lors de la relance après correction, à quelle ligne le traitement redémarre-t-il ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "À la ligne 5 001, en sautant le lot problématique.",
+                      "correct": false,
+                      "rationale": "Sans stratégie explicite de saut d'anomalie, Spring Batch ne saute jamais un lot complet de son propre chef."
+                    },
+                    {
+                      "text": "À la ligne 4 001, soit au début du lot qui a échoué.",
+                      "correct": true,
+                      "rationale": "Les 4 premiers lots (4 000 lignes) ont été validés par commit. Le lot 5 ayant été annulé par rollback, le job reprend au tout début de ce 5ᵉ lot."
+                    },
+                    {
+                      "text": "À la ligne 4 601, immédiatement après la ligne qui a provoqué l'erreur.",
+                      "correct": false,
+                      "rationale": "Puisque le lot entier a fait l'objet d'un rollback, les 600 lignes précédentes de ce lot ne sont pas en base et doivent être rejouées."
+                    },
+                    {
+                      "text": "À la toute première ligne du fichier (ligne 1).",
+                      "correct": false,
+                      "rationale": "Grâce au JobRepository qui a sauvegardé le 4ᵉ commit, Spring Batch évite de recommencer tout le fichier depuis le début."
+                    }
+                  ],
+                  "explanation": "C'est toute la magie du tandem **Transaction + JobRepository** ! Les 4 premiers lots (lignes 1 à 4 000) sont définitivement validés en base. Le lot en cours a été annulé, donc le système consulte son journal de bord et redémarre sagement à la **ligne 4 001**, sans perdre de temps ni créer de doublons.",
+                  "hint": "Les lots validés restent acquis, mais le lot inachevé a été complètement annulé par la transaction.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Robustesse et tolérance aux pannes",
+        "description": "Apprenez à concevoir des traitements capables de résister aux erreurs de données et aux pannes réseau imprévues.",
+        "emoji": "🛡️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Gérer les anomalies : Skip et Retry",
+            "summary": "Différence entre une erreur transitoire (ex. réseau) et définitive (ex. donnée corrompue). Mécanisme de Retry (retenter) et de Skip (ignorer et consigner). Définition des seuils d'acceptabilité (skip-limit, retry-limit).",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine que tu traites un demi-million de factures en pleine nuit. Soudain, une ligne contient du texte au lieu d'un montant, ou le réseau vacille une demi-seconde : faut-il vraiment tout annuler et jeter quatre heures de travail à la poubelle ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🛑",
+                  "title": "Le dilemme du plantage nocturne",
+                  "markdown": "Dans le monde du traitement par lots, le pire scénario n'est pas qu'une erreur arrive : c'est qu'une seule petite anomalie bloque des millions d'autres données valides.\n\nPar défaut, si une anomalie survient, un batch s'arrête net par sécurité. Pourtant, en production, deux réalités s'imposent :\n\n* **Les caprices de l'infrastructure :** une base de données qui met une seconde de trop à répondre ou un câble réseau qui a un micro-hoquet.\n* **Les données imparfaites :** un client qui a glissé un caractère interdit dans son numéro de téléphone ou un champ obligatoire laissé vide.\n\nFaut-il réveiller l'équipe d'astreinte à 3 h du matin pour un numéro de téléphone mal tapé ? Évidemment non. C'est là qu'entrent en scène deux mécanismes complémentaires de Spring Batch : le **Retry** (retenter) et le **Skip** (ignorer)."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔍",
+                  "title": "Passagère ou définitive : identifier la panne",
+                  "markdown": "Avant de décider quoi faire face à un problème, Spring Batch a besoin de savoir à quel genre de panne il fait face. On classe les incidents en deux grandes familles :\n\n1. **Les erreurs transitoires (ou temporaires) :** Le problème ne vient pas de la donnée elle-même, mais de son environnement. C'est une micro-coupure réseau, un service externe momentanément saturé ou un verrou en base de données. Si tu réessaies une demi-seconde plus tard, l'opération a de grandes chances de réussir.\n2. **Les erreurs définitives (ou fonctionnelles) :** La donnée est corrompue. Par exemple, essayer de convertir le mot « bonjour » en montant en euros. Tu pourras réécrire cette ligne mille fois, elle échouera toujours mille fois.\n\nPour une erreur transitoire, la solution logique est de **retenter**. Pour une erreur définitive, la seule issue raisonnable est d'**écarter** la ligne."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "Le Retry : donner une seconde chance",
+                  "markdown": "Le mécanisme de **Retry** s'applique aux erreurs transitoires. Quand une opération échoue sur un élément, Spring Batch suspend brièvement son travail et réessaie immédiatement l'action sur ce même élément.\n\nMais attention : on ne peut pas réessayer à l'infini, sinon le batch risquerait de tourner en boucle pendant des heures si un serveur externe est réellement éteint.\n\nC'est pourquoi on fixe toujours une **retry-limit** (limite de tentatives) :\n* Tu indiques le nombre maximal d'essais autorisés (souvent 3).\n* Si l'opération réussit au deuxième ou troisième essai, le batch continue comme si de rien n'était.\n* Si la limite est atteinte sans succès, la panne est considérée comme grave : le batch s'interrompt pour protéger l'ensemble du système."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⏭️",
+                  "title": "Le Skip : savoir passer son tour",
+                  "markdown": "Le **Skip** intervient quand une donnée est définitivement invalide et ne pourra jamais être traitée. Plutôt que de faire échouer le lot entier de 500 000 lignes pour une poignée de lignes douteuses, Spring Batch va simplement **sauter** l'élément fautif.\n\nVoici ce qui se passe concrètement :\n* L'élément en erreur est ignoré pour l'étape en cours.\n* Il est consigné (dans un journal ou une table d'anomalies) pour qu'un humain puisse le corriger plus tard.\n* Le traitement enchaîne aussitôt avec la donnée suivante.\n\nTout comme pour le Retry, il existe un garde-fou indispensable : la **skip-limit**. Elle fixe le nombre maximum d'erreurs tolérées avant d'estimer que le fichier source a un problème général et qu'il faut tout couper."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🏤",
+                  "title": "Le guichet de la poste",
+                  "markdown": "Pour visualiser la différence, imagine un agent au guichet postal qui doit traiter une file de colis :\n\n* **Cas du Retry :** Le terminal de carte bancaire affiche « erreur de connexion ». L'agent ne jette pas le client dehors ! Il attend deux secondes, réinsère la carte et réessaie. Au bout de trois échecs réels, il demande un autre moyen de paiement ou signale que le réseau est en panne.\n* **Cas du Skip :** Le colis suivant a pris la pluie : l'adresse est totalement effacée et illisible. Inutile de relire l'étiquette trois fois, elle ne réapparaîtra pas par magie. L'agent pose le colis dans le panier des rejets pour vérification ultérieure, et appelle immédiatement le client suivant.\n\nLe guichet ne s'arrête pas de tourner, et les colis valides partent à l'heure."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du Skip sans retenue",
+                  "markdown": "On pourrait être tenté de se dire : « Je configure une skip-limit à 50 000, comme ça mon batch ne plantera jamais ! »\n\nC'est une très mauvaise idée en entreprise. Si ton partenaire t'envoie un fichier dont le séparateur a changé (des points-virgules au lieu de virgules), **toutes** les lignes vont échouer.\n\nSi ta limite est trop permissive :\n* Le batch va « ignorer » 100 % des données.\n* Il se terminera avec le statut « Succès » au petit matin.\n* En réalité, aucune donnée n'aura été enregistrée en base.\n\n**La règle d'or :** la skip-limit doit correspondre à un pourcentage d'anomalies réaliste et acceptable pour ton métier (par exemple 10 ou 20 lignes sur un fichier de 10 000, soit moins de 0,2 %)."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "En résumé : deux réflexes complémentaires",
+                  "markdown": "Pour construire un traitement robuste, retiens ces deux piliers :\n\n| Mécanisme | Type d'erreur | Action | Protection |\n| :--- | :--- | :--- | :--- |\n| **Retry** | Transitoire (réseau, verrou BDD) | On retente immédiatement | `retry-limit` (ex. 3 essais max) |\n| **Skip** | Définitive (format cassé, calcul impossible) | On ignore et on consigne | `skip-limit` (seuil de tolérance) |\n\nEn combinant les deux, ton traitement absorbe les secousses techniques légères et isole les mauvaises données sans interrompre la production."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Une coupure réseau de 200 millisecondes survient lors de l'appel à une base de données. Quelle stratégie est la plus adaptée ?",
+                  "options": [
+                    "Le Retry : on retente l'opération après un court instant.",
+                    "Le Skip : on ignore la ligne définitivement.",
+                    "L'arrêt immédiat et définitif du job."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Une micro-coupure réseau est une erreur transitoire : la donnée est saine, c'est l'infrastructure qui a eu un hoquet. Retenter (Retry) permet de réussir l'opération dès que la liaison revient."
+                },
+                {
+                  "question": "À quoi sert principalement la 'skip-limit' dans Spring Batch ?",
+                  "options": [
+                    "À fixer le nombre d'éléments qu'on saute volontairement pour aller plus vite.",
+                    "À définir le nombre maximal d'erreurs tolérées avant d'arrêter le job par sécurité.",
+                    "À déterminer le temps d'attente en secondes entre deux tentatives."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La skip-limit est un seuil de sécurité. Si le nombre de données ignorées dépasse ce plafond, le batch s'arrête, car cela indique souvent un problème structurel sur le fichier d'entrée."
+                }
+              ],
+              "keyTakeaways": [
+                "Une panne transitoire (réseau) appelle un **Retry**, une anomalie définitive (donnée corrompue) appelle un **Skip**.",
+                "Le **Retry** réexécute l'action sur le même élément jusqu'au plafond fixé par la `retry-limit`.",
+                "Le **Skip** écarte la ligne corrompue, la consigne dans un journal, et passe à la suivante.",
+                "La `skip-limit` est un garde-fou indispensable pour éviter qu'un fichier totalement illisible soit validé par erreur."
+              ],
+              "mnemonic": "Pour t'en souvenir : **Re**try réessaie quand le **ré**seau vacille ; **S**kip saute la ligne qui est **s**alement écrite."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Les mots de la résilience",
+            "summary": "Compléter les explications des mécanismes de reprise sur panne en retrouvant les concepts clés : SkipPolicy, RetryTemplate, Rollback et Listeners.",
+            "gameKind": "fillblank",
+            "content": {
+              "intro": "Mettons nos réflexes à l'épreuve : sauras-tu placer les bons mots-clés pour rendre un batch indestructible face aux pannes ?",
+              "game": {
+                "kind": "fillblank",
+                "text": "Pour rendre un traitement résistant aux incidents, Spring Batch s'appuie sur des mécanismes bien précis.\n\nQuand un simple compteur d'erreurs ne suffit pas, une [[SkipPolicy]] permet de définir une logique personnalisée pour décider si une anomalie doit être écartée ou non.\n\nPour retenter proprement une opération suspendue par une coupure réseau, le moteur s'appuie en coulisses sur un [[RetryTemplate]], qui cadence automatiquement les nouvelles tentatives.\n\nSi un pépin survient au milieu d'un morceau en cours de traitement, le système déclenche un [[Rollback]] pour annuler les écritures non confirmées et garder une base de données saine.\n\nEnfin, afin de consigner chaque rejet dans un fichier d'audit ou envoyer une alerte sans perturber le cœur du calcul, on attache des [[Listeners]] qui réagissent dès qu'une ligne est sautée.",
+                "distractors": [
+                  "JobRepository",
+                  "Commit",
+                  "ItemProcessor"
+                ],
+                "explanation": "Bravo ! Voici comment s'articule cette mécanique de résilience :\n- La **SkipPolicy** arbitre précisément quelles anomalies méritent d'être ignorées sans bloquer le reste.\n- Le **RetryTemplate** prend en charge la répétition des appels temporairement indisponibles.\n- Le **Rollback** efface les opérations du paquet inachevé pour éviter d'enregistrer des données à moitié traitées.\n- Les **Listeners** surveillent le déroulement et notent les erreurs au vol pour faciliter le travail des équipes de suivi."
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Relancer un job sans tout casser",
+            "summary": "Redémarrage (restart) après plantage : reprise au dernier chunk validé sans doublon, idempotence des traitements et importance des clés fonctionnelles par rapport aux identifiants techniques.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine qu'à 3 heures du matin, une coupure de courant foudroie ton serveur en plein traitement d'un million de factures. Quand tout redémarre, comment éviter d'envoyer deux fois la même facture à tes clients ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "⚡",
+                  "title": "Le pire cauchemar de la production",
+                  "markdown": "Un traitement par lots manipule souvent des volumes gigantesques : paiements, stocks, commandes. \n\nLorsqu'un incident survient au beau milieu de la nuit, la pire chose à faire serait de **recommencer depuis le début**. Tu risquerais de prélever deux fois les mêmes comptes bancaires ou de saturer les serveurs.\n\nMais abandonner le reste des données n'est pas non plus une option. Il faut une façon propre, automatique et sûre de dire au programme : **« reprends exactement là où tu t'étais arrêté »**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔖",
+                  "title": "Le marque-page du JobRepository",
+                  "markdown": "Rappelle-toi : Spring Batch travaille par petits paquets, les **chunks**. Dès qu'un paquet est traité avec succès, il est immédiatement validé et consigné dans le journal de bord (le fameux *JobRepository*).\n\nSi le serveur plante au paquet n° 42 :\n- Les 41 paquets précédents ont déjà été enregistrés pour de bon.\n- Le paquet 42, interrompu en cours de route, est annulé par la base de données (*rollback*).\n\nAu redémarrage, Spring Batch consulte son journal de bord. Il constate que le travail s'est arrêté après le 41e paquet et **reprend directement au 42e**. Les 41 premiers ne sont pas retraités. C'est le principe du **restart**."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🎮",
+                  "title": "Comme un point de sauvegarde dans un jeu",
+                  "markdown": "C'est exactement le principe des **points de contrôle** (*checkpoints*) dans un jeu vidéo d'aventure.\n\nQuand ton personnage traverse un long niveau semé d'embûches, le jeu sauvegarde régulièrement ta position dès que tu franchis une porte sécurisée.\n\nSi ton personnage trébuche dans un ravin deux minutes plus tard, tu ne recommences pas tout le jeu depuis le générique d'ouverture. Tu réapparais simplement **au dernier point de sauvegarde validé**, intact, prêt à retenter le passage délicat."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "L'idempotence : l'art de ne rien casser",
+                  "markdown": "Même avec un bon marque-page, un incident peut forcer à relire des données déjà vues. C'est là qu'intervient une qualité indispensable : **l'idempotence**.\n\nUne opération est dite idempotente si le fait de l'exécuter une fois ou dix fois produit **exactement le même résultat final**.\n\nUn exemple tout simple du quotidien :\n- **Non idempotent** : appuyer sur un bouton qui ajoute 10 € à un compte (si on appuie deux fois par erreur, on ajoute 20 €).\n- **Idempotent** : appuyer sur un bouton qui règle le solde à 100 € (qu'on appuie une ou dix fois, le solde reste à 100 €).\n\nDans un batch robuste, chaque étape doit idéalement pouvoir être rejouée sans créer de doublon indésirable."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : clés techniques contre clés fonctionnelles",
+                  "markdown": "Pour reconnaître qu'une donnée a déjà été traitée, il faut savoir comment l'identifier.\n\nBeaucoup font l'erreur de se fier à une **clé technique** : un numéro automatique attribué par la base de données (comme *ID = 14502*). Problème : si tu rejoues l'opération, la base va créer une nouvelle ligne avec l'ID 14503, générant un parfait doublon !\n\nLa règle d'or consiste à s'appuyer sur une **clé fonctionnelle** (ou clé métier) :\n- Un numéro de facture unique (*FAC-2024-0089*)\n- Un numéro de sécurité sociale\n- Une référence de virement bancaire\n\nGrâce à cette clé, si le système voit passer deux fois *FAC-2024-0089*, il comprend immédiatement qu'il s'agit de la même facture et **met à jour la ligne existante** au lieu d'en créer une deuxième."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Les trois clés d'un redémarrage serein",
+                  "markdown": "Pour relancer un traitement en production les yeux fermés, garde ces trois piliers en tête :\n\n- **La reprise ciblée (*restart*)** : Spring Batch reprend au dernier paquet validé en ignorant les données déjà traitées.\n- **L'idempotence** : Concevoir les écritures pour qu'un réessai accidentel ne fausse jamais le résultat.\n- **La clé métier** : Se repérer grâce aux identifiants réels de l'entreprise (numéro de contrat, de commande) plutôt qu'à de simples numéros techniques générés au vol."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Lorsqu'un Job Spring Batch plante au milieu de la nuit, que se passe-t-il lors de sa relance ?",
+                  "options": [
+                    "Il reprend au début du paquet (chunk) qui était en cours lors de la panne.",
+                    "Il recommence obligatoirement tout le fichier depuis la première ligne.",
+                    "Il efface toutes les données précédentes pour éviter les conflits."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Spring Batch consulte son journal de bord (JobRepository) et redémarre pile au dernier point de contrôle validé, sans retraiter ce qui a déjà été terminé avec succès."
+                },
+                {
+                  "question": "Pourquoi préfère-t-on une clé métier (ex: numéro de commande) à une clé technique auto-générée lors d'une réécriture ?",
+                  "options": [
+                    "Parce que les clés techniques prennent trop de place en mémoire.",
+                    "Parce que la clé métier permet de reconnaître formellement un doublon et d'éviter une création en double.",
+                    "Parce que Spring Batch refuse de fonctionner avec des identifiants numériques."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Une clé métier est propre à l'objet réel (une commande précise). Si la même commande est réinjectée, le système la reconnaît et la met à jour au lieu d'en insérer une nouvelle."
+                }
+              ],
+              "keyTakeaways": [
+                "Le restart reprend le travail au dernier chunk validé, évitant de tout recommencer.",
+                "Le JobRepository agit comme un marque-page fiable mémorisant l'avancement exact.",
+                "L'idempotence garantit qu'exécuter une action plusieurs fois donne le même résultat qu'une seule fois.",
+                "Les clés métier sont le meilleur bouclier contre les doublons lors des réexécutions."
+              ],
+              "mnemonic": "Pense au marque-page d'un roman : on ne relit pas les chapitres d'hier, on ouvre directement à la page cornée."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Réflexes anti-pannes",
+            "summary": "Réviser les scénarios types : base de données indisponible, fichier d'entrée tronqué, ligne au format invalide et impact sur le statut d'achèvement.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à tester tes réflexes face aux imprévus de la production ? Pioche une carte et voyons si ton batch tient la route !",
+              "cards": [
+                {
+                  "front": "Une coupure réseau bloque l'accès à la base de données : que fait le batch ?",
+                  "back": "Il active le **Retry** : il patiente un instant et réessaie l'opération, tant qu'il ne dépasse pas le nombre maximal d'essais autorisé (`retry-limit`).",
+                  "emoji": "🔌"
+                },
+                {
+                  "front": "Un fichier contient des lettres à la place d'un montant en euros : quel est le bon réflexe ?",
+                  "back": "Utiliser le **Skip** : cette anomalie est définitive. La ligne est simplement écartée et notée dans un journal d'erreurs, puis le batch passe à la suite.",
+                  "emoji": "🗑️"
+                },
+                {
+                  "front": "Que se passe-t-il si un fichier est tronqué ou illisible sur la moitié de ses lignes ?",
+                  "back": "Le nombre d'anomalies dépasse la **skip-limit**. Le batch s'arrête net par sécurité pour éviter de valider un fichier manifestement inexploitable.",
+                  "emoji": "🛑"
+                },
+                {
+                  "front": "Quel est l'impact des erreurs sur le statut d'achèvement d'un Job ?",
+                  "back": "Si les anomalies restent sous les seuils tolérés, le job finit avec succès (**COMPLETED**). Si une limite est franchie, il s'arrête en échec (**FAILED**).",
+                  "emoji": "🚦"
+                },
+                {
+                  "front": "Le serveur plante en plein milieu de l'écriture d'un paquet : que devient ce paquet ?",
+                  "back": "La base de données annule le paquet en cours (**rollback**). En revanche, tous les paquets validés avant la coupure restent bien enregistrés.",
+                  "emoji": "⏪"
+                },
+                {
+                  "front": "Comment Spring Batch sait-il où reprendre après une interruption brutale ?",
+                  "back": "Grâce au **JobRepository**, qui sert de marque-page : au redémarrage (*restart*), le traitement reprend directement au dernier paquet non validé, sans tout recommencer.",
+                  "emoji": "🔖"
+                },
+                {
+                  "front": "Pourquoi une `skip-limit` trop généreuse est-elle un piège redoutable ?",
+                  "back": "Parce qu'un fichier totalement faux serait ignoré à 100 %. Le traitement afficherait un faux succès au matin, alors qu'aucune donnée n'aurait été intégrée !",
+                  "emoji": "🎭"
+                },
+                {
+                  "front": "Quel réflexe garantit qu'une relance nocturne ne crée aucun doublon ?",
+                  "back": "Rendre l'écriture **idempotente** grâce à une clé métier (comme un numéro de facture) : réexécuter une ligne met à jour l'enregistrement existant au lieu d'en recréer un.",
+                  "emoji": "🛡️"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Diagnostic d'incidents de production",
+            "summary": "Analyser des scénarios de pannes réelles et choisir la politique de gestion d'erreur appropriée (Skip, Retry ou arrêt immédiat).",
+            "gameKind": null,
+            "content": {
+              "intro": "Bienvenue dans la salle de contrôle ! Enfile ta casquette d'astreinte : nous allons tester tes réflexes face aux vrais imprévus de production.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Un appel vers un service externe d'adresse postale échoue en raison d'une micro-coupure réseau d'une demi-seconde. Quelle est la réaction la plus adaptée ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Arrêter immédiatement tout le traitement et réveiller l'équipe d'astreinte",
+                      "correct": false,
+                      "rationale": "Couper tout le job pour une micro-coupure réseau passagère perturberait inutilement la production."
+                    },
+                    {
+                      "text": "Retenter l'appel immédiatement ou après une brève pause (Retry)",
+                      "correct": true,
+                      "rationale": "La panne est transitoire : le réseau a de très fortes chances de fonctionner à nouveau la seconde suivante."
+                    },
+                    {
+                      "text": "Supprimer la ligne du client dans la base de données",
+                      "correct": false,
+                      "rationale": "On ne détruit jamais une donnée métier pour contourner un souci technique d'infrastructure."
+                    },
+                    {
+                      "text": "Ignorer définitivement ce client et passer au suivant (Skip)",
+                      "correct": false,
+                      "rationale": "Ce serait dommage d'écarter un client valide pour un simple hoquet réseau temporaire."
+                    }
+                  ],
+                  "explanation": "Face à une erreur passagère comme une micro-coupure réseau, le **Retry** est l'arme idéale. Il offre une seconde chance immédiate sans bloquer le reste de la chaîne ni jeter la donnée à la poubelle.",
+                  "hint": "Le problème vient de la connexion, pas de l'adresse du client. Un nouvel essai pourrait suffire !",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Quand Spring Batch ignore un élément invalide grâce au mécanisme de Skip, cette donnée est perdue sans laisser la moindre trace.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Spring Batch ne fait jamais disparaître une anomalie sous le tapis sans la consigner."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "La ligne écartée est obligatoirement consignée dans un journal ou une table d'anomalies pour être corrigée plus tard."
+                    }
+                  ],
+                  "explanation": "C'est **faux** ! Le **Skip** ne jette rien dans le vide : il met l'élément de côté dans un journal d'anomalies. Cela permet au batch de finir son travail tout en laissant aux équipes le moyen d'analyser et de corriger l'erreur le lendemain.",
+                  "hint": "Pense au panier des rejets du guichet de poste : les colis écartés restent bien visibles pour être vérifiés.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Dans un fichier de 50 000 virements, une ligne contient le mot « ANNULÉ » au lieu d'un montant en euros. Le métier exige de traiter tous les autres virements sans bloquer. Que faut-il faire pour cette ligne ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Réessayer la lecture du montant trois fois de suite (Retry)",
+                      "correct": false,
+                      "rationale": "Le mot « ANNULÉ » ne se transformera jamais magiquement en chiffre, même après dix essais."
+                    },
+                    {
+                      "text": "Remplacer silencieusement le montant par 0 euro pour que le calcul passe",
+                      "correct": false,
+                      "rationale": "Inventer une valeur sans prévenir le métier risque de fausser complètement la comptabilité."
+                    },
+                    {
+                      "text": "Écarter la ligne (Skip) et la consigner dans un journal d'anomalies",
+                      "correct": true,
+                      "rationale": "La donnée est corrompue : inutile de retenter, il faut l'isoler et continuer le fichier."
+                    },
+                    {
+                      "text": "Interrompre immédiatement tout le traitement pour protéger la banque",
+                      "correct": false,
+                      "rationale": "La consigne demande expressément de ne pas bloquer les 49 999 autres virements valides."
+                    }
+                  ],
+                  "explanation": "Face à une erreur définitive sur une donnée, le **Skip** est la solution parfaite. On consigne l'incident dans un journal d'erreurs pour l'équipe comptable, et le traitement poursuit sa route sur les autres lignes sans perdre une seconde.",
+                  "hint": "Cette ligne est définitivement invalide : retenter l'opération donnera toujours le même échec.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles situations justifient un arrêt immédiat du traitement plutôt qu'un simple Skip ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le fichier source est entièrement vide alors qu'il devait contenir les paies du mois.",
+                      "correct": true,
+                      "rationale": "C'est une anomalie majeure qui nécessite une alerte immédiate plutôt qu'une validation silencieuse."
+                    },
+                    {
+                      "text": "Un numéro de téléphone client contient une lettre au lieu d'un chiffre.",
+                      "correct": false,
+                      "rationale": "C'est une anomalie isolée sur une seule donnée, typiquement gérée par un simple Skip."
+                    },
+                    {
+                      "text": "La base de données principale devient totalement inaccessible.",
+                      "correct": true,
+                      "rationale": "Sans base de données, l'infrastructure complète est à terre : continuer est impossible."
+                    },
+                    {
+                      "text": "Le nombre de lignes rejetées dépasse le plafond fixé par la skip-limit.",
+                      "correct": true,
+                      "rationale": "Dépasser ce seuil indique un problème général sur le fichier, comme un mauvais format global."
+                    }
+                  ],
+                  "explanation": "Un arrêt d'urgence s'impose dès que l'infrastructure s'effondre (base injoignable) ou que l'anomalie devient massive (seuil de tolérance franchi, fichier vide). Un simple **Skip** est réservé aux petites anomalies isolées qui ne mettent pas en péril la cohérence globale.",
+                  "hint": "Cherche les situations où l'incident touche l'ensemble du système ou tout le fichier, pas juste une ligne.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Pourquoi est-il indispensable d'utiliser une clé fonctionnelle (comme un numéro de facture) plutôt qu'un identifiant technique automatique lors d'une relance après incident ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Pour reconnaître qu'une facture existe déjà et mettre à jour sa ligne sans créer de doublon",
+                      "correct": true,
+                      "rationale": "La clé métier identifie formellement la donnée réelle, ce qui garantit l'idempotence de l'écriture."
+                    },
+                    {
+                      "text": "Pour empêcher Spring Batch de découper les données en plusieurs morceaux (chunks)",
+                      "correct": false,
+                      "rationale": "Le découpage en morceaux reste indispensable pour gérer la mémoire et les transactions."
+                    },
+                    {
+                      "text": "Pour accélérer la vitesse de calcul du processeur pendant le traitement",
+                      "correct": false,
+                      "rationale": "Le choix du type d'identifiant sert la sécurité des données, pas la vitesse pure du processeur."
+                    },
+                    {
+                      "text": "Pour obliger Spring Batch à recommencer la lecture depuis le tout début du fichier",
+                      "correct": false,
+                      "rationale": "Au contraire, on cherche à reprendre proprement là où le travail s'était arrêté sans tout refaire."
+                    }
+                  ],
+                  "explanation": "C'est le secret de l'**idempotence** ! Si tu réexécutes une facture identifiée par « FAC-2024-0089 », le système sait qu'elle est déjà là et met simplement à jour ses informations. Avec un identifiant technique automatique, la base créerait aveuglément une deuxième facture identique.",
+                  "hint": "Pense à ce qui permet d'affirmer avec certitude : « ce document-là est exactement le même que tout à l'heure ».",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Un traitement de nuit s'arrête brutalement au paquet n° 150 sur 300 à cause d'une panne de courant. Que se passe-t-il lors de la relance manuelle le matin ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le travail reprend directement au paquet n° 150 grâce au marque-page du JobRepository.",
+                      "correct": true,
+                      "rationale": "Les 149 premiers paquets ont été validés en base et sont mémorisés dans le journal de bord."
+                    },
+                    {
+                      "text": "Le traitement se bloque définitivement et refuse de redémarrer sans un renommage du fichier.",
+                      "correct": false,
+                      "rationale": "Spring Batch est expressément conçu pour être redémarré (restart) sur la même instance après incident."
+                    },
+                    {
+                      "text": "L'ensemble des 149 premiers paquets est automatiquement supprimé de la base de données.",
+                      "correct": false,
+                      "rationale": "Les transactions précédentes ont été définitivement validées : elles restent saines et intactes."
+                    },
+                    {
+                      "text": "Le traitement recommence obligatoirement depuis le tout premier paquet pour des raisons de sécurité.",
+                      "correct": false,
+                      "rationale": "Spring Batch évite justement de tout refaire pour ne pas doubler les opérations déjà enregistrées."
+                    }
+                  ],
+                  "explanation": "Grâce au mécanisme de **restart**, Spring Batch consulte son journal de bord (*JobRepository*) et retrouve son marque-page. Les 149 paquets déjà validés restent bien au chaud en base, et la machine reprend son travail exactement au paquet 150 sans rien écraser.",
+                  "hint": "Rappelle-toi l'image du point de sauvegarde dans un jeu vidéo : où réapparaît ton personnage après une chute ?",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Performance et passage à l'échelle",
+        "description": "Découvrez comment traiter des dizaines de millions d'enregistrements en parallèle et superviser vos lots en production.",
+        "emoji": "🚀",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Accélérer : multi-threading et partitionnement",
+            "summary": "Stratégies de scalabilité : Step multi-threadé (attention aux readers non thread-safe), Steps en parallèle (flow parallèle) et Partitioning (découpage des données en sous-ensembles indépendants traités par des workers).",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine que tu doives traiter dix millions de factures entre minuit et six heures du matin. En faisant défiler les lignes une par une, le soleil se lèvera bien avant la fin.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "⏰",
+                  "title": "La course contre la montre",
+                  "markdown": "En entreprise, un traitement par lots dispose souvent d'une **fenêtre de tir** très stricte : la nuit, quand les utilisateurs dorment et que les serveurs sont calmes.\n\nMais quand les volumes explosent, faire les choses les unes après les autres (*en séquentiel*) ne suffit plus. Pour respecter l'horaire sans faire exploser la machine, il n'y a qu'une issue : **traiter en parallèle**.\n\nSpring Batch propose trois grandes stratégies pour accélérer, de la plus simple à la plus puissante. Voyons ensemble comment choisir la bonne sans risquer de corrompre tes données."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔀",
+                  "title": "Première piste : les étapes en parallèle",
+                  "markdown": "La méthode la plus intuitive consiste à exécuter plusieurs étapes distinctes au même moment. On appelle cela un **flow parallèle** (ou *split*).\n\nImaginons que ton travail nocturne doive :\n* Calculer les commissions des commerciaux.\n* Archiver les logs techniques de la veille.\n\nCes deux tâches n'ont aucun rapport entre elles. Elles ne lisent pas les mêmes tables et ne modifient pas les mêmes données. Plutôt que d'attendre la fin de la première pour lancer la seconde, Spring Batch les lance en même temps sur des pistes séparées.\n\nC'est simple à mettre en place et sans risque, mais cela ne t'aide pas si c'est **une seule étape géante** qui bloque tout le processus."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le Step multi-threadé et son piège invisible",
+                  "markdown": "Quand une seule étape est trop longue, la tentation est grande d'embaucher plusieurs ouvriers sur le même tapis roulant. C'est le **Step multi-threadé** : plusieurs fils de traitement se partagent les morceaux (*chunks*) d'une même étape.\n\nMais attention au piège ! Tous ces ouvriers doivent piocher dans le **même lecteur de données** (*ItemReader*).\n\nSi ce lecteur n'est pas conçu pour être partagé en toute sécurité (on dit qu'il n'est pas *thread-safe*), deux ouvriers risquent d'attraper la même ligne en même temps, ou d'en sauter une.\n\nDe plus, en cas de panne au milieu de la nuit, savoir exactement qui faisait quoi devient un vrai casse-tête pour redémarrer proprement."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍰",
+                  "title": "Le partitionnement : diviser pour mieux régner",
+                  "markdown": "Pour éviter la pagaille sur un tapis roulant partagé, la meilleure solution reste le **partitionnement**.\n\nImagine une pile de 1 000 copies d'examen à corriger :\n* Au lieu de faire plonger quatre professeurs dans la même pile au risque qu'ils se bousculent...\n* Tu sépares la pile en quatre tas bien nets de 250 copies (par exemple par ordre alphabétique : A-F, G-M, N-S, T-Z).\n* Chaque professeur prend son tas, s'assoit à sa table et travaille en totale autonomie.\n\nC'est exactement ce que fait le partitionnement : un **Manager** découpe les données en tranches indépendantes, et confie chaque tranche à un ouvrier dédié (**Worker**)."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚙️",
+                  "title": "Pourquoi le partitionnement est le roi de l'échelle",
+                  "markdown": "Avec le partitionnement, chaque ouvrier exécute son propre petit Step complet, avec son propre lecteur et son propre scripteur.\n\nCette approche offre trois avantages majeurs :\n* **Zéro conflit** : les ouvriers ne se disputent jamais la même ressource, car leurs données sont strictement séparées.\n* **Reprise chirurgicale** : si le paquet *A-F* échoue à cause d'une donnée invalide, les paquets *G-M* et suivants continuent sans s'arrêter. Lors de la relance, on ne rejoue que la tranche qui a échoué.\n* **Échelle infinie** : ces ouvriers peuvent tourner sur plusieurs cœurs de ta machine, mais aussi être répartis sur **plusieurs serveurs différents** dans le cloud."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Le guide pour choisir la bonne vitesse",
+                  "markdown": "Pour booster un job Spring Batch, pose-toi toujours ces questions dans l'ordre :\n\n| Stratégie | Quand l'utiliser ? | Point de vigilance |\n| :--- | :--- | :--- |\n| **Étapes parallèles** | Tâches indépendantes | Ne règle pas le cas d'une seule étape très lourde |\n| **Step multi-threadé** | Étape lourde sur une seule machine | Le lecteur doit être garanti *thread-safe* |\n| **Partitionnement** | Très gros volumes de données | Nécessite de pouvoir découper la donnée en tranches logiques |"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quel est le principal risque d'un Step multi-threadé mal configuré ?",
+                  "options": [
+                    "Deux ouvriers peuvent lire ou modifier les mêmes données en même temps si le lecteur n'est pas thread-safe.",
+                    "Le serveur s'arrête instantanément dès le premier enregistrement.",
+                    "La base de données refuse systématiquement d'enregistrer plus de dix lignes."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Si le composant qui lit les données n'est pas conçu pour être partagé entre plusieurs threads simultanés, des lignes peuvent être lues deux fois ou totalement oubliées."
+                },
+                {
+                  "question": "Pourquoi le partitionnement est-il souvent préféré pour les très gros volumes ?",
+                  "options": [
+                    "Il transforme automatiquement toutes les données texte en chiffres pour aller plus vite.",
+                    "Il découpe les données en lots étanches, permettant à chaque ouvrier de travailler en totale indépendance.",
+                    "Il supprime l'étape d'écriture pour gagner du temps sur la base de données."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "En créant des sous-ensembles indépendants confiés à des workers dédiés, le partitionnement élimine les conflits d'accès et simplifie grandement la reprise en cas de panne."
+                }
+              ],
+              "keyTakeaways": [
+                "Le traitement séquentiel montre ses limites dès que les volumes dépassent la fenêtre de tir nocturne.",
+                "Les étapes parallèles conviennent parfaitement aux tâches différentes et sans lien de dépendance.",
+                "Le Step multi-threadé accélère une étape unique, mais exige des composants capables de gérer les accès simultanés sans s'emmêler les pinceaux.",
+                "Le partitionnement est la solution reine : il découpe la donnée en morceaux étanches gérés par des ouvriers indépendants."
+              ],
+              "mnemonic": "Pour retenir les trois options : P.M.P. — Pistes différentes (flows parallèles), Même tapis (multi-thread), Paquets séparés (partitionnement)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Trouver la bonne stratégie d'échelle",
+            "summary": "Associer chaque contrainte technique (ex. fichier séquentiel, millions de lignes en base de données, dépendance entre étapes) à la méthode de parallélisation optimale.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "À chaque défi sa solution d'accélération : associe chaque situation technique à la bonne stratégie de mise à l'échelle !",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "Étapes sans dépendance",
+                    "b": "Flow parallèle pour exécuter des traitements distincts ensemble"
+                  },
+                  {
+                    "a": "Fichier texte séquentiel",
+                    "b": "Incompatible avec le multi-thread car lecteur non thread-safe"
+                  },
+                  {
+                    "a": "Lecteur certifié thread-safe",
+                    "b": "Permet d'utiliser un Step multi-threadé sans risque"
+                  },
+                  {
+                    "a": "Données découpables par plage",
+                    "b": "Partitionnement pour attribuer chaque paquet à un ouvrier dédié"
+                  },
+                  {
+                    "a": "Incident sur un ouvrier",
+                    "b": "Reprise ciblée qui ne rejoue que la partition échouée"
+                  },
+                  {
+                    "a": "Besoin de plusieurs machines",
+                    "b": "Workers distribués dans le cloud pour dépasser un seul serveur"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Superviser, mesurer et planifier",
+            "summary": "Cycle de vie opérationnel : écouteurs d'événements (JobExecutionListener, StepListener), métriques (Micrometer, temps par chunk, nombre d'items rejetés) et articulation avec un ordonnanceur externe.",
+            "gameKind": null,
+            "content": {
+              "intro": "Un traitement par lots travaille souvent la nuit, sans écran ni personne pour le surveiller. Comment savoir s'il avance à bon rythme, s'il dérape ou s'il s'est arrêté net ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🌃",
+                  "title": "Le train fantôme de la nuit",
+                  "markdown": "Imagine un train de fret qui part à deux heures du matin avec des tonnes de marchandises.\n\nS'il n'a ni radio, ni capteurs sur les voies, tu ne découvriras son retard ou son déraillement qu'au petit matin, devant le fait accompli. \n\nEn production, un job Spring Batch ne doit jamais rouler à l'aveugle. Tu as besoin de savoir en direct **combien de données défilent**, **à quelle vitesse**, et **qui sonne l'alerte** en cas d'imprévu."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "👂",
+                  "title": "Les écouteurs : brancher des témoins discrets",
+                  "markdown": "Pour réagir aux événements du job sans alourdir ta logique métier, Spring Batch propose des **écouteurs** (*listeners*). Ce sont des observateurs placés à des moments clés du voyage :\n\n* **Avant ou après le Job** (`JobExecutionListener`) : parfait pour envoyer un message d'alerte, ouvrir un dossier ou vérifier un prérequis.\n* **Avant ou après une étape** (`StepListener`) : pour mesurer le temps passé sur une tâche précise.\n* **Sur incident** (`SkipListener`, `RetryListener`) : pour enregistrer chaque ligne rejetée dans un fichier d'anomalies.\n\nLe code de ton traitement reste propre : la surveillance est branchée tout autour, comme des balises sur une route."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📊",
+                  "title": "Mesurer pour anticiper avec les métriques",
+                  "markdown": "Savoir qu'un job s'est terminé avec succès ne suffit pas. S'il mettait 15 minutes la semaine dernière et 3 heures cette nuit, la catastrophe approche.\n\nSpring Batch s'intègre nativement avec des outils de mesure (comme **Micrometer**) pour envoyer des chiffres en continu vers des tableaux de bord :\n\n* **Le débit** : combien d'éléments sont traités par seconde ?\n* **La durée d'un morceau** (*chunk*) : combien de temps prend la lecture ou l'écriture ?\n* **Le taux de rejet** : combien de lignes sautées (*skips*) ont été tolérées ?\n\nGrâce à ces indicateurs, l'équipe repère un ralentissement avant même qu'il ne bloque l'entreprise."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🚦",
+                  "title": "Le pilote et la tour de contrôle",
+                  "markdown": "Une erreur fréquente consiste à demander à Spring Batch de décider lui-même de son calendrier d'exécution. Ce n'est pas son métier.\n\nFaisons une distinction très simple :\n\n* **Spring Batch est le pilote du train** : il sait démarrer le moteur, rouler wagon après wagon, freiner proprement et réparer une panne locale.\n* **L'ordonnanceur externe est la tour de contrôle** : des outils spécialisés (comme *Airflow*, *Control-M* ou un ordonnanceur de conteneurs) savent à quelle heure donner le départ, si les fichiers du partenaire bancaire sont bien arrivés, et quel autre train lancer juste après.\n\nChacun son rôle : Spring Batch exécute parfaitement, l'ordonnanceur planifie et coordonne."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du faux calme",
+                  "markdown": "Attention à un piège redoutable : **le statut 'Terminé avec succès' trompeur**.\n\nSi tu as configuré ton job pour ignorer les erreurs sans journaliser les rejets, ton job affichera fièrement un statut vert. Pourtant, il aura peut-être ignoré 90 % des factures de la journée à cause d'un format corrompu !\n\nUne supervision réussie surveille toujours **deux signaux inséparables** :\n1. Le statut technique final (*COMPLETED* ou *FAILED*).\n2. Les compteurs de données (éléments lus, écrits et ignorés)."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "En résumé",
+                  "markdown": "Superviser un job repose sur un trépied solide :\n\n* Des **écouteurs (*listeners*)** pour réagir automatiquement au cycle de vie (début, fin, erreurs isolées).\n* Des **métriques en temps réel** pour observer le rythme cardiaque du système (débit, durée des morceaux, rejets).\n* Un **ordonnanceur externe** dédié pour sonner l'heure du départ et enchaîner les traitements de manière industrielle."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quel composant utiliser pour envoyer une notification dès qu'une ligne est ignorée par une règle de Skip ?",
+                  "options": [
+                    "Un SkipListener",
+                    "Un JobRepository",
+                    "Un ItemWriter"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Le SkipListener est précisément conçu pour intercepter chaque élément ignoré et enregistrer l'anomalie sans interrompre le reste du lot."
+                },
+                {
+                  "question": "Pourquoi confie-t-on le calendrier de lancement à un outil externe plutôt qu'à Spring Batch directement ?",
+                  "options": [
+                    "Parce que Spring Batch ne sait pas exécuter de code la nuit",
+                    "Pour coordonner les dépendances entre plusieurs systèmes et respecter un planning global d'entreprise",
+                    "Parce que Spring Batch s'arrête définitivement après sa toute première exécution"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Un ordonnanceur externe a une vue d'ensemble : il attend l'arrivée de fichiers externes, gère les dépendances entre applications et déclenche les jobs au bon moment."
+                }
+              ],
+              "keyTakeaways": [
+                "Les listeners se greffent autour du traitement pour réagir aux étapes et aux erreurs sans polluer la logique métier.",
+                "Un statut de succès ne suffit pas : il faut surveiller le débit, le temps par bloc et le nombre de lignes ignorées.",
+                "Spring Batch conduit le traitement, mais c'est un ordonnanceur externe (Airflow, Control-M, cron) qui donne le top départ."
+              ],
+              "mnemonic": "Pense au TGV : les capteurs embarqués mesurent la vitesse (métriques), le conducteur gère le voyage (Spring Batch), mais c'est l'aiguilleur en gare qui autorise le départ (ordonnanceur)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Détecter l'erreur d'architecture",
+            "summary": "Analyser un schéma d'architecture batch proposé et repérer le choix de conception inadapté (ex. lecteur non thread-safe dans un step multi-threadé ou transaction trop volumineuse).",
+            "gameKind": "spotbug",
+            "content": {
+              "intro": "Inspectons trois choix d'architecture batch. Dans chaque situation, une décision fragilise le système : à toi de repérer la ligne qui pose problème !",
+              "game": {
+                "kind": "spotbug",
+                "rounds": [
+                  {
+                    "prompt": "Cette architecture veut accélérer la lecture d'un gros fichier plat. Où se cache le risque majeur ?",
+                    "language": "text",
+                    "lines": [
+                      "Contexte : traitement de 2 millions de lignes d'un fichier plat unique",
+                      "Objectif : réduire le temps d'exécution en utilisant plusieurs cœurs",
+                      "Configuration : mise en place d'un Step multi-threadé avec 8 threads",
+                      "Composant de lecture : FlatFileItemReader standard partagé sans synchronisation",
+                      "Composant de traitement : processeur sans état qui valide chaque ligne",
+                      "Composant d'écriture : écriture groupée par lots dans la base cible",
+                      "Résultat attendu : exécution accélérée sans perte ni doublon"
+                    ],
+                    "wrongLines": [
+                      3
+                    ],
+                    "explanation": "Un lecteur de fichier plat standard n'est pas fait pour être partagé entre plusieurs threads simultanés (il n'est pas thread-safe). Les threads vont se disputer le curseur de lecture, ce qui provoquera des sauts de lignes ou des lectures en double.",
+                    "fix": "Composant de lecture : lecteur synchronisé thread-safe ou découpage du fichier en amont"
+                  },
+                  {
+                    "prompt": "Cette équipe prépare la mise en production de son batch nocturne. Quelle mauvaise pratique s'est glissée dans leur plan ?",
+                    "language": "text",
+                    "lines": [
+                      "Contexte : clôture comptable quotidienne déclenchée à 2 h du matin",
+                      "Étape préparatoire : vérification de la présence des fichiers bancaires sur le serveur",
+                      "Moteur d'exécution : Job Spring Batch découpé en deux étapes chaînées",
+                      "Supervision : métriques Micrometer pour suivre le débit et la durée des morceaux",
+                      "Gestion du temps : le Job Spring Batch intègre une boucle interne de veille pour attendre 2 h chaque nuit",
+                      "Notification : écouteur de fin de job pour envoyer le bilan par e-mail"
+                    ],
+                    "wrongLines": [
+                      4
+                    ],
+                    "explanation": "Spring Batch est un moteur d'exécution, pas un calendrier. C'est à un ordonnanceur externe (comme Airflow, Control-M ou un cron) de donner le signal de départ quand les conditions sont réunies, jamais au batch de tourner en tâche de fond pour attendre son heure.",
+                    "fix": "Gestion du temps : déclenchement programmé par un ordonnanceur externe dédié"
+                  },
+                  {
+                    "prompt": "Ce système utilise le partitionnement pour traiter des millions de comptes. Quelle affirmation contredit le fonctionnement de cette stratégie ?",
+                    "language": "text",
+                    "lines": [
+                      "Contexte : mise à jour du statut de 10 millions de comptes clients",
+                      "Stratégie retenue : partitionnement des comptes par tranches alphabétiques",
+                      "Rôle du Manager : diviser les identifiants en 5 sous-ensembles strictement étanches",
+                      "Rôle des Workers : chaque ouvrier traite son sous-ensemble avec ses propres composants",
+                      "Tolérance aux pannes : si une seule tranche échoue, on annule tout et on recommence les 10 millions de comptes depuis le début",
+                      "Surveillance : agrégation des compteurs de chaque ouvrier dans le JobRepository"
+                    ],
+                    "wrongLines": [
+                      4
+                    ],
+                    "explanation": "Le partitionnement permet justement d'éviter de tout recommencer ! Chaque tranche étant autonome, les ouvriers sans incident terminent leur travail, et seule la partition en échec a besoin d'être relancée lors de la reprise.",
+                    "fix": "Tolérance aux pannes : si une tranche échoue, seules ses données sont rejouées lors de la relance"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "boss",
+            "title": "L'épreuve finale : Architecte Spring Batch",
+            "summary": "Examen final exhaustif : concevoir de bout en bout l'architecture d'un traitement batch critique (flux de données, chunking, résilience aux erreurs, scalabilité et monitoring).",
+            "gameKind": null,
+            "content": {
+              "intro": "Bravo pour être arrivé jusqu'ici ! Le **Grand Maître des Données** garde l'accès au titre d'Architecte Spring Batch. Il te soumet à dix épreuves décisives pour vérifier que tu maîtrises toute la chaîne, de la conception à la haute performance.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Quelle est la nuance exacte entre une JobInstance et une JobExecution dans le moteur de Spring Batch ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La JobInstance s'efface automatiquement à la fin du traitement, seule la JobExecution reste en mémoire.",
+                      "correct": false,
+                      "rationale": "Toutes deux sont archivées durablement dans les tables du JobRepository."
+                    },
+                    {
+                      "text": "Il n'y a aucune différence, ce sont deux termes synonymes employés indifféremment.",
+                      "correct": false,
+                      "rationale": "La distinction est au cœur du mécanisme de redémarrage de Spring Batch."
+                    },
+                    {
+                      "text": "La JobInstance est la définition logique avec ses paramètres, la JobExecution est une tentative réelle d'exécution.",
+                      "correct": true,
+                      "rationale": "C'est la définition exacte : une même instance logique peut donner lieu à plusieurs exécutions si la première a échoué."
+                    },
+                    {
+                      "text": "La JobExecution représente le code du programme, la JobInstance représente uniquement la base de données.",
+                      "correct": false,
+                      "rationale": "La définition du code s'appelle simplement le Job ; la base de données est gérée par le JobRepository."
+                    }
+                  ],
+                  "explanation": "Pense à une recette datée : la **JobInstance** est la commande (« faire le gâteau du 12 mai »), tandis que chaque essai en cuisine pour réussir ce gâteau est une **JobExecution** distincte.",
+                  "hint": "L'un incarne l'intention (« quoi faire et avec quels paramètres »), l'autre incarne l'essai physique dans le temps.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Dans le fonctionnement par morceaux (chunk processing), quel est le rythme de traitement de l'ItemWriter ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il écrit chaque élément un par un, immédiatement après le passage dans l'ItemProcessor.",
+                      "correct": false,
+                      "rationale": "C'est l'ItemReader et l'ItemProcessor qui fonctionnent un par un. L'ItemWriter attend d'avoir le groupe complet."
+                    },
+                    {
+                      "text": "Il attend la fin complète du Step pour écrire l'ensemble des données du fichier en une seule fois.",
+                      "correct": false,
+                      "rationale": "Attendre la fin du step ferait exploser la mémoire vive, ce que le découpage en morceaux cherche justement à éviter."
+                    },
+                    {
+                      "text": "Il reçoit et enregistre d'un seul coup toute la liste des éléments du morceau courant (chunk).",
+                      "correct": true,
+                      "rationale": "L'ItemWriter écrit par lot complet pour optimiser les échanges réseau et l'écriture en base."
+                    },
+                    {
+                      "text": "Il écrit les données de façon aléatoire dès que le processeur de la machine se libère.",
+                      "correct": false,
+                      "rationale": "Le traitement par morceaux suit un cycle parfaitement ordonné et synchrone."
+                    }
+                  ],
+                  "explanation": "L'ItemReader lit une ligne, l'ItemProcessor la transforme, et on répète cela jusqu'à atteindre la taille du lot. C'est seulement là que l'**ItemWriter** prend la liste complète pour l'enregistrer d'un coup.",
+                  "hint": "Le lecteur et le transformateur sont des artisans individuels, mais le rédacteur est un livreur qui charge tout le carton.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "truefalse",
+                  "question": "Lorsqu'une erreur survient dans un morceau (chunk) et provoque un retour arrière (rollback), l'ensemble des morceaux validés plus tôt dans l'étape est également annulé.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Chaque morceau possède sa propre transaction indépendante, déjà confirmée en base."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Seul le morceau fautif est annulé ; tous les morceaux précédents restent définitivement validés (commit)."
+                    }
+                  ],
+                  "explanation": "C'est toute la force du découpage par morceaux : chaque bloc validé est gravé dans le marbre. En cas d'incident, on n'annule que le paquet de données en cours de traitement.",
+                  "hint": "Rappelle-toi l'intérêt de valider les transactions au fur et à mesure pour les gros volumes.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Un appel vers un service web bancaire externe échoue soudainement en raison d'une micro-coupure réseau de deux secondes. Quelle stratégie de résilience est la plus adaptée ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le Skip immédiat, pour abandonner la transaction et passer au client suivant sans attendre.",
+                      "correct": false,
+                      "rationale": "Le Skip ignore définitivement la donnée, ce qui est dangereux pour une coupure temporaire qui se résout d'elle-même."
+                    },
+                    {
+                      "text": "La suppression de la transaction fautive dans les tables du JobRepository.",
+                      "correct": false,
+                      "rationale": "On ne modifie jamais manuellement le JobRepository pour masquer un incident technique."
+                    },
+                    {
+                      "text": "L'arrêt définitif et irréversible de l'instance du Job pour empêcher tout redémarrage.",
+                      "correct": false,
+                      "rationale": "Une micro-coupure réseau ne doit pas paralyser toute une production nocturne sans tentative de reprise."
+                    },
+                    {
+                      "text": "Le Retry, pour retenter l'appel quelques instants plus tard sur le même enregistrement.",
+                      "correct": true,
+                      "rationale": "Le Retry est conçu pour surmonter les pannes transitoires sans rejeter de données inutilement."
+                    }
+                  ],
+                  "explanation": "Face à un problème passager (coupure réseau, verrou temporaire), le **Retry** insiste poliment plusieurs fois. Si le problème avait été un format de données corrompu et irrécupérable, on aurait en revanche choisi le **Skip**.",
+                  "hint": "La panne ne vient pas de la donnée elle-même, mais d'une liaison qui va revenir dans un instant.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Pourquoi est-il indispensable de fixer une limite maximale de rejets (skip-limit) sur un traitement par lots ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Pour empêcher l'ItemWriter d'écrire des données en base plus de dix fois par minute.",
+                      "correct": false,
+                      "rationale": "La cadence d'écriture est liée aux performances matérielles et à la taille des lots, pas au skip."
+                    },
+                    {
+                      "text": "Pour garantir que les transactions soient validées sans passer par le JobRepository.",
+                      "correct": false,
+                      "rationale": "Le JobRepository enregistre toujours les statuts, y compris les compteurs de rejets."
+                    },
+                    {
+                      "text": "Pour éviter de valider un traitement dont le fichier d'entrée serait totalement inexploitable ou erroné.",
+                      "correct": true,
+                      "rationale": "Si un fichier de 10 000 lignes a 9 999 erreurs, le job doit s'interrompre plutôt que de prétendre avoir réussi."
+                    },
+                    {
+                      "text": "Pour forcer Spring Batch à nettoyer automatiquement la mémoire vive du serveur.",
+                      "correct": false,
+                      "rationale": "La mémoire vive est régulée par la taille des chunks et la machine virtuelle, pas par la skip-limit."
+                    }
+                  ],
+                  "explanation": "La **skip-limit** est une ceinture de sécurité indispensable : elle tolère quelques anomalies isolées, mais stoppe immédiatement le job si une anomalie massive survient (comme un mauvais séparateur de colonnes).",
+                  "hint": "Que se passerait-il si 99 % des lignes d'un fichier bancaire étaient sautées en silence ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "multiple",
+                  "question": "Quelles pratiques architecturales garantissent qu'un redémarrage de Job après incident ne produira pas de doublons en base ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Changer le nom du Job à chaque exécution pour tromper le système de suivi.",
+                      "correct": false,
+                      "rationale": "Changer le nom brise la continuité logique et empêche Spring Batch de savoir où le job s'était arrêté."
+                    },
+                    {
+                      "text": "Laisser le JobRepository enregistrer fidèlement l'état d'avancement pour reprendre au bon endroit.",
+                      "correct": true,
+                      "rationale": "Le marque-page du JobRepository permet de redémarrer précisément au premier élément du lot interrompu."
+                    },
+                    {
+                      "text": "S'appuyer sur des clés métier uniques ou des opérations de mise à jour/insertion (upsert).",
+                      "correct": true,
+                      "rationale": "Rendre l'écriture idempotente évite d'insérer deux fois la même facture ou le même compte client."
+                    },
+                    {
+                      "text": "Désactiver le système de transaction pour accélérer l'écriture directe sur le disque.",
+                      "correct": false,
+                      "rationale": "Supprimer les transactions créerait des incohérences majeures et des données orphelines en cas de crash."
+                    }
+                  ],
+                  "explanation": "Pour redémarrer sereinement, il faut deux piliers : un **JobRepository** intègre qui sert de marque-page, et des écritures **idempotentes** (comme un 'upsert' basé sur un identifiant métier) pour ne pas créer de doublons si un lot est réexécuté.",
+                  "hint": "Cherche les règles qui assurent la reprise exacte de l'état et l'innocuité de réécrire une donnée déjà vue.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q7",
+                  "kind": "single",
+                  "question": "Dans une étape accélérée par multi-threading au sein d'un même Step, quel piège d'architecture guette l'ItemReader s'il n'est pas conçu pour les accès concurrents ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Plusieurs threads peuvent lire la même ligne en double ou sauter des enregistrements dans le flux.",
+                      "correct": true,
+                      "rationale": "Un lecteur classique conserve un pointeur d'avancement non protégé : deux threads qui y accèdent en même temps provoquent des collisions."
+                    },
+                    {
+                      "text": "Le JobRepository s'arrête de fonctionner et supprime automatiquement l'historique du Job.",
+                      "correct": false,
+                      "rationale": "Le JobRepository reste opérationnel ; c'est l'ordre et l'intégrité de la lecture qui sont corrompus."
+                    },
+                    {
+                      "text": "Le système d'exploitation bloque le fichier et force l'extinction du serveur.",
+                      "correct": false,
+                      "rationale": "C'est une erreur logique de concurrence interne à l'application, pas un crash matériel du système."
+                    },
+                    {
+                      "text": "L'ItemWriter refusera catégoriquement d'écrire plus d'une ligne par minute.",
+                      "correct": false,
+                      "rationale": "L'écrivain traitera ce qu'on lui donne, sans savoir que le lecteur s'est emmêlé les pinceaux en amont."
+                    }
+                  ],
+                  "explanation": "Si plusieurs ouvriers partagent le même marque-page sans précaution, ils liront la même page ou tourneront deux pages à la fois. C'est pourquoi un Step multi-threadé exige impérativement un lecteur sécurisé pour les accès concurrents (**thread-safe**).",
+                  "hint": "Imagine deux personnes qui essaient de lire le même livre en même temps en déplaçant un unique marque-page.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q8",
+                  "kind": "single",
+                  "question": "Face à une table de 50 millions de clients à traiter en un temps record, pourquoi l'architecte privilégie-t-il le partitionnement plutôt qu'un simple Step multi-threadé ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Parce que le partitionnement ne fonctionne qu'avec des fichiers texte plats et séquentiels.",
+                      "correct": false,
+                      "rationale": "Il excelle particulièrement sur les bases de données relationnelles permettant un découpage par plages d'identifiants."
+                    },
+                    {
+                      "text": "Parce qu'il découpe les données en sous-ensembles étanches, traités par des workers indépendants sans concurrence sur la lecture.",
+                      "correct": true,
+                      "rationale": "Chaque worker dispose de sa propre tranche de données (ex: par région ou tranche d'ID), évitant tout goulot d'étranglement."
+                    },
+                    {
+                      "text": "Parce que le partitionnement permet d'écrire les données sans passer par des transactions.",
+                      "correct": false,
+                      "rationale": "Chaque worker partitionné conserve son propre cycle de transactions par morceaux."
+                    },
+                    {
+                      "text": "Parce que le partitionnement dispense totalement d'utiliser une base de données pour stocker les métadonnées.",
+                      "correct": false,
+                      "rationale": "Le partitionnement continue de s'appuyer pleinement sur le JobRepository pour superviser chaque worker."
+                    }
+                  ],
+                  "explanation": "Le **partitionnement** applique le principe « diviser pour régner » : un manager découpe la table en blocs distincts (ex. clients de 1 à 10 millions, de 10 à 20 millions), et chaque worker traite sa part en toute autonomie, sans se marcher sur les pieds.",
+                  "hint": "Pense à la séparation des données en couloirs de nage complètement étanches.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q9",
+                  "kind": "truefalse",
+                  "question": "Spring Batch intègre son propre ordonnanceur natif capable de remplacer des outils d'entreprise comme Control-M ou Apache Airflow pour planifier les déclenchements temporels.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Spring Batch est un moteur d'exécution de lots, pas un ordonnanceur de production d'entreprise."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Spring Batch exécute la logique du lot quand on le lui demande, mais c'est un ordonnanceur externe qui donne le top départ."
+                    }
+                  ],
+                  "explanation": "Ne confonds pas le chef d'orchestre du système d'information et le musicien ! Spring Batch sait exactement comment exécuter le lot, mais c'est un **ordonnanceur externe** (Airflow, cron, Control-M) qui décide du moment précis où il doit être lancé.",
+                  "hint": "Spring Batch est le moteur de la voiture ; a-t-il aussi un calendrier intégré pour décider tout seul de l'heure du voyage ?",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q10",
+                  "kind": "single",
+                  "question": "Lors de la mise en production d'une chaîne batch critique, comment un architecte garantit-il la supervision et l'observabilité sans encombrer la logique métier ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "En ajoutant des blocs de calcul de temps et d'alertes mail au milieu du code de l'ItemProcessor.",
+                      "correct": false,
+                      "rationale": "Polluer l'ItemProcessor avec des alertes mélange le métier et l'infrastructure technique."
+                    },
+                    {
+                      "text": "En utilisant des listeners dédiés et des métriques exposées vers le monitoring pour suivre le débit et les rejets.",
+                      "correct": true,
+                      "rationale": "Les StepListeners/JobListeners et les métriques se greffent proprement autour des étapes pour observer le système sans toucher au métier."
+                    },
+                    {
+                      "text": "En ouvrant une session manuelle sur le serveur pour scruter les fichiers de log à l'œil nu pendant la nuit.",
+                      "correct": false,
+                      "rationale": "Cette approche manuelle est irréaliste et inadaptée aux exigences d'un environnement industriel moderne."
+                    },
+                    {
+                      "text": "En coupant le Job dès qu'une métrique dépasse deux secondes pour forcer une alerte système.",
+                      "correct": false,
+                      "rationale": "Interrompre un traitement sans raison valable détruit la disponibilité du service au lieu de l'observer."
+                    }
+                  ],
+                  "explanation": "L'architecte propre utilise des **écouteurs (listeners)** pour intercepter le début, la fin ou les erreurs des étapes, combinés à des indicateurs de performance (temps par chunk, lignes rejetées) envoyés vers le tableau de bord de supervision.",
+                  "hint": "Pense à la séparation des responsabilités : le métier transforme la donnée, des observateurs extérieurs mesurent la santé du flux.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1993 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-07T21:03:04.314Z",
+  "published": {
+    "slug": "maitriser-java-21-en-toute-autonomie",
+    "authorName": null,
+    "authorAvatar": null,
+    "publishedAt": "2026-12-07T20:55:26.185Z"
+  },
+  "brief": {
+    "topic": "Remise à niveau Java 21",
+    "level": "intermediaire",
+    "goal": "Reprendre les rênes du code sans dépendre de l'IA",
+    "timePerDay": "30 minutes",
+    "isTechnical": false,
+    "codeLanguage": null,
+    "codeExercises": "editor",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Maîtriser Java 21 en toute autonomie",
+    "tagline": "Redevenez maître de votre code Java moderne sans béquille artificielle.",
+    "description": "Un parcours conçu pour vous remettre à niveau sur les révolutions apportées jusqu'à Java 21. Vous comprendrez en profondeur les threads virtuels, le pattern matching et la modélisation orientée données pour concevoir du code clair, solide et performant de vos propres mains.",
+    "emoji": "☕",
+    "color": "amber",
+    "skills": [
+      "Exploiter les records et les classes scellées pour modéliser des domaines stricts",
+      "Utiliser le pattern matching et les expressions switch modernes",
+      "Comprendre le fonctionnement et les cas d'usage des threads virtuels (Projet Loom)",
+      "Manipuler les Sequenced Collections et les nouveautés de l'API standard",
+      "Diagnostiquer et corriger les pièges fréquents du code Java contemporain"
+    ],
+    "estimatedMinutes": 210,
+    "modules": [
+      {
+        "title": "Écrire un code plus concis et expressif",
+        "description": "Dépoussiérez votre syntaxe en découvrant comment Java a éliminé le verbiage superflu grâce aux records et aux expressions modernes.",
+        "emoji": "✨",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Du JavaBean verbeux au Record immuable",
+            "summary": "Concepts fondamentaux des records Java : syntaxe compacte, immuabilité par défaut, constructeurs canoniques et compacts, dérivation automatique de equals, hashCode et toString.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu te souviens de ces classes Java de 80 lignes créées juste pour transporter deux malheureuses valeurs ? En Java moderne, tout ce cérémonial disparaît en une seule ligne grâce aux records.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "📜",
+                  "title": "Le fardeau historique du JavaBean",
+                  "markdown": "Pendant des années, pour simplement regrouper un prénom et un nom, nous écrivions :\n- des champs privés `private final`,\n- un constructeur à rallonge,\n- des getters verbeux (`getNom()`), \n- puis `equals()`, `hashCode()` et `toString()`.\n\nCe code répétitif, souvent généré par l'IDE ou masqué par des outils externes, cachait l'intention réelle du développeur. Le problème ? Plus il y a de lignes inutiles, plus les bogues peuvent s'y glisser discrètement."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📦",
+                  "title": "Le colis scellé à la poste",
+                  "markdown": "Pense à un **JavaBean classique** comme à un classeur ouvert : n'importe qui peut retirer une feuille, en ajouter une ou modifier son contenu avec des setters.\n\nUn **record**, lui, ressemble à un **colis postal scellé** à l'expédition :\n- Tu y mets des objets précis au départ.\n- Une fois fermé, personne ne peut changer ce qu'il contient (il est **immuable**).\n- Une étiquette collée dessus liste exactement son contenu sans ambiguïté.\n\nEn Java, un record sert exactement à cela : **transporter des données brutes, fiables et transparentes**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "✨",
+                  "title": "La déclaration en une seule ligne",
+                  "markdown": "Voici comment s'écrit un record en Java 21 :\n\n```java\npublic record Utilisateur(String nom, String email) {}\n```\n\nC'est tout. Sans rien écrire d'autre, le compilateur génère pour toi :\n- Les champs privés et **immuables** (`final`).\n- Un constructeur complet (dit **canonique**).\n- Les accesseurs portant le nom du champ : `nom()` et `email()` (remarque l'absence du préfixe `get`).\n- Les méthodes `equals()`, `hashCode()` comparant la valeur des champs, et un `toString()` lisible."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛠️",
+                  "title": "Valider des données avec le constructeur compact",
+                  "markdown": "Et si nous voulons vérifier qu'un email n'est pas vide avant de sceller le colis ? Pas besoin de tout réécrire, on utilise un **constructeur compact** :\n\n```java\npublic record Utilisateur(String nom, String email) {\n    public Utilisateur {\n        if (email == null || email.isBlank()) {\n            throw new IllegalArgumentException(\"L'email est obligatoire\");\n        }\n        // Pas besoin d'écrire 'this.email = email' :\n        // Java le fait automatiquement à la fin du bloc !\n    }\n}\n```\n\nCe bloc s'exécute juste avant d'assigner les valeurs aux champs, avec une clarté totale."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Les pièges à garder en tête",
+                  "markdown": "Même si les records sont magiques au quotidien, ils imposent des règles strictes :\n\n- **Pas d'héritage personnalisé** : un record hérite déjà de `java.lang.Record`. Il est implicitement `final` et ne peut pas étendre une autre classe (mais il peut implémenter des interfaces).\n- **Immuabilité superficielle** : si un record contient une `List` classique, la référence ne change pas, mais quelqu'un pourrait modifier le contenu de la liste. Pense à copier ta liste avec `List.copyOf()` dans le constructeur si tu veux une sécurité absolue.\n- **Pas de setters** : si une valeur doit changer, on ne la modifie pas sur place, on crée un nouvel enregistrement."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Le bon réflexe pour concevoir tes modèles",
+                  "markdown": "Dès que ton objet sert avant tout à **contenir de la donnée** plutôt qu'à orchestrer des traitements complexes, le record est ton meilleur allié :\n\n| Caractéristique | JavaBean classique | Record Java moderne |\n| :--- | :--- | :--- |\n| **Lignes de code** | 50 à 80 lignes | 1 ligne |\n| **Mutabilité** | Souvent modifiable | Immuable par défaut |\n| **Accesseurs** | `getNom()` | `nom()` |\n| **Égalité** | Référence (par défaut) | Contenu des champs |"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Comment accède-t-on à la valeur du champ 'nom' sur une instance de 'Utilisateur' déclarée comme record ?",
+                  "options": [
+                    "utilisateur.getNom()",
+                    "utilisateur.nom()",
+                    "utilisateur.nom"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Les records abandonnent la convention JavaBean des préfixes 'get'. L'accesseur porte exactement le même nom que le champ suivi de parenthèses : 'utilisateur.nom()'"
+                },
+                {
+                  "question": "Que se passe-t-il dans un constructeur compact 'public Utilisateur { ... }' ?",
+                  "options": [
+                    "On doit réassigner manuellement chaque champ avec 'this.champ = champ'",
+                    "On peut valider ou normaliser les arguments, et Java assigne les champs automatiquement à la fin",
+                    "Le constructeur remplace tous les accesseurs générés par défaut"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le constructeur compact est conçu pour valider ou transformer les paramètres sans réécrire la liste des arguments ni les assignations manuelles 'this.x = x'."
+                }
+              ],
+              "keyTakeaways": [
+                "Un record remplace le cérémonial du JavaBean (getters, equals, hashCode, toString) en une ligne claire.",
+                "Les données d'un record sont immuables : pas de setters, les valeurs sont scellées à la création.",
+                "Les accesseurs portent le nom exact des champs, sans le préfixe 'get'.",
+                "Le constructeur compact permet de valider les entrées sans réécrire l'assignation des champs."
+              ],
+              "mnemonic": "Renseigne-toi avec 'RECORD' : Rien En trop, Champs constants, Opérations Réduites aux Données."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Chasse aux erreurs de syntaxe moderne",
+            "summary": "Repérer les anomalies courantes dans l'écriture de records, constructeurs compacts et assignations de variables locales avec var.",
+            "gameKind": "spotbug",
+            "content": {
+              "intro": "À toi de jouer les inspecteurs : le compilateur Java ne laisse rien passer, et nous non plus ! Débusque la ligne qui cloche dans chaque extrait. 🦉",
+              "game": {
+                "kind": "spotbug",
+                "rounds": [
+                  {
+                    "prompt": "Cette tentative de factoriser du code avec un record refuse de compiler. Quelle ligne pose problème ?",
+                    "language": "java",
+                    "lines": [
+                      "public class Document {",
+                      "    private String titre;",
+                      "}",
+                      "",
+                      "public record Facture(String titre, double montant) extends Document {",
+                      "    public Facture {",
+                      "        if (montant < 0) {",
+                      "            throw new IllegalArgumentException(\"Montant négatif\");",
+                      "        }",
+                      "    }",
+                      "}"
+                    ],
+                    "wrongLines": [
+                      4
+                    ],
+                    "explanation": "Un record hérite déjà obligatoirement de la classe Record fournie par Java. Il ne peut donc jamais utiliser 'extends' pour dériver d'une autre classe, même s'il a le droit d'implémenter des interfaces.",
+                    "fix": "public record Facture(String titre, double montant) {"
+                  },
+                  {
+                    "prompt": "Ce constructeur compact cherche à nettoyer l'adresse email avant de sceller l'objet. Où se cache l'erreur ?",
+                    "language": "java",
+                    "lines": [
+                      "public record Utilisateur(String nom, String email) {",
+                      "    public Utilisateur {",
+                      "        if (email == null || email.isBlank()) {",
+                      "            throw new IllegalArgumentException(\"Email requis\");",
+                      "        }",
+                      "        this.email = email.toLowerCase();",
+                      "    }",
+                      "}"
+                    ],
+                    "wrongLines": [
+                      5
+                    ],
+                    "explanation": "Dans un constructeur compact, Java gère lui-même l'affectation finale des champs. Pour modifier une donnée en entrée, on réassigne directement le paramètre sans passer par 'this'.",
+                    "fix": "email = email.toLowerCase();"
+                  },
+                  {
+                    "prompt": "Cette méthode calcule des frais d'envoi en utilisant var, mais le compilateur refuse le code. Quelle ligne bloque tout ?",
+                    "language": "java",
+                    "lines": [
+                      "public record Panier(List<String> articles) {",
+                      "    public int calculerFraisPort() {",
+                      "        var frais;",
+                      "        if (articles.isEmpty()) {",
+                      "            frais = 0;",
+                      "        } else {",
+                      "            frais = 5;",
+                      "        }",
+                      "        return frais;",
+                      "    }",
+                      "}"
+                    ],
+                    "wrongLines": [
+                      2
+                    ],
+                    "explanation": "Le mot-clé 'var' a besoin d'une valeur dès sa déclaration pour deviner son type. Déclarer une variable avec 'var' sans lui donner de valeur immédiate est impossible en Java.",
+                    "fix": "int frais;"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Le Switch réinventé : expressions et flèches",
+            "summary": "Différences entre instruction switch classique et expression switch : exhaustivité garantie, utilisation du mot-clé yield, syntaxe fléchée sans break résiduel.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu te rappelles ce bug sournois causé par un mot-clé break oublié au fond d'un switch ? Avec Java 21, cette époque est définitivement révolue.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🕳️",
+                  "title": "Le piège du couloir sans porte",
+                  "markdown": "Dans l'ancien monde de Java, le `switch` fonctionnait comme un couloir : si tu ouvrais une porte (`case`) sans poser de barrière (`break`), tu continuais à tomber dans toutes les pièces suivantes sans t'arrêter.\n\nCe comportement, qu'on appelle la **chute libre** (*fall-through*), a causé des millions d'heures de débogage frustrantes à travers le monde.\n\nHeureusement, Java a repensé cet outil de fond en comble. Aujourd'hui, le switch ne se contente plus de guider l'exécution : **il peut calculer et renvoyer directement une valeur**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🎯",
+                  "title": "Instruction ou expression : la vraie nuance",
+                  "markdown": "Avant, un `switch` était une simple **instruction** : il exécutait du code, modifiait des variables en dehors de lui, mais ne produisait rien par lui-même.\n\nAujourd'hui, c'est aussi une **expression** : il produit un résultat qu'on peut immédiatement stocker dans une variable ou retourner.\n\n```java\n// Syntaxe moderne avec flèche (->)\nString message = switch (jour) {\n    case LUNDI, MARDI, MERCREDI, JEUDI, VENDREDI -> \"Au travail !\";\n    case SAMEDI, DIMANCHE -> \"Repos mérité !\";\n};\n```\n\nRemarque deux détails majeurs :\n* La flèche `->` remplace les deux-points `:`. Elle exécute uniquement la ligne concernée et s'arrête net. **Plus aucun break à écrire** !\n* On peut grouper plusieurs cas sur une seule ligne avec de simples virgules."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "📦",
+                  "title": "Besoin de plusieurs lignes ? Voici yield",
+                  "markdown": "La plupart du temps, une expression switch tient sur une ligne par cas. Mais parfois, tu as besoin d'un calcul intermédiaire, d'un log ou de plusieurs instructions.\n\nDans ce cas, on ouvre un bloc `{}` et on utilise le mot-clé **`yield`** pour transmettre la valeur de sortie :\n\n```java\nint tarif = switch (statut) {\n    case ENFANT -> 5;\n    case ETUDIANT -> 8;\n    case ADULTE -> {\n        System.out.println(\"Calcul plein tarif\");\n        int base = 12;\n        int taxe = 2;\n        yield base + taxe; // yield produit la valeur du bloc\n    }\n};\n```\n\nPense à `yield` comme au `return` interne propre au bloc du switch. Il transmet le résultat sans quitter la méthode entière."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "🛡️",
+                  "title": "Le piège évité : l'exhaustivité obligatoire",
+                  "markdown": "Puisqu'une expression switch doit obligatoirement fournir une valeur à ta variable, le compilateur ne te laissera jamais dans le doute.\n\nSi tu oublies un seul cas possible :\n* Avec un type libre (comme un `int` ou une `String`), le compilateur **exige** une branche `default`.\n* Avec une `enum` (ou bientôt des types scellés), si tu as couvert chaque valeur existante, le compilateur sait que c'est complet. Pas besoin de `default` !\n\nSi un collègue ajoute plus tard une valeur `VIP` à ton énumération, le projet refusera de compiler tant que tu ne l'auras pas traitée. C'est ta meilleure sécurité anti-oubli."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✨",
+                  "title": "Les trois règles d'or du switch moderne",
+                  "markdown": "Pour coder sereinement en Java 21, garde ces trois réflexes :\n\n1. **Préfère la flèche `->`** : elle isole chaque cas et supprime tout risque d'oubli de `break`.\n2. **Assigne directement le résultat** : transforme ton switch en expression pour éviter de déclarer des variables intermédiaires vides.\n3. **Utilise `yield` dans les blocs complexes** : uniquement quand une seule ligne ne suffit pas à calculer la valeur de sortie."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que se passe-t-il si tu utilises la syntaxe à flèche `case LUNDI -> ...` sans écrire de mot-clé `break` ?",
+                  "options": [
+                    "Le code s'arrête tout seul à la fin du cas : aucun risque de chute libre.",
+                    "Le compilateur refuse le code en exigeant un break.",
+                    "L'exécution continue dans le cas suivant, exactement comme avant."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "La flèche `->` isole naturellement le cas. Dès que l'action associée est exécutée, le switch se termine sans jamais déborder sur le cas suivant."
+                },
+                {
+                  "question": "À quoi sert le mot-clé `yield` dans une expression switch ?",
+                  "options": [
+                    "À faire une pause temporaire dans le thread en cours d'exécution.",
+                    "À renvoyer la valeur calculée lorsqu'un cas utilise un bloc d'instructions `{ ... }`.",
+                    "À déléguer l'évaluation de la condition au cas par défaut."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "`yield` est le mot-clé qui permet de renvoyer le résultat d'un bloc de code multiligne à l'intérieur d'une expression switch."
+                }
+              ],
+              "keyTakeaways": [
+                "Une expression switch produit directement un résultat assignable à une variable.",
+                "La flèche `->` supprime définitivement le besoin de break et évite les chutes accidentelles.",
+                "Le mot-clé `yield` permet de retourner une valeur depuis un bloc de code multiligne `{}`.",
+                "L'expression switch impose l'exhaustivité : tous les cas possibles doivent être couverts ou terminés par `default`."
+              ],
+              "mnemonic": "Pense à la flèche `->` comme à une barrière automatique : elle pointe la réponse et se referme aussitôt derrière toi, sans laisser passer la suite."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Mémoriser les réflexes de la syntaxe moderne",
+            "summary": "Révision rapide des mots-clés, règles de portée de var, et syntaxe des expressions switch.",
+            "gameKind": null,
+            "content": {
+              "intro": "Voici 8 cartes rapides pour ancrer les nouveaux automatismes de Java moderne dans tes doigts.",
+              "cards": [
+                {
+                  "front": "Que génère automatiquement le compilateur pour un simple `record` ?",
+                  "back": "Un constructeur complet (**canonique**), les accesseurs directs (`nom()`), ainsi que des méthodes `equals()`, `hashCode()` et `toString()` basées sur les valeurs des champs.",
+                  "emoji": "📦"
+                },
+                {
+                  "front": "Comment s'appelle l'accesseur du composant `email` dans un record ?",
+                  "back": "Simplement `email()`. Fini le préfixe `get` : les records adoptent une syntaxe directe et lisible, alignée sur le nom de la donnée.",
+                  "emoji": "🏷️"
+                },
+                {
+                  "front": "À quoi sert le constructeur compact d'un record ?",
+                  "back": "À valider ou nettoyer les données à l'entrée. Inutile d'écrire `this.x = x` : Java assigne lui-même les champs à la fin du bloc.",
+                  "emoji": "🛡️"
+                },
+                {
+                  "front": "Un `record` peut-il hériter d'une autre classe ?",
+                  "back": "Non. Il hérite déjà de `java.lang.Record` et reste strictement **final**. En revanche, il a tout à fait le droit d'implémenter des interfaces.",
+                  "emoji": "⛔"
+                },
+                {
+                  "front": "Où a-t-on le droit d'utiliser le mot-clé `var` ?",
+                  "back": "Uniquement pour des **variables locales** initialisées aussitôt. Il est interdit pour les champs d'une classe, les paramètres ou le type de retour d'une méthode.",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "Quel piège historique la flèche `->` élimine-t-elle dans un switch ?",
+                  "back": "La chute accidentelle (*fall-through*). Elle isole strictement la branche choisie et rend le mot-clé `break` totalement superflu.",
+                  "emoji": "🏹"
+                },
+                {
+                  "front": "Quand doit-on utiliser le mot-clé `yield` dans un switch ?",
+                  "back": "Uniquement dans une branche complexe entourée d'accolades `{}`. `yield` permet de renvoyer la valeur calculée sans quitter la méthode entière.",
+                  "emoji": "↩️"
+                },
+                {
+                  "front": "Pourquoi le compilateur exige-t-il l'exhaustivité dans une expression switch ?",
+                  "back": "Comme l'expression doit obligatoirement affecter un résultat à une variable, chaque situation possible doit être traitée, soit explicitement, soit avec une clause `default`.",
+                  "emoji": "🧩"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : syntaxe moderne et records",
+            "summary": "Évaluation formative sur l'usage des records, du mot-clé yield et du typage inféré var.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à vérifier que la syntaxe moderne de Java 21 n'a plus de secrets pour toi ? C'est l'heure de tester tes nouveaux réflexes sur les records, le switch et le mot-clé var !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Comment accède-t-on à la valeur du champ `email` d'une instance du record `public record Utilisateur(String nom, String email) {}` ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "utilisateur.email()",
+                      "correct": true,
+                      "rationale": "En Java moderne, le nom de la méthode accesseur correspond exactement au nom du composant."
+                    },
+                    {
+                      "text": "utilisateur.email",
+                      "correct": false,
+                      "rationale": "Les champs générés restent privés ; on ne peut pas y accéder directement comme à une variable publique."
+                    },
+                    {
+                      "text": "utilisateur.readEmail()",
+                      "correct": false,
+                      "rationale": "Cette convention n'existe pas en Java standard."
+                    },
+                    {
+                      "text": "utilisateur.getEmail()",
+                      "correct": false,
+                      "rationale": "Le préfixe historique 'get' n'est plus généré automatiquement pour les records."
+                    }
+                  ],
+                  "explanation": "Fini le cérémonial des JavaBeans ! Avec les records, l'accesseur prend simplement le nom de ton champ, suivi de parenthèses : `utilisateur.email()`. C'est plus direct et tout aussi lisible.",
+                  "hint": "Pense au nom exact du champ sans ajouter de préfixe verbeux.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Un record Java peut étendre une classe personnalisée avec le mot-clé `extends`.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Un record hérite déjà implicitement de java.lang.Record et ne peut pas hériter d'une autre classe."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Comme un record est implicitement final et hérite déjà de java.lang.Record, il ne peut étendre aucune autre classe."
+                    }
+                  ],
+                  "explanation": "Un record est déjà un enfant à part entière de la classe `java.lang.Record`, et Java n'autorise pas l'héritage multiple de classes. En revanche, un record a le droit d'implémenter autant d'interfaces que tu le souhaites !",
+                  "hint": "Souviens-toi de la règle sur l'héritage multiple en Java et du parent commun des records.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Dans une expression switch moderne, quel mot-clé permet de renvoyer une valeur calculée à l'intérieur d'un bloc multiligne `{}` ?",
+                  "code": "int tarif = switch (statut) {\n    case ENFANT -> 5;\n    case ADULTE -> {\n        int base = 10;\n        int taxe = 2;\n        // Que mettre ici pour transmettre 12 ?\n    }\n};",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "yield base + taxe;",
+                      "correct": true,
+                      "rationale": "'yield' produit la valeur finale du bloc switch sans quitter la méthode."
+                    },
+                    {
+                      "text": "send base + taxe;",
+                      "correct": false,
+                      "rationale": "Le mot-clé 'send' n'existe pas dans la syntaxe Java."
+                    },
+                    {
+                      "text": "break base + taxe;",
+                      "correct": false,
+                      "rationale": "L'ancienne syntaxe 'break valeur' a été abandonnée au profit du mot-clé dédié 'yield'."
+                    },
+                    {
+                      "text": "return base + taxe;",
+                      "correct": false,
+                      "rationale": "Le mot-clé 'return' quitterait toute la méthode englobante au lieu de renvoyer la valeur du switch."
+                    }
+                  ],
+                  "explanation": "Quand un cas de switch a besoin de plusieurs lignes dans un bloc `{}`, c'est `yield` qui prend le relais. Il agit comme un mini-return propre au bloc du switch, laissant le reste de ta méthode s'exécuter normalement.",
+                  "hint": "Cherche le mot-clé spécifique introduit pour 'produire' la valeur d'une expression switch multiligne.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Quelles affirmations sont vraies concernant les records en Java ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le compilateur génère des méthodes de modification (setters) pour chaque champ.",
+                      "correct": false,
+                      "rationale": "Un record est immuable : il ne possède aucun setter."
+                    },
+                    {
+                      "text": "Si un record contient une List ordinaire, celle-ci devient automatiquement en lecture seule sans action supplémentaire.",
+                      "correct": false,
+                      "rationale": "L'immuabilité est superficielle : la référence ne change pas, mais le contenu interne de la liste peut être modifié."
+                    },
+                    {
+                      "text": "Le compilateur génère automatiquement equals(), hashCode() et toString().",
+                      "correct": true,
+                      "rationale": "Ces trois méthodes sont créées sur la base de l'ensemble des champs du record."
+                    },
+                    {
+                      "text": "Leurs champs sont privés et immuables (final) par défaut.",
+                      "correct": true,
+                      "rationale": "Le compilateur génère automatiquement des champs 'private final' pour chaque composant déclaré."
+                    }
+                  ],
+                  "explanation": "Les records sont conçus pour être des conteneurs de données purs et fiables. Ils s'occupent d'écrire `equals()`, `hashCode()`, `toString()` et scellent les champs avec `final`. Attention toutefois : pour une collection, c'est à toi d'en faire une copie immuable si tu veux blinder son contenu !",
+                  "hint": "Rappelle-toi l'image du colis scellé : que garantit la boîte, et que se passe-t-il avec ce qu'on met dedans ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Que se passe-t-il à la fin de l'exécution de ce constructeur compact ?",
+                  "code": "public record Produit(String reference, double prix) {\n    public Produit {\n        if (prix < 0) {\n            throw new IllegalArgumentException(\"Le prix ne peut être négatif\");\n        }\n    }\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Les champs restent avec leurs valeurs par défaut (null et 0.0).",
+                      "correct": false,
+                      "rationale": "Les paramètres reçus sont bel et bien assignés aux champs à la sortie du bloc."
+                    },
+                    {
+                      "text": "Java assigne automatiquement les paramètres aux champs correspondants du record.",
+                      "correct": true,
+                      "rationale": "C'est tout l'intérêt du constructeur compact : il valide ou ajuste les valeurs, puis Java réalise l'affectation finale."
+                    },
+                    {
+                      "text": "Une exception NullPointerException est levée si la référence n'est pas testée.",
+                      "correct": false,
+                      "rationale": "Aucune exception implicite n'est levée si le code ne le demande pas explicitement."
+                    },
+                    {
+                      "text": "Le compilateur signale une erreur car les champs n'ont pas été assignés avec 'this.'.",
+                      "correct": false,
+                      "rationale": "Dans un constructeur compact, les assignations manuelles sont interdites ; le compilateur s'en charge."
+                    }
+                  ],
+                  "explanation": "Le constructeur compact est un formidable allié pour nettoyer ton code. Tu te concentres uniquement sur les validations ou les ajustements nécessaires, et Java se charge tout seul d'assigner les champs à la fermeture de l'accolade.",
+                  "hint": "Le constructeur compact élimine les lignes répétitives comme 'this.x = x'. Comment Java réagit-il alors ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Dans quelle situation le compilateur accepte-t-il l'utilisation du mot-clé `var` pour déduire le type ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Pour déclarer le type de retour d'une méthode publique.",
+                      "correct": false,
+                      "rationale": "'var' est strictement interdit pour les signatures de méthodes et leurs retours."
+                    },
+                    {
+                      "text": "Pour déclarer un champ dans une classe ou un record sans l'initialiser.",
+                      "correct": false,
+                      "rationale": "'var' ne peut jamais être utilisé pour déclarer les attributs d'une classe ou les composants d'un record."
+                    },
+                    {
+                      "text": "Pour déclarer une variable locale sans lui donner de valeur au départ.",
+                      "correct": false,
+                      "rationale": "Sans valeur initiale immédiate, le compilateur est incapable de deviner le type."
+                    },
+                    {
+                      "text": "Pour déclarer une variable locale immédiatement initialisée avec une valeur claire.",
+                      "correct": true,
+                      "rationale": "Le compilateur utilise l'expression d'initialisation de la variable locale pour déduire son type avec certitude."
+                    }
+                  ],
+                  "explanation": "Le mot-clé `var` est réservé aux variables locales et exige obligatoirement une initialisation immédiate. C'est ce qui permet au compilateur de déterminer le type exact à ta place, sans jamais sacrifier la sécurité du typage statique de Java.",
+                  "hint": "Demande-toi de quel indice le compilateur a impérativement besoin pour deviner un type à l'endroit précis où la variable naît.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Modélisation stricte et Pattern Matching",
+        "description": "Apprenez à verrouiller vos hiérarchies de classes et à déstructurer vos objets sans aucun transtypage manuel.",
+        "emoji": "🛡️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Les classes scellées (Sealed Classes)",
+            "summary": "Concept de hiérarchie fermée avec sealed, permits, final, non-sealed : maîtrise du polymorphisme et interdiction des extensions imprévues.",
+            "gameKind": null,
+            "content": {
+              "intro": "As-tu déjà créé une interface en te disant : « J'aimerais que personne d'autre n'invente une sous-classe farfelue dans son coin » ? C'est exactement la liberté que t'offrent les classes scellées.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🚪",
+                  "title": "Le problème de la porte grande ouverte",
+                  "markdown": "En Java traditionnel, l'héritage est binaire : soit ta classe est **ouverte à tous les vents** (n'importe qui peut en hériter), soit elle est `final` (personne ne peut en hériter).\n\nImagine modéliser le résultat d'une opération : elle réussit ou elle échoue. Rien d'autre. Pourtant, avec une interface classique `Resultat`, rien n'empêche un collègue d'ajouter un jour `ResultatEnAttente` ou `ResultatMystere` sans que tu en sois averti.\n\nOn manquait d'un juste milieu : pouvoir partager du code par héritage, mais en choisissant **qui** a le droit d'entrer."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔐",
+                  "title": "Reprendre le contrôle avec sealed et permits",
+                  "markdown": "Les classes scellées (**sealed classes**) créent ce juste milieu. Elles permettent de définir une hiérarchie fermée.\n\nLe principe est limpide :\n1. Tu déclares ta classe ou interface avec le mot-clé **`sealed`**.\n2. Tu listes expressément les héritiers autorisés avec la clause **`permits`**.\n\n```java\npublic sealed interface StatutCommande \n    permits EnCours, Livree, Annulee {\n}\n```\n\nSi une autre classe tente d'hériter de `StatutCommande`, le compilateur bloque immédiatement avec une erreur claire."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚖️",
+                  "title": "Le choix obligatoire de chaque héritier",
+                  "markdown": "Chaque classe autorisée dans la liste `permits` a une obligation stricte : elle doit clarifier son propre statut face à l'héritage. Elle n'a que trois choix possibles :\n\n- **`final`** : la branche s'arrête ici, personne ne peut plus en hériter.\n- **`sealed`** : elle continue d'être scellée et liste ses propres sous-classes autorisées.\n- **`non-sealed`** : elle décide de réouvrir la porte à tout le monde en redevenant extensible librement.\n\nCe choix explicite empêche les zones d'ombre dans ton architecture."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "La syntaxe en action",
+                  "markdown": "Regarde comment s'articule une hiérarchie scellée propre :\n\n```java\n// 1. La racine scellée\npublic sealed interface Paiement \n    permits CarteBancaire, Virement, Cheque {}\n\n// 2. Un record (qui est implicitement final !)\npublic record CarteBancaire(String numero) implements Paiement {}\n\n// 3. Une classe finale classique\npublic final class Virement implements Paiement {}\n\n// 4. Une classe qui réouvre l'héritage\npublic non-sealed class Cheque implements Paiement {}\n```\n\n*Astuce pratique :* comme un `record` est automatiquement `final`, tu n'as même pas besoin d'ajouter de mot-clé supplémentaire."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du périmètre géographique",
+                  "markdown": "Pour que le compilateur puisse vérifier la liste scellée, il y a une condition non négociable :\n\nLes sous-classes autorisées doivent se trouver **dans le même package** (ou dans le même module nommé si tu découpes ton projet en modules Java).\n\nTu ne peux pas autoriser une classe située dans un package inconnu ou dans une bibliothèque externe. La classe parente doit avoir une visibilité directe et totale sur sa descendance."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Pourquoi c'est un atout majeur",
+                  "markdown": "Les classes scellées apportent deux bénéfices immédiats :\n\n- **Un modèle métier blindé** : personne ne peut tordre tes concepts sans modifier explicitement la classe racine.\n- **Un tremplin pour le switch** : comme le compilateur connaît la liste exhaustive de tous les enfants possibles, il saura bientôt vérifier que ton code traite absolument tous les cas, sans avoir besoin d'écrire une clause `default` inutile.\n\nC'est la clé de voûte du code Java moderne et robuste."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Parmi ces modificateurs, lequel permet à une sous-classe d'ouvrir à nouveau l'héritage à n'importe quelle autre classe ?",
+                  "options": [
+                    "non-sealed",
+                    "open",
+                    "unlocked"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Le mot-clé officiel introduit par Java est `non-sealed` (avec un tiret). Il réouvre explicitement l'héritage."
+                },
+                {
+                  "question": "Si une classe scellée déclare des héritiers avec permits, où doivent se situer ces héritiers ?",
+                  "options": [
+                    "N'importe où dans le classpath",
+                    "Dans le même package (ou le même module nommé)",
+                    "Obligatoirement dans le même fichier source"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Les héritiers autorisés doivent résider dans le même package (ou dans le même module nommé), pour que le compilateur puisse vérifier l'exhaustivité de la hiérarchie."
+                }
+              ],
+              "keyTakeaways": [
+                "Le mot-clé `sealed` associé à `permits` permet de restreindre l'héritage à une liste fermée de classes.",
+                "Chaque classe autorisée doit explicitement déclarer son avenir : `final`, `sealed`, ou `non-sealed`.",
+                "Les `records` conviennent parfaitement aux classes scellées car ils sont `final` par nature.",
+                "Les héritiers doivent résider dans le même package ou dans le même module nommé."
+              ],
+              "mnemonic": "Pense à un testament notarié : le testateur est `sealed`, la clause `permits` liste nominativement les héritiers, et chaque héritier doit signer pour dire s'il clôt le dossier (`final`), rédige son propre testament (`sealed`) ou laisse la succession ouverte (`non-sealed`)."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Associer les modificateurs scellés",
+            "summary": "Relier chaque mot-clé (sealed, non-sealed, final, permits) à sa contrainte d'héritage exacte.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "Prêt à dompter les hiérarchies fermées ? Associe chaque mot-clé scellé à sa règle d'héritage exacte !",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "sealed",
+                    "b": "Verrouille la classe en imposant une liste d'héritiers autorisés."
+                  },
+                  {
+                    "a": "permits",
+                    "b": "Déclare expressément la liste nominative des sous-classes permises."
+                  },
+                  {
+                    "a": "final",
+                    "b": "Interdit toute sous-classe pour clore définitivement cette branche."
+                  },
+                  {
+                    "a": "non-sealed",
+                    "b": "Réouvre librement l'héritage à n'importe quelle future classe."
+                  },
+                  {
+                    "a": "record",
+                    "b": "Héritier scellé naturel car il est déjà implicitement final."
+                  },
+                  {
+                    "a": "Même package",
+                    "b": "Emplacement partagé obligatoire entre la classe scellée et ses héritiers."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Le Pattern Matching au quotidien",
+            "summary": "Évolution de instanceof avec binding variable, pattern matching pour switch, déconstruction de records et clauses conditionnelles avec when.",
+            "gameKind": null,
+            "content": {
+              "intro": "Tu te souviens sans doute de cette corvée historique en Java : tester le type d'un objet, pour immédiatement le convertir à la ligne suivante. Avec Java 21, le pattern matching transforme ce rituel lourd en une écriture fluide et limpide.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "La fin du rituel « tester puis convertir »",
+                  "markdown": "Pendant plus de vingt ans, le quotidien du développeur Java ressemblait à ceci :\n\n```java\nif (objet instanceof String) {\n    String texte = (String) objet; // Répétition inutile !\n    System.out.println(texte.toLowerCase());\n}\n```\n\nCe geste était tellement machinal qu'on ne voyait plus son absurdité. Tu venais de prouver à la machine que l'objet était un texte, et pourtant, tu devais quand même lui réécrire explicitement pour pouvoir appeler une méthode.\n\nJava a enfin corrigé cette lourdeur avec le **pattern matching** (ou filtrage par motif) : désormais, tester une forme et extraire sa valeur se font d'un seul geste."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "💡",
+                  "title": "L'instanceof avec variable liée",
+                  "markdown": "La première étape consiste à associer une variable directement au test `instanceof`.\n\nRegarde la différence :\n```java\nif (objet instanceof String texte) {\n    // texte est directement utilisable ici !\n    System.out.println(texte.toUpperCase());\n}\n```\n\nCette variable `texte` s'appelle une **variable de liaison** (*binding variable*). Elle n'existe que dans le bloc où la condition est vraie. \n\nTu peux même l'utiliser immédiatement dans la même ligne avec un `&&` :\n```java\nif (objet instanceof String s && s.length() > 5) {\n    System.out.println(\"Texte long : \" + s);\n}\n```\nEn revanche, l'opérateur `||` est interdit ici, car si l'objet n'est pas une chaîne, `s` n'aurait aucun sens."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🔍",
+                  "title": "Le switch orienté types et la clause when",
+                  "markdown": "La vraie puissance arrive quand on combine cette idée avec le `switch`. Tu n'es plus limité aux entiers ou aux chaînes : tu peux filtrer directement selon le **type** de l'objet et y ajouter des conditions avec le mot-clé **`when`**.\n\n```java\nString decrire(Object forme) {\n    return switch (forme) {\n        case Cercle c when c.rayon() > 50 -> \"Grand cercle de rayon \" + c.rayon();\n        case Cercle c                     -> \"Petit cercle\";\n        case Rectangle r                  -> \"Rectangle (\" + r.largeur() + \"x\" + r.hauteur() + \")\";\n        case null                         -> \"Forme inconnue (null)\";\n        default                           -> \"Autre objet\";\n    };\n}\n```\n\nRemarque deux détails précieux :\n* La clause **`when`** agit comme un garde : elle permet d'affiner le test sans alourdir le code avec des `if` imbriqués.\n* Tu peux gérer **`case null`** proprement, évitant ainsi le classique `NullPointerException` avant d'entrer dans le switch."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "La déconstruction de Records",
+                  "markdown": "Puisque les *records* sont de simples boîtes transparentes de données, Java 21 sait les déballer directement sur place (*record patterns*).\n\nImaginons ce record :\n```java\nrecord Point(int x, int y) {}\n```\n\nAu lieu d'écrire `case Point p -> p.x() + p.y()`, tu peux directement ouvrir la boîte :\n```java\nvoid afficher(Object obj) {\n    if (obj instanceof Point(int x, int y)) {\n        System.out.println(\"Coordonnées : \" + x + \", \" + y);\n    }\n}\n```\n\nLe compilateur vérifie le type `Point` **et** extrait automatiquement `x` et `y` dans deux variables prêtes à l'emploi. Cela fonctionne aussi à l'intérieur d'un `switch` et même de façon imbriquée (par exemple un `Cercle(Point(int x, int y), int r)`)."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la dominance des cas",
+                  "markdown": "Quand tu écris un switch avec des motifs, **l'ordre des cas compte énormément**.\n\nSi tu places un cas très général avant un cas plus spécifique, le second ne sera jamais atteint. Le compilateur refuse ce code et parle de **dominance** :\n\n```java\n// ERREUR DE COMPILATION\nswitch (forme) {\n    case Cercle c                     -> ... // Cas général\n    case Cercle c when c.rayon() > 50 -> ... // Jamais atteint !\n}\n```\n\nLa règle d'or est simple : place toujours **les cas les plus précis en premier** (avec des clauses `when`), et les cas généraux ou les types parents plus bas."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "En résumé : un code fluide et sans friction",
+                  "markdown": "En réunissant records, classes scellées et pattern matching, Java 21 propose un style très proche des langages fonctionnels modernes :\n\n* **`instanceof Type nom`** : teste et crée une variable typée en un seul coup.\n* **`switch` sur types** : aiguille ton code selon la forme précise de l'objet.\n* **Clause `when`** : ajoute une condition booléenne directement dans le motif.\n* **Déconstruction de records** : ouvre la boîte pour en extraire les composants sans getter manuel.\n* **Exhaustivité garantie** : combiné avec les classes scellées (`sealed`), le compilateur s'assure que tu n'as oublié aucun cas, sans avoir besoin d'un `default` inutile."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que permet le mot-clé `when` dans une branche de switch en Java 21 ?",
+                  "options": [
+                    "Définir un délai temporel avant d'exécuter la branche",
+                    "Ajouter une condition booléenne supplémentaire pour affiner le filtrage du motif",
+                    "Remplacer le mot-clé default pour gérer les exceptions"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La clause `when` (appelée garde) permet de vérifier une condition logique sur la variable liée, par exemple `case Cercle c when c.rayon() > 10`."
+                },
+                {
+                  "question": "Soit le record `record Ligne(Point debut, Point fin) {}`. Comment déstructurer directement ses coordonnées ?",
+                  "options": [
+                    "case Ligne(Point(int x1, int y1), Point(int x2, int y2))",
+                    "case Ligne.unpack(x1, y1, x2, y2)",
+                    "case Ligne extract (Point d, Point f)"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Java 21 permet d'imbriquer les motifs de déconstruction de records en reproduisant la signature du constructeur canonique."
+                }
+              ],
+              "keyTakeaways": [
+                "L'expression `instanceof Type t` supprime définitivement les transtypages (casts) manuels.",
+                "Le switch par motif permet d'orienter le flux selon la classe exacte de l'objet et d'accueillir `case null`.",
+                "La clause `when` sert de filtre conditionnel sans alourdir le code avec des blocs `if` imbriqués.",
+                "Les motifs de records déballent les données internes d'un objet en une seule étape fluide.",
+                "Ordonne toujours tes branches du cas le plus spécifique au plus général pour éviter les erreurs de dominance."
+              ],
+              "mnemonic": "Pense au trio **V-O-F** : **V**érifier le type, **O**uvrir la boîte (déconstruction), **F**iltrer avec `when`."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Repères : filtrage par motif et exhaustivité",
+            "summary": "Fiches réflexes sur la déstructuration de record, la garde when et les contrôles du compilateur.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à tester tes nouveaux réflexes sur le filtrage par motif et l'art de déballer tes objets ?",
+              "cards": [
+                {
+                  "front": "Qu'est-ce qu'une variable de liaison (*binding variable*) ?",
+                  "back": "C'est une variable déclarée directement dans un test `instanceof`. Si le test réussit, Java la type et l'initialise sans aucun transtypage (*cast*) manuel.",
+                  "emoji": "🔗"
+                },
+                {
+                  "front": "À quoi sert la clause `when` dans un `switch` ?",
+                  "back": "Elle agit comme une condition de garde : elle affine le motif avec une expression booléenne sans alourdir le code avec des blocs `if` imbriqués.",
+                  "emoji": "🛡️"
+                },
+                {
+                  "front": "Comment fonctionne la déstructuration d'un record (*record pattern*) ?",
+                  "back": "Elle ouvre la boîte du record à la volée (ex : `Point(int x, int y)`) pour en extraire directement les composants sans appeler de getters.",
+                  "emoji": "📦"
+                },
+                {
+                  "front": "Qu'appelle-t-on l'erreur de dominance dans un switch ?",
+                  "back": "Le compilateur bloque si un cas général est placé avant un cas plus spécifique : le second ne pourrait jamais être exécuté. L'ordre compte !",
+                  "emoji": "⚠️"
+                },
+                {
+                  "front": "Quel est le lien direct entre classes scellées (`sealed`) et exhaustivité ?",
+                  "back": "Le compilateur connaît tous les héritiers possibles. Si tu traites chaque sous-classe autorisée, il valide le code sans exiger de branche `default`.",
+                  "emoji": "🧩"
+                },
+                {
+                  "front": "Comment traiter la valeur `null` dans un switch sans lever d'exception ?",
+                  "back": "En écrivant explicitement une branche `case null -> ...`. Cela évite la traditionnelle `NullPointerException` levée à l'entrée du switch.",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "Peut-on déstructurer des records imbriqués en un seul motif ?",
+                  "back": "Oui ! Tu peux écrire par exemple `Cercle(Point(int x, int y), int r)` pour déballer le centre et le rayon en une seule ligne fluide.",
+                  "emoji": "🪆"
+                },
+                {
+                  "front": "Pourquoi `s` est utilisable avec `&&` mais interdit avec `||` après `obj instanceof String s` ?",
+                  "back": "Avec `&&`, la suite n'est lue que si le test réussit (`s` existe). Avec `||`, le second membre peut s'exécuter quand `s` n'est pas défini.",
+                  "emoji": "💡"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : modélisation et déstructuration",
+            "summary": "Vérification des connaissances sur le pattern matching, les classes scellées et l'analyse d'exhaustivité.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à tester tes nouveaux super-pouvoirs sur le typage strict et le pattern matching en Java 21 ? C'est le moment de vérifier tes réflexes !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Que permet la syntaxe moderne `if (obj instanceof String texte)` par rapport à l'ancien `instanceof` de Java ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Elle teste le type et déclare directement une variable `texte` déjà typée en `String` utilisable dans le bloc.",
+                      "correct": true,
+                      "rationale": "C'est exactement le principe du pattern matching pour instanceof : le test et l'affectation de la variable de liaison se font en un seul geste sans transtypage manuel."
+                    },
+                    {
+                      "text": "Elle autorise l'objet à être `null` tout en entrant sans danger dans le bloc conditionnel.",
+                      "correct": false,
+                      "rationale": "Si `obj` vaut `null`, le test `instanceof` renvoie toujours `false`, exactement comme avec l'ancienne syntaxe."
+                    },
+                    {
+                      "text": "Elle modifie le type réel de l'objet en mémoire pour le transformer de force en `String`.",
+                      "correct": false,
+                      "rationale": "Java ne change jamais le type réel d'un objet en mémoire à l'exécution ; il s'agit seulement d'une liaison de référence typée pour le compilateur."
+                    },
+                    {
+                      "text": "Elle rend la variable `texte` accessible partout dans la méthode, même en dehors du `if`.",
+                      "correct": false,
+                      "rationale": "La variable de liaison a une portée limitée au périmètre où la condition est garantie vraie (à l'intérieur du bloc `if`)."
+                    }
+                  ],
+                  "explanation": "Finie l'époque où il fallait tester avec `instanceof` puis écrire une ligne supplémentaire pour forcer la conversion `(String) obj`. Désormais, la variable `texte` est immédiatement prête à l'emploi dans le bloc conditionnel !",
+                  "hint": "Pense au fameux transtypage manuel `(String) obj` qu'on écrivait systématiquement juste après le test.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Un `record` qui implémente une interface scellée (`sealed`) n'a pas besoin de déclarer explicitement le mot-clé `final`.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "Par définition dans la spécification du langage, un record est déjà implicitement final et ne peut pas être étendu."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "Les records sont automatiquement `final` par nature, le compilateur ne demande donc pas de le répéter."
+                    }
+                  ],
+                  "explanation": "C'est bien vrai ! Comme un `record` est déjà immuable dans sa structure et implicitement `final`, il remplit d'office l'une des obligations des sous-classes scellées sans nécessiter le moindre mot-clé supplémentaire.",
+                  "hint": "Rappelle-toi la nature fondamentale d'un `record` : peut-on en hériter en Java standard ?",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "multiple",
+                  "question": "Lorsqu'une classe ordinaire est listée dans la clause `permits` d'une classe scellée, quels modificateurs peut-elle légalement porter ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "open",
+                      "correct": false,
+                      "rationale": "Le mot-clé `open` concerne les modules Java, pas les classes ni la gestion de l'héritage scellé."
+                    },
+                    {
+                      "text": "final",
+                      "correct": true,
+                      "rationale": "Elle peut fermer définitivement la porte à toute sous-classe en se déclarant `final`."
+                    },
+                    {
+                      "text": "non-sealed",
+                      "correct": true,
+                      "rationale": "Elle peut faire le choix explicite de rouvrir l'héritage libre à n'importe quelle autre classe."
+                    },
+                    {
+                      "text": "sealed",
+                      "correct": true,
+                      "rationale": "Elle peut rester scellée et définir à son tour une liste restreinte d'héritiers avec son propre `permits`."
+                    }
+                  ],
+                  "explanation": "Chaque héritier d'une classe scellée a l'obligation de clarifier son avenir. Il n'a que trois choix possibles : verrouiller totalement la branche avec `final`, propager la sélection avec `sealed`, ou réouvrir la porte à tous avec `non-sealed`.",
+                  "hint": "Il y a exactement trois choix officiels imposés par le compilateur pour définir l'héritage d'un descendant scellé.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Considère ce code. Pourquoi le compilateur accepte-t-il cette expression switch sans exiger de branche `default` ?",
+                  "code": "public sealed interface Statut permits Actif, Suspendu {}\npublic final class Actif implements Statut {}\npublic final class Suspendu implements Statut {}\n\nString libelle(Statut s) {\n    return switch (s) {\n        case Actif a -> \"Compte en fonction\";\n        case Suspendu sp -> \"Compte en pause\";\n    };\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Parce que le switch sous forme d'expression avec des flèches `->` n'impose jamais de clause par défaut.",
+                      "correct": false,
+                      "rationale": "Une expression `switch` exige toujours l'exhaustivité ; sur un type ouvert comme `Object`, un `default` reste obligatoire."
+                    },
+                    {
+                      "text": "Parce que les classes implémentant une interface sont automatiquement regroupées sous une clause invisible créée par la JVM.",
+                      "correct": false,
+                      "rationale": "La JVM n'invente aucune clause magique : c'est une vérification statique stricte réalisée dès la compilation."
+                    },
+                    {
+                      "text": "Parce que toute méthode qui retourne un `String` ignore automatiquement les règles d'exhaustivité.",
+                      "correct": false,
+                      "rationale": "Le type de retour n'a aucun impact sur les règles d'exhaustivité du switch en Java."
+                    },
+                    {
+                      "text": "Grâce à `sealed`, le compilateur sait que la liste des classes possibles est exhaustive et que tous les cas sont traités.",
+                      "correct": true,
+                      "rationale": "Le compilateur connaît l'ensemble fini des héritiers directs autorisés. Puisque chaque cas possible est couvert, l'expression est rigoureusement exhaustive sans `default`."
+                    }
+                  ],
+                  "explanation": "C'est l'un des plus grands atouts de l'alliance entre classes scellées et pattern matching ! Comme `Statut` ne peut avoir pour enfants que `Actif` et `Suspendu`, le compilateur peut prouver de manière mathématique qu'aucun autre cas n'existe. La clause `default` devient donc inutile.",
+                  "hint": "Regarde la déclaration de `Statut` : y a-t-il d'autres sous-classes possibles dans tout l'univers de ton application ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Pourquoi ce code provoque-t-il une erreur de compilation ?",
+                  "code": "record Cercle(int rayon) {}\n\nString decrire(Object forme) {\n    return switch (forme) {\n        case Cercle c -> \"Cercle quelconque\";\n        case Cercle c when c.rayon() > 50 -> \"Grand cercle\";\n        default -> \"Autre forme\";\n    };\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Le premier cas domine le second : le grand cercle ne sera jamais évalué car le cas général intercepte tout avant.",
+                      "correct": true,
+                      "rationale": "Le motif `case Cercle c` attrape tous les cercles sans exception. Le cas suivant avec la garde `when` devient du code mort, ce que le compilateur interdit formellement."
+                    },
+                    {
+                      "text": "Un record ne peut pas être testé directement par son type dans un switch moderne.",
+                      "correct": false,
+                      "rationale": "Un record reste une classe Java standard : il peut être testé par type (`Cercle c`) ou déconstruit (`Cercle(int r)`)."
+                    },
+                    {
+                      "text": "On ne peut pas nommer deux variables `c` dans des branches différentes du même switch.",
+                      "correct": false,
+                      "rationale": "Chaque branche de case dispose de sa propre portée lexicale isolée ; réutiliser le nom `c` est parfaitement autorisé."
+                    },
+                    {
+                      "text": "Le mot-clé `when` ne peut être utilisé qu'avec des types primitifs comme `int` ou `double`.",
+                      "correct": false,
+                      "rationale": "`when` accepte n'importe quelle expression booléenne valide en Java, sans restriction sur les types manipulés."
+                    }
+                  ],
+                  "explanation": "C'est la règle de dominance ! Un cas général placé avant un cas spécifique court-circuite ce dernier. Pour corriger l'erreur, il faut toujours placer le cas le plus pointu (avec la condition `when`) avant le cas général.",
+                  "hint": "Que se passe-t-il pour un cercle de rayon 100 lorsqu'il arrive sur la toute première ligne du switch ?",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Quelle syntaxe permet de tester un objet et d'extraire directement les coordonnées `x` et `y` du record sans appeler les accesseurs à la main ?",
+                  "code": "record Point(int x, int y) {}\nrecord Segment(Point debut, Point fin) {}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "if (obj matches Point[var x, var y]) { ... }",
+                      "correct": false,
+                      "rationale": "Le mot-clé `matches` n'existe pas en Java pour les patterns et la syntaxe avec des crochets est invalide."
+                    },
+                    {
+                      "text": "if (obj as Point(x, y)) { ... }",
+                      "correct": false,
+                      "rationale": "`as` n'est pas un mot-clé de conversion ou de déconstruction en langage Java."
+                    },
+                    {
+                      "text": "if (obj instanceof Point(int x, int y)) { ... }",
+                      "correct": true,
+                      "rationale": "C'est la déconstruction de record (record pattern) : elle valide le type `Point` et lie simultanément ses composants à `x` et `y`."
+                    },
+                    {
+                      "text": "if (obj instanceof Point p -> (p.x, p.y)) { ... }",
+                      "correct": false,
+                      "rationale": "Cette syntaxe mélange une flèche lambda et un test d'instance : elle n'existe pas en Java."
+                    }
+                  ],
+                  "explanation": "Avec les motifs de records (*record patterns*), Java te laisse « déballer » les données directement avec la syntaxe `Point(int x, int y)`. Les variables `x` et `y` sont immédiatement créées et initialisées avec les données du record, sans aucun appel verbeux à `.x()` ou `.y()`.",
+                  "hint": "La déconstruction reprend la forme de la déclaration du record, avec des parenthèses juste après son nom.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "La révolution des Threads Virtuels",
+        "description": "Comprenez enfin ce qui change sous le capot avec le Projet Loom et comment gérer des millions de requêtes sans complexité réactive.",
+        "emoji": "⚡",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Comprendre les Threads Virtuels sans magie",
+            "summary": "Différence entre thread de plateforme (OS) et thread virtuel géré par la JVM. Mécanisme de montage/démontage sur les carrier threads lors des opérations bloquantes.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imagine que pour envoyer 10 000 lettres à la poste, tu sois obligé d'embaucher 10 000 facteurs à plein temps. C'est exactement le dilemme que Java a traîné pendant près de trente ans avant l'arrivée de Java 21.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🚦",
+                  "title": "Le mur de la concurrence classique",
+                  "markdown": "Jusqu'ici, un thread Java représentait directement un **thread du système d'exploitation** (l'OS). On appelle aujourd'hui ces fils d'exécution des **threads de plateforme**.\n\nLe souci ? Un thread OS est lourd :\n* Il réserve environ **1 Mo de mémoire** dès sa création.\n* L'OS s'épuise vite à jongler entre eux.\n* Dans une application web classique, quand ton thread attend une réponse de base de données, il reste assis à ne rien faire tout en monopolisant cette précieuse ressource.\n\nRésultat : au-delà de quelques milliers de threads, ton serveur sature, même si le processeur dort à 95%."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🎭",
+                  "title": "Les acteurs et les sièges de théâtre",
+                  "markdown": "Pour comprendre les **threads virtuels**, pense à une salle de spectacle avec seulement 8 fauteuils d'orchestre, mais 100 000 spectateurs.\n\n* Les fauteuils sont les **threads porteurs** (*carrier threads*) : ce sont de vrais threads OS, peu nombreux (souvent le nombre de cœurs de ta machine).\n* Les spectateurs sont les **threads virtuels** : de simples objets Java en mémoire, créés en une fraction de milliseconde et pesant à peine quelques centaines d'octets.\n\nUn spectateur s'assoit dans un fauteuil pour travailler. Dès qu'il doit attendre (un appel réseau, une requête SQL), il libère immédiatement son siège pour quelqu'un d'autre et attend debout dans le couloir sans gêner personne."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⚙️",
+                  "title": "Sous le capot : monter et démonter",
+                  "markdown": "Ce manège repose sur deux actions invisibles gérées par la machine virtuelle Java (JVM) :\n\n1. **Le montage (*mount*)** : le thread virtuel s'associe à un thread porteur pour exécuter du code sur le processeur.\n2. **Le démontage (*unmount*)** : dès que le code effectue une opération bloquante (lire un fichier, appeler une API REST, attendre un verrou), la JVM détache le thread virtuel. Sa pile d'exécution est rangée dans la mémoire tas (*heap*).\n\nLe thread porteur est instantanément libre d'accueillir un autre thread virtuel. Dès que la donnée demandée arrive enfin, la JVM réveille notre thread virtuel et le remonte sur n'importe quel thread porteur disponible pour continuer."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "Comment les lancer en pratique ?",
+                  "markdown": "La beauté des threads virtuels réside dans leur simplicité : ton code s'écrit de façon linéaire et lisible, exactement comme avant, sans programmation réactive complexe.\n\n```java\n// Lancer un thread virtuel à la volée\nThread.startVirtualThread(() -> {\n    // Cette opération bloquante ne bloque plus l'OS !\n    String reponse = appelerServiceDistant();\n    System.out.println(reponse);\n});\n\n// Avec un ExecutorService classique pour gérer des tâches en masse\ntry (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n    for (int i = 0; i < 10_000; i++) {\n        executor.submit(() -> {\n            traiterCommande();\n            return null;\n        });\n    }\n} // L'executor attend automatiquement la fin de toutes les tâches\n```"
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "L'essentiel à retenir",
+                  "markdown": "Retiens ce changement de paradigme fondamental :\n\n* **Thread de plateforme** : 1 thread Java = 1 thread OS. Coûteux, lourd, limité en nombre.\n* **Thread virtuel** : géré à 100% par la JVM, ultraléger (quelques octets), créé à la demande par millions.\n* **Le secret** : ils se montent sur de rares threads porteurs uniquement lorsqu'ils calculent, et s'en détachent dès qu'ils attendent des données."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que fait la JVM lorsqu'un thread virtuel effectue une requête réseau bloquante ?",
+                  "options": [
+                    "Elle bloque le thread OS sous-jacent jusqu'à la fin de la réponse.",
+                    "Elle démonte le thread virtuel de son thread porteur pour libérer ce dernier.",
+                    "Elle détruit immédiatement le thread virtuel et annule la tâche."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "C'est tout le principe du démontage : le thread porteur est libéré immédiatement pour d'autres tâches, tandis que le thread virtuel attend gentiment son tour sans consommer de ressources OS."
+                },
+                {
+                  "question": "Pourquoi ne pouvait-on pas simplement créer 1 million de threads classiques dans les anciennes versions de Java ?",
+                  "options": [
+                    "Parce que chaque thread de plateforme réserve environ 1 Mo de mémoire système et surcharge l'OS.",
+                    "Parce que la syntaxe Java l'interdisait formellement avec une exception système.",
+                    "Parce que les processeurs modernes ne peuvent pas gérer plus de 16 threads en simultané."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Un million de threads classiques consommerait environ 1 To de mémoire vive rien que pour leurs piles, ce qui ferait planter la machine bien avant d'atteindre ce chiffre."
+                }
+              ],
+              "keyTakeaways": [
+                "Un thread virtuel est un objet géré par la JVM, pas par l'OS : il pèse quelques octets contre 1 Mo pour un thread classique.",
+                "Dès qu'une opération attend (I/O, réseau, base de données), le thread virtuel est démonté de son thread porteur.",
+                "Grâce aux threads virtuels, tu peux conserver un style de code séquentiel simple tout en traitant des millions de requêtes en simultané."
+              ],
+              "mnemonic": "Pense au mot « SURF » : le thread virtuel Se détache, Un thread porteur Reste libre, la JVM gère le Flux."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Démêler le vrai du faux sur Loom",
+            "summary": "Identifier rapidement les mythes et réalités concernant la performance, le CPU-bound, l'I/O blocking et le pinning des threads virtuels.",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Prêt à tester tes réflexes sur le Projet Loom ? Attention, le chrono tourne !",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Les threads virtuels rendent les calculs mathématiques intensifs beaucoup plus rapides qu'avant.",
+                    "answer": false,
+                    "explanation": "Faux ! Ils n'ajoutent pas de puissance processeur. Leur vrai super-pouvoir, c'est de rentabiliser les temps d'attente."
+                  },
+                  {
+                    "text": "Un thread virtuel occupe seulement quelques centaines d'octets en mémoire vive au repos.",
+                    "answer": true,
+                    "explanation": "Vrai ! C'est pour cela que ta machine peut en faire tourner des millions sans broncher."
+                  },
+                  {
+                    "text": "Lorsqu'un thread virtuel attend une réponse SQL, le thread porteur de l'OS est libéré pour d'autres tâches.",
+                    "answer": true,
+                    "explanation": "Exactement ! La JVM démonte le thread virtuel de son siège pour laisser la place aux collègues qui travaillent."
+                  },
+                  {
+                    "text": "Il est recommandé de recycler les threads virtuels dans un pool pour économiser les ressources.",
+                    "answer": false,
+                    "explanation": "Au contraire ! Ils sont jetables et si légers qu'on crée un nouveau thread virtuel pour chaque tâche."
+                  },
+                  {
+                    "text": "Un bloc `synchronized` peut clouer un thread virtuel à son thread porteur lors d'une attente.",
+                    "answer": true,
+                    "explanation": "Vrai, c'est le fameux « pinning ». Pour éviter de coincer le thread porteur, on privilégie souvent `ReentrantLock`."
+                  },
+                  {
+                    "text": "Java 21 a complètement supprimé les threads de plateforme traditionnels.",
+                    "answer": false,
+                    "explanation": "Faux ! Ils restent indispensables en coulisses pour servir de porteurs et pour les calculs bruts."
+                  },
+                  {
+                    "text": "Les threads virtuels permettent d'écrire du code bloquant classique sans passer par des bibliothèques réactives.",
+                    "answer": true,
+                    "explanation": "Tout à fait. Tu gardes la simplicité d'un code séquentiel qui se lit de haut en bas."
+                  },
+                  {
+                    "text": "Une requête HTTP isolée s'exécute dix fois plus vite grâce à un thread virtuel.",
+                    "answer": false,
+                    "explanation": "Faux. Un thread virtuel n'accélère pas une requête seule : il permet simplement d'en traiter des milliers d'autres en parallèle."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Bonnes pratiques et pièges à éviter avec Loom",
+            "summary": "Pourquoi ne jamais mutualiser (pooler) de threads virtuels, le piège du pinning avec synchronized vs ReentrantLock, et l'introduction à la concurrence structurée.",
+            "gameKind": null,
+            "content": {
+              "intro": "Maintenant que tu as compris le fonctionnement magique des threads virtuels, attention à tes vieux réflexes. Transposer les habitudes des vingt dernières années sur Loom est le meilleur moyen de saboter ton application.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Désapprendre pour mieux avancer",
+                  "markdown": "Pendant des années, une règle dominait l'écosystème Java : **un thread coûte cher, préserve-le**. On créait des réserves bien calibrées (les fameux pools de threads) pour éviter d'épuiser la mémoire.\n\nAvec Java 21, cette règle s'effondre. Vouloir gérer les threads virtuels comme les anciens threads de l'OS, c'est comme essayer de stocker de la vaisselle jetable dans un coffre-fort : inutile, lourd et contre-productif.\n\nVoyons ensemble les **trois pièges majeurs** à désamorcer dès aujourd'hui."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "💡",
+                  "title": "Règle n°1 : Ne recycle jamais un thread virtuel",
+                  "markdown": "Un thread classique de l'OS est comme une voiture de fonction : il coûte cher à l'achat et à l'entretien, alors on la garde au garage et on la prête à tour de rôle (c'est le rôle du pool de threads).\n\nUn **thread virtuel**, lui, ressemble plutôt à un ticket de caisse ou un mouchoir en papier :\n- Il pèse à peine quelques centaines d'octets en mémoire.\n- Il démarre en une fraction de milliseconde.\n- Tu en crées un pour **une seule tâche**, et dès qu'elle est finie, tu le laisses s'éteindre.\n\nSi tu tentes de créer un pool de threads virtuels, tu perds tout l'intérêt : tu limites artificiellement le débit de ton serveur sans rien y gagner."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Règle n°2 : L'épinglage et le piège de synchronized",
+                  "markdown": "Tu te souviens du mécanisme où le thread virtuel libère son travailleur ouvrier (le thread porteur de l'OS) dès qu'il attend le réseau ?\n\nCe mécanisme a un talon d'Achille : **l'épinglage** (*pinning*).\n\nSi ton thread virtuel effectue une opération lente (comme lire une base de données ou appeler une API distante) à l'intérieur d'un bloc `synchronized`, la JVM n'arrive pas à le détacher. Il reste littéralement **cloué** à son thread porteur.\n\nConséquence : le thread porteur reste bloqué à ne rien faire. Si plusieurs requêtes font cela en même temps, tous les ouvriers de la JVM sont paralysés, et ton serveur s'arrête net."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🛠️",
+                  "title": "Le remède : troquer synchronized contre ReentrantLock",
+                  "markdown": "Pour éviter de clouer tes threads porteurs au sol lors des attentes prolongées, remplace l'ancien mot-clé `synchronized` par la classe `ReentrantLock` de la bibliothèque standard.\n\n`ReentrantLock` sait coopérer avec Loom sans bloquer le porteur :\n\n```java\n// À éviter si l'attente est longue :\nsynchronized (verrou) {\n    reponse = clientHttp.envoyer(requete); // Épinglage !\n}\n\n// Le bon réflexe avec Loom :\nprivate final ReentrantLock verrou = new ReentrantLock();\n\nverrou.lock();\ntry {\n    reponse = clientHttp.envoyer(requete); // Pas de blocage du porteur\n} finally {\n    verrou.unlock();\n}\n```"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🌲",
+                  "title": "Règle n°3 : Adopter la Concurrence Structurée",
+                  "markdown": "Quand on peut lancer 50 000 threads virtuels sans sourciller, un nouveau risque apparaît : perdre le contrôle. Un thread part en erreur, un autre continue de tourner dans le vide sans que personne ne s'en rende compte (on appelle cela un thread orphelin).\n\nC'est ici qu'intervient la **concurrence structurée** (*Structured Concurrency*) introduite progressivement avec Java 21.\n\nL'idée est simple : si une tâche se divise en trois sous-tâches parallèles, ces trois tâches doivent vivre et mourir dans le même bloc de code. Si l'une échoue, les deux autres sont automatiquement annulées, et la méthode attend que tout le monde soit rentré avant de continuer. Tout reste propre et traçable."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "La boussole du développeur Loom",
+                  "markdown": "Pour concevoir du code serein et performant avec les threads virtuels, garde ces trois réflexes en tête :\n\n- **Usage unique** : Crée un thread virtuel par tâche, ne cherche jamais à les mutualiser dans un pool.\n- **Gare aux verrous historiques** : Détecte les blocs `synchronized` qui englobent des appels réseau ou disque, et remplace-les par `ReentrantLock`.\n- **Pense en hiérarchie** : Encadre la vie de tes threads pour éviter les tâches orphelines qui tournent dans le vide."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi est-il déconseillé d'utiliser un pool (comme un ThreadPoolExecutor) pour des threads virtuels ?",
+                  "options": [
+                    "Parce qu'ils sont tellement légers qu'ils sont conçus pour être jetables : un thread par tâche.",
+                    "Parce que la JVM génère une erreur système dès que l'on dépasse 10 threads virtuels dans un pool.",
+                    "Parce que le ramasse-miettes (Garbage Collector) ne sait pas nettoyer les pools."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Les threads virtuels ont un coût dérisoire en mémoire et en création. Les enfermer dans un pool réduit inutilement tes performances."
+                },
+                {
+                  "question": "Que se passe-t-il si un thread virtuel bloque sur un appel réseau dans un bloc synchronized ?",
+                  "options": [
+                    "La JVM le détache immédiatement pour que le porteur continue son travail.",
+                    "Il reste épinglé (pinned) au thread porteur de l'OS, paralysant ce dernier pendant l'attente.",
+                    "Le code lève une exception StopThreadException au moment de l'exécution."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "C'est le phénomène de pinning : synchronized empêche actuellement la JVM de détacher la pile du thread virtuel, monopolisant le thread système."
+                }
+              ],
+              "keyTakeaways": [
+                "Ne pool jamais tes threads virtuels : adopte le principe d'un thread par tâche.",
+                "Méfie-toi de `synchronized` autour des appels bloquants (I/O) : préfère `ReentrantLock` pour éviter l'épinglage.",
+                "Les threads virtuels sont légers, mais pas gratuits en mémoire heap : ne lance pas des millions de calculs lourds sans modération.",
+                "La concurrence structurée permet d'éviter les threads orphelins en liant le cycle de vie des sous-tâches à leur parent."
+              ],
+              "mnemonic": "Pour Loom, retiens les 3 J : **J**etable (pas de pool), **J**uste verrouillé (`ReentrantLock` plutôt que `synchronized`), et **J**oignable (cycle de vie structuré)."
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Règles d'or des threads virtuels",
+            "summary": "Rappels clés : gestion du blocage, ThreadLocal, remplacement de pool d'exécution par un exécuteur par tâche.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à dompter Loom ? Huit cartes flash pour graver les bons réflexes dans tes neurones !",
+              "cards": [
+                {
+                  "front": "Faut-il mutualiser les threads virtuels dans un pool ?",
+                  "back": "Non, **jamais** ! Ils sont jetables et ultralégers. On applique la règle d'or : **un thread virtuel par tâche**, qu'on laisse s'éteindre une fois le travail terminé.",
+                  "emoji": "🚫"
+                },
+                {
+                  "front": "Comment exécuter des tâches en masse avec Loom ?",
+                  "back": "Avec `Executors.newVirtualThreadPerTaskExecutor()`. Cet exécuteur crée un thread virtuel neuf par tâche et s'intègre naturellement dans un bloc `try-with-resources`.",
+                  "emoji": "⚙️"
+                },
+                {
+                  "front": "Que se passe-t-il lors d'une attente I/O (réseau, disque) ?",
+                  "back": "La JVM **démontte** le thread virtuel de son thread porteur. Sa mémoire d'exécution attend sur le tas (*heap*), libérant instantanément le porteur pour d'autres tâches.",
+                  "emoji": "⏸️"
+                },
+                {
+                  "front": "Les threads virtuels accélèrent-ils les calculs lourds (CPU-bound) ?",
+                  "back": "Non. Ils évitent de gaspiller des ressources pendant les attentes I/O. Pour du calcul pur et intensif, la limite reste le nombre de cœurs de ton processeur.",
+                  "emoji": "🧮"
+                },
+                {
+                  "front": "Qu'est-ce que l'épinglage (*pinning*) ?",
+                  "back": "C'est lorsqu'un thread virtuel ne peut pas se détacher lors d'un blocage. Il reste **cloué** à son thread porteur, monopolisant un vrai thread de l'OS.",
+                  "emoji": "📌"
+                },
+                {
+                  "front": "Comment corriger un épinglage causé par `synchronized` ?",
+                  "back": "Remplace `synchronized` par un `ReentrantLock`. Contrairement au mot-clé historique, cette classe coopère avec la JVM et libère le thread porteur pendant l'attente.",
+                  "emoji": "🔓"
+                },
+                {
+                  "front": "Quel est le piège de `ThreadLocal` avec Loom ?",
+                  "back": "Si un `ThreadLocal` retient un objet volumineux, le dupliquer sur des millions de threads virtuels fait exploser la mémoire tas (*heap*). Reste sobre ou passe tes contextes en paramètres.",
+                  "emoji": "⚠️"
+                },
+                {
+                  "front": "Pourquoi adopter la Concurrence Structurée ?",
+                  "back": "Elle lie le destin des sous-tâches à leur tâche parente dans un même bloc. Si une branche échoue, les autres s'annulent automatiquement sans laisser de threads orphelins.",
+                  "emoji": "🌳"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Validation : architecture multithread avec Java 21",
+            "summary": "Contrôle des connaissances sur les mécanismes d'ordonnancement, le coût mémoire et les règles d'usage des threads virtuels.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt à vérifier si les rouages des threads virtuels n'ont plus de secret pour toi ? Faisons le point ensemble !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "truefalse",
+                  "question": "Contrairement aux threads de plateforme, un thread virtuel est géré directement par la JVM et ne réserve pas 1 Mo de mémoire à sa création.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "Un thread virtuel est un simple objet stocké dans la mémoire de la JVM (le tas) pesant quelques centaines d'octets seulement."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "C'est bien la JVM qui gère les threads virtuels, sans solliciter l'OS pour allouer une pile mémoire fixe d'un mégaoctet."
+                    }
+                  ],
+                  "explanation": "C'est parfaitement exact ! Les threads de plateforme traditionnels mobilisent directement l'OS et consomment environ 1 Mo chacun. Les threads virtuels, eux, sont de simples objets gérés en interne par la JVM, ce qui permet d'en créer des millions.",
+                  "hint": "Pense à la différence entre un objet Java ordinaire et une ressource lourde réservée auprès du système d'exploitation.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Que fait la machine virtuelle lorsqu'un thread virtuel attend la réponse d'une base de données ou d'une requête HTTP ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Elle détruit le thread virtuel et en recrée un autre à l'arrivée du résultat.",
+                      "correct": false,
+                      "rationale": "Le thread virtuel n'est pas détruit : sa mémoire et son état sont mis de côté dans le tas (*heap*) en attendant son réveil."
+                    },
+                    {
+                      "text": "Elle transforme à la volée le thread virtuel en thread de plateforme pour terminer l'attente.",
+                      "correct": false,
+                      "rationale": "Un thread virtuel ne change pas de nature en cours d'exécution, il est simplement détaché."
+                    },
+                    {
+                      "text": "Elle met en sommeil le thread porteur de l'OS jusqu'à la réception des données.",
+                      "correct": false,
+                      "rationale": "Endormir le thread porteur bloquerait le processeur, ce qui annulerait tout le bénéfice des threads virtuels."
+                    },
+                    {
+                      "text": "Elle démonte le thread virtuel de son thread porteur pour libérer immédiatement ce dernier.",
+                      "correct": true,
+                      "rationale": "C'est le mécanisme clé du démontage (*unmount*) : le thread porteur de l'OS est aussitôt réutilisable pour une autre tâche."
+                    }
+                  ],
+                  "explanation": "Dès qu'une opération se met en pause (I/O réseau ou disque), la JVM procède au **démontage**. Elle range la pile d'exécution du thread virtuel dans le tas (*heap*) et rend instantanément le thread porteur disponible pour quelqu'un d'autre.",
+                  "hint": "Rappelle-toi l'image du spectateur qui quitte son fauteuil pour attendre sa commande debout sans monopoliser la place.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Quelle est l'approche recommandée pour orchestrer l'exécution de milliers de requêtes indépendantes avec Java 21 ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Employer `Executors.newVirtualThreadPerTaskExecutor()` et dédier un nouveau thread à chaque requête.",
+                      "correct": true,
+                      "rationale": "Les threads virtuels sont si légers qu'on applique le principe d'un thread par tâche sans jamais chercher à les recycler."
+                    },
+                    {
+                      "text": "Créer manuellement une collection de 50 threads virtuels persistants qui bouclent sur une file de travail.",
+                      "correct": false,
+                      "rationale": "Les threads virtuels ne sont pas conçus pour être des ouvriers permanents, mais des exécutants éphémères créés à la volée."
+                    },
+                    {
+                      "text": "Mettre en place un pool fixe avec `Executors.newFixedThreadPool(200)` pour réutiliser les threads virtuels.",
+                      "correct": false,
+                      "rationale": "Mutualiser des threads virtuels dans un pool bride inutilement le débit sans apporter d'économie de mémoire."
+                    },
+                    {
+                      "text": "Dériver chaque tâche dans `ForkJoinPool.commonPool()` pour forcer l'usage de tous les cœurs processeur.",
+                      "correct": false,
+                      "rationale": "Le ForkJoinPool commun est pensé pour les calculs intensifs en mémoire, pas pour orchestrer des milliers de requêtes I/O."
+                    }
+                  ],
+                  "explanation": "Avec Java 21, on abandonne le réflexe du pool de threads ! On utilise `newVirtualThreadPerTaskExecutor()`, qui démarre un thread virtuel tout neuf pour chaque tâche et le laisse s'éteindre naturellement dès qu'elle est achevée.",
+                  "hint": "Rappelle-toi la règle d'or : les threads virtuels sont jetables comme des mouchoirs en papier, inutile de les ranger dans un pool.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Quel dysfonctionnement ce bloc de code risque-t-il d'engendrer sous forte charge avec des threads virtuels ?",
+                  "code": "synchronized (monVerrou) {\n    // Appel réseau bloquant vers un service distant\n    var reponse = clientHttp.envoyer(requete);\n    traiter(reponse);\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Une fuite de mémoire critique causée par l'impossibilité de collecter l'objet `monVerrou`.",
+                      "correct": false,
+                      "rationale": "Le ramasse-miettes continue de fonctionner normalement : le souci concerne l'immobilisation des threads porteurs de l'OS."
+                    },
+                    {
+                      "text": "Une erreur de compilation, car le mot-clé `synchronized` est rendu obsolète et interdit avec Loom.",
+                      "correct": false,
+                      "rationale": "`synchronized` est toujours valide en Java 21, mais son utilisation autour d'opérations bloquantes est un piège de performance."
+                    },
+                    {
+                      "text": "Une conversion silencieuse et irréversible du thread virtuel en thread de plateforme classique.",
+                      "correct": false,
+                      "rationale": "Le thread virtuel reste virtuel, mais le thread porteur associé reste cloué et ne peut plus aider les autres tâches."
+                    },
+                    {
+                      "text": "Un épinglage (*pinning*) qui empêche la JVM de libérer le thread porteur pendant l'appel réseau.",
+                      "correct": true,
+                      "rationale": "Dans un bloc `synchronized`, la JVM ne peut pas détacher le thread virtuel de son thread porteur lors d'une attente I/O."
+                    }
+                  ],
+                  "explanation": "C'est le fameux piège de **l'épinglage** (*pinning*) ! Si une opération lente a lieu dans un bloc `synchronized`, la JVM est incapable de détacher le thread virtuel. Pour corriger cela, on remplace `synchronized` par un `ReentrantLock`.",
+                  "hint": "Pense à ce qui arrive à l'ouvrier (le carrier thread) lorsqu'un mot-clé historique empêche le démontage pendant une attente.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Quelles affirmations traduisent les bonnes pratiques des threads virtuels en Java 21 ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Allouer un thread virtuel unique par tâche sans chercher à les réutiliser dans un pool.",
+                      "correct": true,
+                      "rationale": "C'est le principe fondamental de Loom : les threads sont très peu coûteux et pensés pour un usage unique."
+                    },
+                    {
+                      "text": "Remplacer tous les threads par des threads virtuels afin de tripler la vitesse des calculs mathématiques purs.",
+                      "correct": false,
+                      "rationale": "Pour des calculs sans aucune pause I/O, les threads virtuels n'apportent aucun gain par rapport aux threads classiques."
+                    },
+                    {
+                      "text": "Limiter strictement une application à un maximum de 200 threads virtuels pour préserver la mémoire vive.",
+                      "correct": false,
+                      "rationale": "Les threads virtuels ne pèsent que quelques centaines d'octets : une application peut en exécuter des centaines de milliers sans peine."
+                    },
+                    {
+                      "text": "Remplacer `synchronized` par `ReentrantLock` lorsque la zone critique entoure des opérations bloquantes.",
+                      "correct": true,
+                      "rationale": "`ReentrantLock` sait coopérer avec Loom et n'épingle pas le thread porteur pendant les attentes."
+                    }
+                  ],
+                  "explanation": "Deux piliers à retenir : adopter le modèle **un thread par tâche** (sans pool) et privilégier `ReentrantLock` autour des attentes I/O pour éviter l'épinglage. En revanche, les calculs purement processeur ne vont pas plus vite avec Loom et on ne limite pas leur nombre à 200.",
+                  "hint": "Deux propositions décrivent des réflexes modernes recommandés, tandis que les deux autres reposent sur de faux plafonds ou de fausses promesses.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Si tu lances un traitement de chiffrement intensif qui sollicite le processeur à 100 % sans aucune attente d'entrée/sortie, quel est l'effet des threads virtuels ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Un gain d'exécution spectaculaire, car la JVM démultiplie la fréquence de calcul de chaque cœur physique.",
+                      "correct": false,
+                      "rationale": "La JVM ne peut pas inventer de puissance processeur : si les cœurs sont saturés de calcul, Loom n'accélère rien."
+                    },
+                    {
+                      "text": "L'interruption immédiate du thread par une exception `IllegalThreadStateException` pour abus de calcul.",
+                      "correct": false,
+                      "rationale": "La JVM autorise tout à fait le calcul lourd dans un thread virtuel, il tournera simplement sans se démonter."
+                    },
+                    {
+                      "text": "Un blocage complet de la machine virtuelle qui refuse d'allouer du temps processeur aux calculs continus.",
+                      "correct": false,
+                      "rationale": "L'application continue de fonctionner normalement, le thread virtuel utilise son thread porteur comme un thread ordinaire."
+                    },
+                    {
+                      "text": "Aucun gain notable : sans attente bloquante, le thread virtuel ne se démonte jamais de son porteur.",
+                      "correct": true,
+                      "rationale": "Le démontage n'intervient que lors des attentes I/O. En calcul pur, la cadence reste strictement limitée par les cœurs physiques du processeur."
+                    }
+                  ],
+                  "explanation": "Les threads virtuels excellent dans les scénarios où l'on passe son temps à **attendre** des données externes. Sur du calcul pur sans pause I/O, le thread virtuel reste continuellement monté sur son porteur : le plafond reste le nombre de cœurs physiques de ta machine.",
+                  "hint": "Demande-toi ce qui provoque le démontage d'un thread virtuel : que se passe-t-il s'il n'a jamais besoin d'attendre ?",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Nouveautés de l'API standard et maîtrise globale",
+        "description": "Faites le tour des améliorations pratiques de la bibliothèque standard et consolidez l'ensemble de vos acquis.",
+        "emoji": "🎯",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Sequenced Collections et commodités du JDK 21",
+            "summary": "L'interface SequencedCollection, SequencedSet, SequencedMap : accès ordonné au premier et dernier élément, vue inversée sans copie, et évolutions pratiques de l'API standard.",
+            "gameKind": null,
+            "content": {
+              "intro": "Pendant plus de vingt-cinq ans, récupérer le dernier élément d'une collection en Java relevait du jeu de devinettes : chaque structure avait sa propre méthode bizarre. Java 21 a enfin remis de l'ordre dans tout cela avec une idée lumineuse : les Sequenced Collections.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🧩",
+                  "title": "Le grand désordre historique",
+                  "markdown": "Rappelle-toi comment tu faisais pour attraper le dernier élément d'une liste :\n```java\nlist.get(list.size() - 1);\n```\nC'était verbeux, mais faisable. Maintenant, comment faisais-tu sur un ensemble ordonné (`LinkedHashSet`) ? Impossible sans créer un itérateur ou convertir tout l'ensemble en liste !\n\nEt sur un `SortedSet` ? C'était `set.last()`. Sur un `Deque` ? C'était `deque.getLast()`.\n\nChaque collection avait sa propre façon de dire la même chose : **« donne-moi le premier ou le dernier élément »**. Ce manque d'uniformité a duré des décennies. Avec Java 21, cette époque est définitivement révolue."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📐",
+                  "title": "Une famille enfin unifiée",
+                  "markdown": "Java 21 introduit une nouvelle hiérarchie d'interfaces au cœur même du framework de collections :\n\n* **`SequencedCollection`** : représente toute collection qui a un ordre de rencontre bien défini (un début et une fin).\n* **`SequencedSet`** : un ensemble sans doublons, mais qui retient l'ordre (comme `LinkedHashSet`).\n* **`SequencedMap`** : une table d'association dont les clés et entrées sont ordonnées (comme `LinkedHashMap`).\n\nToutes ces structures partagent désormais les mêmes méthodes limpides :\n* `getFirst()` et `getLast()`\n* `addFirst(e)` et `addLast(e)`\n* `removeFirst()` et `removeLast()`"
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📚",
+                  "title": "La pile de livres retournée d'un geste",
+                  "markdown": "Imagine une pile de livres posée sur ton bureau. Tu peux facilement prendre le livre du dessus ou celui du dessous.\n\nQue se passe-t-il si tu veux parcourir la pile dans l'autre sens ? Tu n'as pas besoin de photocopier chaque page ni de fabriquer une seconde pile dans une autre pièce : il te suffit de regarder la pile à l'envers.\n\nC'est exactement ce que propose la méthode **`reversed()`**. Elle te renvoie une **vue inversée** de ta collection d'origine. C'est instantané : aucune donnée n'est copiée en mémoire. Si tu modifies la vue inversée, la collection de départ est modifiée aussi !"
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💻",
+                  "title": "En pratique : simple, lisible et symétrique",
+                  "markdown": "Regarde à quel point le code devient naturel sur une simple liste ou un ensemble :\n\n```java\nvar prenoms = new ArrayList<>(List.of(\"Alice\", \"Bob\", \"Charlie\"));\n\n// Accès direct et symétrique\nString premier = prenoms.getFirst(); // \"Alice\"\nString dernier = prenoms.getLast();   // \"Charlie\"\n\nprenoms.addFirst(\"Zoé\");\n// La liste contient maintenant : [Zoé, Alice, Bob, Charlie]\n\n// Parcourir à l'envers sans copier la liste\nfor (String nom : prenoms.reversed()) {\n    System.out.println(nom); // Charlie, Bob, Alice, Zoé\n}\n```\n\nCe même code fonctionne à l'identique sur un `LinkedHashSet` !"
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Attention aux collections vides et immuables",
+                  "markdown": "Deux petits pièges à garder en tête :\n\n1. **La collection vide** : appeler `getFirst()` ou `getLast()` sur une collection vide lève une exception `NoSuchElementException`. Pense à vérifier `!col.isEmpty()` avant.\n2. **Les listes non modifiables** : si tu fais `List.of(\"a\", \"b\").addFirst(\"z\")`, tu auras une `UnsupportedOperationException`. La méthode existe sur l'interface, mais la collection sous-jacente reste figée.\n\n`reversed()` fonctionne en revanche très bien sur les collections immuables, puisqu'elle se contente de créer une nouvelle vue de lecture."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Le réflexe moderne",
+                  "markdown": "Désormais, oublie les calculs d'index compliqués comme `size() - 1` ou les conversions inutiles en flux juste pour attraper une extrémité.\n\n* Besoin du premier ou du dernier ? **`getFirst()`** / **`getLast()`**.\n* Besoin d'insérer ou retirer aux bords ? **`addFirst()`**, **`removeLast()`**, etc.\n* Besoin de lire en sens inverse ? **`reversed()`**.\n\nC'est plus lisible, moins propice aux bugs d'indices « off-by-one », et valable partout dans l'écosystème Java."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Que produit l'appel à la méthode `reversed()` sur une liste ?",
+                  "options": [
+                    "Une copie complète de la liste avec les éléments dupliqués en sens inverse.",
+                    "Une vue en temps réel de la collection parcourue en sens inverse, sans copie mémoire.",
+                    "Une modification irréversible de la liste d'origine qui est retournée sur place."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "`reversed()` ne duplique rien en mémoire. Elle renvoie simplement une vue inverse : toute modification effectuée sur la vue se répercute sur la collection d'origine."
+                },
+                {
+                  "question": "Que se passe-t-il si l'on appelle `getLast()` sur une liste vide ?",
+                  "options": [
+                    "La méthode renvoie `null`.",
+                    "Elle renvoie un `Optional.empty()`.",
+                    "Elle lève une exception `NoSuchElementException`."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "Tout comme `iterator().next()`, appeler `getFirst()` ou `getLast()` sur une collection vide lève immédiatement une `NoSuchElementException`."
+                }
+              ],
+              "keyTakeaways": [
+                "Les interfaces `SequencedCollection`, `SequencedSet` et `SequencedMap` unifient enfin l'accès aux deux bouts des collections ordonnées.",
+                "`getFirst()` et `getLast()` remplacent avantageusement les anciens idiomes verbeux comme `get(size() - 1)`.",
+                "`reversed()` offre une vue inversée immédiate à coût mémoire nul (aucune copie).",
+                "Ces méthodes s'appliquent de façon cohérente aux `List`, `Deque`, `LinkedHashSet` et `SortedSet`."
+              ],
+              "mnemonic": "Pense aux extrémités d'un wagon : « First, Last, Reversed » — le quai de tête, le quai de queue, et le train qui repart dans l'autre sens sans changer de wagons."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Classer les fonctionnalités par version",
+            "summary": "Trier les idiomes de programmation entre l'ancien monde (Java 8/11) et le nouveau monde (Java 17/21).",
+            "gameKind": "categorize",
+            "content": {
+              "intro": "Testons tes nouveaux réflexes : sauras-tu distinguer les habitudes d'hier des idiomes modernes de Java ?",
+              "game": {
+                "kind": "categorize",
+                "prompt": "Classe chaque pratique selon son époque dans l'écosystème Java.",
+                "categories": [
+                  {
+                    "id": "old",
+                    "label": "Java 8 à 11",
+                    "emoji": "🕰️"
+                  },
+                  {
+                    "id": "modern",
+                    "label": "Java 17 et 21",
+                    "emoji": "🚀"
+                  }
+                ],
+                "items": [
+                  {
+                    "text": "list.get(list.size() - 1) pour lire le dernier élément",
+                    "categoryId": "old",
+                    "explanation": "C'était l'astuce obligatoire avant que Java 21 n'introduise la méthode directe getLast()."
+                  },
+                  {
+                    "text": "list.getLast() et parcours à l'envers avec reversed()",
+                    "categoryId": "modern",
+                    "explanation": "L'interface SequencedCollection de Java 21 unifie enfin l'accès propre aux extrémités."
+                  },
+                  {
+                    "text": "Cast manuel avec (String) obj après un test instanceof",
+                    "categoryId": "old",
+                    "explanation": "Avant le pattern matching de Java 16 et 17, il fallait convertir la variable à la main."
+                  },
+                  {
+                    "text": "Filtrage direct et déstructuration avec case Point(var x, var y)",
+                    "categoryId": "modern",
+                    "explanation": "Le switch moderne et le pattern matching de Java 21 extraient les champs en une seule étape."
+                  },
+                  {
+                    "text": "Classe de données manuelle avec constructeur, getters et méthode equals",
+                    "categoryId": "old",
+                    "explanation": "On devait écrire tout ce code répétitif avant l'arrivée des records officiels dans Java 16."
+                  },
+                  {
+                    "text": "Modèle de données immuable déclaré avec record Client(String nom)",
+                    "categoryId": "modern",
+                    "explanation": "Les records permettent de modéliser des données pures en une seule ligne depuis Java 16 et 17."
+                  },
+                  {
+                    "text": "Limitation stricte des requêtes via Executors.newFixedThreadPool",
+                    "categoryId": "old",
+                    "explanation": "On devait économiser les threads du système avant l'arrivée des threads virtuels."
+                  },
+                  {
+                    "text": "Création de threads légers avec Executors.newVirtualThreadPerTaskExecutor",
+                    "categoryId": "modern",
+                    "explanation": "Java 21 et le projet Loom permettent d'allouer un thread virtuel par tâche sans bloquer la machine."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "L'essentiel de l'API moderne sous la main",
+            "summary": "Points de repère sur getFirst(), getLast(), reversed() et les méthodes utilitaires récentes.",
+            "gameKind": null,
+            "content": {
+              "intro": "Prêt pour un tour de piste express ? Voici 8 repères pour graver l'API moderne dans tes réflexes !",
+              "cards": [
+                {
+                  "front": "Qu'est-ce qu'une `SequencedCollection` en Java 21 ?",
+                  "back": "C'est l'interface unifiée pour toute collection ayant un ordre défini (un premier et un dernier élément), comme `List`, `Deque` ou `LinkedHashSet`.",
+                  "emoji": "🗂️"
+                },
+                {
+                  "front": "Comment récupérer le dernier élément sans faire de calcul d'index ?",
+                  "back": "Utilise directement `getLast()`. Fini l'ancien idiome verbeux `list.get(list.size() - 1)` et les erreurs de calcul d'indice !",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "Que renvoie la méthode `reversed()` ?",
+                  "back": "Elle fournit une **vue inversée** instantanée sans copier les données en mémoire. Si tu modifies la vue, la collection d'origine change aussi.",
+                  "emoji": "🔄"
+                },
+                {
+                  "front": "Que se passe-t-il si tu appelles `getFirst()` sur une collection vide ?",
+                  "back": "Java lève une `NoSuchElementException`. Pense toujours à vérifier que la collection n'est pas vide avec `!col.isEmpty()` avant l'appel.",
+                  "emoji": "⚠️"
+                },
+                {
+                  "front": "Quelles méthodes permettent d'insérer aux extrémités d'une collection ordonnée ?",
+                  "back": "`addFirst(e)` pour placer l'élément au tout début, et `addLast(e)` pour l'ajouter à la toute fin.",
+                  "emoji": "➕"
+                },
+                {
+                  "front": "Qu'apporte `SequencedSet` par rapport à un `Set` standard ?",
+                  "back": "Il garantit l'unicité des éléments tout en conservant un ordre de rencontre prévisible, rendant `getFirst()`, `getLast()` et `reversed()` accessibles.",
+                  "emoji": "🧩"
+                },
+                {
+                  "front": "Que provoque `List.of(\"a\", \"b\").addFirst(\"z\")` ?",
+                  "back": "Une `UnsupportedOperationException`. La méthode existe sur l'interface, mais la collection sous-jacente générée par `List.of` reste strictement immuable.",
+                  "emoji": "🔒"
+                },
+                {
+                  "front": "Comment accéder aux deux bouts d'une `SequencedMap` ?",
+                  "back": "Avec `firstEntry()` et `lastEntry()`. Elle propose aussi une vue inversée complète avec la méthode `reversed()`.",
+                  "emoji": "🗺️"
+                }
+              ]
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Adopter une posture d'artisan autonome",
+            "summary": "Méthode de lecture directe des JEP (Java Enhancement Proposals), navigation efficace dans la Javadoc moderne et stratégies pour concevoir son architecture sans déléguer aveuglément son raisonnement.",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand un outil te propose une solution toute faite en deux secondes, il est facile de relâcher son attention. Pourtant, la vraie force d'un artisan, c'est de garder la main sur son code et de savoir remonter seul à la source de vérité.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🧭",
+                  "title": "Sortir du pilote automatique",
+                  "markdown": "Générer du code avec une IA est grisant, mais cela cache un piège : les modèles s'appuient sur des millions de lignes écrites avant Java 17. Ils te proposeront spontanément de vieux idiomes Java 8 verbeux, des boucles maladroites ou des classes compliquées là où un simple **record** ou une **expression switch** ferait des merveilles.\n\nÊtre un développeur autonome aujourd'hui ne consiste pas à refuser les outils modernes, mais à **reprendre le volant**. Quand tu comprends intimement la direction prise par Java, tu ne subis plus le code qu'on te propose : tu le juges, tu l'épures et tu l'améliores."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📐",
+                  "title": "Le plan de l'architecte plutôt que la rumeur",
+                  "markdown": "Imagine que tu rénoves une bâtisse ancienne. Tu as deux options pour savoir si un mur peut être abattu :\n\n* Demander l'avis aux passants dans la rue, qui te répondront selon leurs vagues souvenirs ou leurs habitudes d'il y a vingt ans.\n* Ouvrir le plan officiel d'origine certifié par l'architecte du bâtiment.\n\nEn Java, le plan d'origine a un nom : les **JEP** (*JDK Enhancement Proposals*). Plutôt que de chercher des tutoriels réécrits dix fois ou d'accepter une réponse floue, ouvrir la JEP d'une fonctionnalité te donne instantanément l'explication la plus pure et la plus fiable qui soit."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📑",
+                  "title": "Déchiffrer une JEP sans être intimidé",
+                  "markdown": "Une JEP ressemble à un document académique austère, mais sa structure est en réalité limpide et va droit au but. Quand une nouvelle notion apparaît (comme les threads virtuels ou les collections séquencées), concentre-toi sur trois rubriques clés :\n\n* **Summary & Motivation** : Deux ou trois paragraphes qui t'expliquent le problème concret du quotidien que l'équipe Java a voulu éliminer.\n* **Non-Goals** : La section la plus précieuse ! Elle t'indique précisément ce que la fonctionnalité **ne cherche pas à faire**. Cela t'évite d'appliquer un concept au mauvais endroit.\n* **Description** : Des exemples de code simples et sans fioritures, écrits directement par les concepteurs du langage."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🔍",
+                  "title": "Faire de la Javadoc ton réflexe n°1",
+                  "markdown": "La documentation officielle de l'API standard Java est souvent sous-estimée, alors qu'elle a été entièrement modernisée :\n\n* **La barre de recherche instantanée** : Tape `/` sur ton clavier pour chercher directement une méthode ou un type.\n* **Le repère `@since`** : Il te confirme immédiatement à partir de quelle version une méthode existe (par exemple `@since 21` pour `SequencedCollection`).\n* **L'arborescence des types** : Voir en un clin d'œil que `SequencedCollection` se glisse entre `Collection` et `List` te donne tout de suite son contrat sans lire 10 pages d'explications.\n\nPrends l'habitude de vérifier la signature réelle d'une méthode dans la Javadoc dès qu'une IA ou un collègue t'affirme qu'elle fonctionne d'une certaine façon."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège : demander à l'IA de penser à ta place",
+                  "markdown": "Le piège classique consiste à demander à un outil : *« Écris-moi l'architecture de cette fonctionnalité »*. Tu obtiendras souvent un millefeuille de classes abstraites, d'interfaces superflues et de patterns dépassés.\n\nInverse la dynamique pour rester le maître d'œuvre :\n\n1. **Pose d'abord ton modèle** : choisis tes types (un `sealed interface` et deux `record`, par exemple).\n2. **Écris la logique centrale** avec tes propres mains.\n3. **Utilise l'outil comme miroir critique** : demande-lui *« Quels cas limites mon switch ne couvre-t-il pas ? »* ou *« Cette approche risque-t-elle de bloquer un thread porteur ? »*.\n\nTu es l'architecte qui décide ; l'outil n'est qu'un relecteur attentif."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "✨",
+                  "title": "La posture de l'artisan Java 21",
+                  "markdown": "Pour concevoir du code solide et élégant en toute indépendance, retiens ces trois habitudes simples :\n\n* **Consulte la source** : face à une nouveauté, lis la motivation et les *Non-Goals* de sa JEP officielle.\n* **Vérifie avec la Javadoc** : un coup d'œil aux signatures et aux hiérarchies d'interfaces évite des heures de débogage sur des suppositions.\n* **Pense avant de générer** : modélise ton domaine avec des données claires et immuables avant d'écrire la moindre ligne de plomberie."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Dans une JEP (Java Enhancement Proposal), quelle section permet d'éviter les contresens sur l'usage d'une nouveauté ?",
+                  "options": [
+                    "La section « Non-Goals », qui explicite ce que la fonctionnalité ne vise pas à résoudre.",
+                    "La section « Review », qui contient les notes d'évaluation des utilisateurs.",
+                    "La section « Legacy », qui liste les bibliothèques tierces obsolètes."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "La section « Non-Goals » est essentielle : elle pose des limites claires et t'évite d'employer un outil pour un usage pour lequel il n'a jamais été conçu."
+                },
+                {
+                  "question": "Quelle est la démarche la plus efficace pour garder la maîtrise de son code face aux assistants de génération ?",
+                  "options": [
+                    "Déléguer la modélisation complète du domaine à l'assistant puis corriger les erreurs de compilation.",
+                    "Concevoir soi-même son modèle de données (records, scellement) et utiliser l'outil pour tester des cas limites ou relire.",
+                    "Copier systématiquement le premier résultat proposé sans vérifier sa date de validité dans la Javadoc."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "En concevant d'abord ton architecture et ton modèle mental, tu restes le décisionnaire. L'assistant devient alors un formidable relecteur plutôt qu'un générateur d'inconnues."
+                }
+              ],
+              "keyTakeaways": [
+                "Les JEP expliquent l'intention, le contexte et surtout les limites (Non-Goals) de chaque nouveauté Java.",
+                "La Javadoc moderne est le moyen le plus rapide et sûr de vérifier les contrats réels d'une API.",
+                "L'artisan conçoit son modèle mental par lui-même et utilise l'IA comme un relecteur critique, jamais comme le pilote."
+              ],
+              "mnemonic": "Pour rester aux commandes : JEP pour l'intention, Doc pour la précision, Réflexion avant génération !"
+            }
+          },
+          {
+            "type": "boss",
+            "title": "Défi final : Architecte Java 21 autonome",
+            "summary": "Examen complet de synthèse couvrant la modélisation de domaine scellée, le pattern matching, le dimensionnement de threads virtuels et les choix d'API modernes.",
+            "gameKind": null,
+            "content": {
+              "intro": "Face à toi se dresse le Sphinx du Legacy, gardien des architectures poussiéreuses ! Pour prouver que tu maîtrises Java 21 sur le bout des doigts et reprendre les rênes de ton code sans béquille, tu vas devoir déjouer ses dix énigmes ultimes.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Comment récupère-t-on la valeur d'un composant nommé `email` déclaré dans un record `User(String name, String email)` ?",
+                  "code": "public record User(String name, String email) {}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "user.getEmailValue()",
+                      "correct": false,
+                      "rationale": "Cette méthode n'existe pas dans le contrat standard généré par un record."
+                    },
+                    {
+                      "text": "user.email",
+                      "correct": false,
+                      "rationale": "Les champs d'un record restent privés par défaut pour préserver l'encapsulation de l'objet."
+                    },
+                    {
+                      "text": "user.email()",
+                      "correct": true,
+                      "rationale": "Les records génèrent des accesseurs épurés qui portent exactement le même nom que le champ, sans le préfixe 'get'."
+                    },
+                    {
+                      "text": "user.getEmail()",
+                      "correct": false,
+                      "rationale": "Le préfixe 'get' appartenait à l'ancienne convention des JavaBeans ; les records l'ont abandonné pour faire plus direct."
+                    }
+                  ],
+                  "explanation": "Les records tournent la page du cérémonial des JavaBeans. Leurs accesseurs ne s'encombrent plus de préfixes verbeux comme `get` : ils portent simplement le nom de la donnée, suivi de parenthèses.",
+                  "hint": "Pense à la convention épurée introduite avec les records, qui supprime les conventions bavardes du passé.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Dans une expression `switch` moderne utilisant des flèches `->`, chaque branche exécutée sans clause de saut provoque une chute vers le cas suivant (fall-through).",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "C'était le comportement piégeux de l'ancien switch avec deux-points ':', mais pas de la flèche '->'."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "La flèche '->' isole complètement chaque cas : seul le bloc correspondant s'exécute, sans jamais déborder sur le suivant."
+                    }
+                  ],
+                  "explanation": "C'est l'un des plus grands soulagements apportés par la flèche `->` ! Elle garantit qu'aucun cas ne déborde par accident sur le suivant, rendant le mot-clé `break` totalement inutile.",
+                  "hint": "Rappelle-toi pourquoi on oubliait si souvent d'écrire `break` dans les anciens switchs.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Quelle méthode issue de l'interface `SequencedCollection` permet d'obtenir une vue inversée d'une liste sans dupliquer ses éléments en mémoire ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "invert()",
+                      "correct": false,
+                      "rationale": "Cette méthode n'existe pas dans l'API standard des collections Java."
+                    },
+                    {
+                      "text": "reversed()",
+                      "correct": true,
+                      "rationale": "Cette méthode renvoie immédiatement une vue inversée en temps constant, sans faire de copie des données."
+                    },
+                    {
+                      "text": "toReversedList()",
+                      "correct": false,
+                      "rationale": "Ce nom suggère la création d'une nouvelle copie, ce qui va à l'encontre de la vue légère offerte par Java 21."
+                    },
+                    {
+                      "text": "reverse()",
+                      "correct": false,
+                      "rationale": "`reverse()` modifiait la collection sur place via la classe utilitaire `Collections`, ce qui n'est pas une vue."
+                    }
+                  ],
+                  "explanation": "Grâce à `reversed()`, Java 21 te donne un miroir instantané de ta collection ordonnée. Comme c'est une simple vue et non une copie, cela ne consomme pas de mémoire supplémentaire et s'exécute immédiatement.",
+                  "hint": "Cherche un participe passé en anglais qui décrit l'état de la vue obtenue.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Tu crées une classe normale qui hérite directement d'une classe déclarée `sealed`. Quel mot-clé DOIT obligatoirement figurer dans sa déclaration ?",
+                  "code": "public sealed class Document permits Contrat, Facture {}\n\n// Comment déclarer la sous-classe Facture ?\npublic ______ class Facture extends Document {}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Obligatoirement final, pour empêcher tout héritage futur.",
+                      "correct": false,
+                      "rationale": "`final` est une option fréquente, mais on a aussi le droit d'ouvrir la classe (`non-sealed`) ou de la re-sceller (`sealed`)."
+                    },
+                    {
+                      "text": "L'un de ces trois modificateurs : final, sealed ou non-sealed.",
+                      "correct": true,
+                      "rationale": "Toute sous-classe directe d'une classe scellée doit expliciter l'avenir de son héritage en choisissant l'un de ces trois états."
+                    },
+                    {
+                      "text": "Aucun mot-clé particulier si la classe est dans le même package.",
+                      "correct": false,
+                      "rationale": "Le compilateur impose obligatoirement de clarifier la chaîne d'héritage avec un mot-clé dédié."
+                    },
+                    {
+                      "text": "Le mot-clé permits, suivi de ses propres enfants.",
+                      "correct": false,
+                      "rationale": "`permits` ne s'utilise que si la classe est elle-même déclarée avec `sealed`."
+                    }
+                  ],
+                  "explanation": "Les classes scellées imposent une règle très stricte : chaque héritier doit annoncer la couleur pour la suite de l'arbre généalogique. Il doit choisir entre se fermer totalement (`final`), rouvrir ses portes à tout le monde (`non-sealed`), ou prolonger le contrôle (`sealed`).",
+                  "hint": "L'héritier doit préciser s'il reste fermé, s'il se rouvre complètement ou s'il pose à son tour ses propres limites.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Que va afficher ce code lors de son exécution avec la valeur fournie ?",
+                  "code": "Object obj = \"Java 21\";\n\nString resultat = switch (obj) {\n    case String s when s.length() > 10 -> \"Long texte\";\n    case String s -> \"Texte court\";\n    default -> \"Autre chose\";\n};\n\nSystem.out.println(resultat);",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Long texte",
+                      "correct": false,
+                      "rationale": "La chaîne \"Java 21\" comporte 7 caractères (espaces compris), ce qui est strictement inférieur à 10."
+                    },
+                    {
+                      "text": "Une erreur de compilation, car deux branches utilisent le motif String s.",
+                      "correct": false,
+                      "rationale": "C'est parfaitement légal car la première branche est protégée par une condition `when` plus spécifique."
+                    },
+                    {
+                      "text": "Autre chose",
+                      "correct": false,
+                      "rationale": "La variable est bien une `String`, le second cas intercepte donc la valeur avant d'atteindre le `default`."
+                    },
+                    {
+                      "text": "Texte court",
+                      "correct": true,
+                      "rationale": "\"Java 21\" a une longueur de 7 caractères ; la clause `when` est donc fausse, et l'évaluation passe au motif `String s` suivant."
+                    }
+                  ],
+                  "explanation": "Le pattern matching évalue les branches dans l'ordre. Comme la chaîne \"Java 21\" fait 7 caractères, elle ne remplit pas la condition `when s.length() > 10`. Le flux bascule donc sur le motif plus général `case String s`, qui prend la main.",
+                  "hint": "Compte bien les caractères de la chaîne 'Java 21' et observe l'ordre d'évaluation des cas.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Comment s'appelle le mécanisme illustré ci-dessous, qui extrait les composants d'un record directement dans la condition ?",
+                  "code": "if (objet instanceof Point(int x, int y)) {\n    System.out.println(\"Coordonnées : \" + x + \", \" + y);\n}",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "Un cast réflexif",
+                      "correct": false,
+                      "rationale": "L'opération est effectuée au moment de la compilation de façon statique et sécurisée, sans recours à la réflexion."
+                    },
+                    {
+                      "text": "Une injection de dépendances compacte",
+                      "correct": false,
+                      "rationale": "L'injection de dépendances est un patron d'architecture logicielle, pas une syntaxe de déballage de données."
+                    },
+                    {
+                      "text": "Une assignation destructive",
+                      "correct": false,
+                      "rationale": "Ce terme n'existe pas en Java, et l'objet d'origine n'est absolument pas détruit ni modifié."
+                    },
+                    {
+                      "text": "Un motif de record (Record Pattern)",
+                      "correct": true,
+                      "rationale": "Il s'agit d'un motif de décomposition qui extrait et lie les champs internes du record dans des variables locales."
+                    }
+                  ],
+                  "explanation": "Les motifs de records vont un cran plus loin que le simple test de type : ils déballent les données internes en un clin d'œil. Plus besoin de stocker l'objet dans une variable intermédiaire pour appeler manuellement chaque accesseur !",
+                  "hint": "C'est un motif qui correspond à la structure même de l'enregistrement de données.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q7",
+                  "kind": "multiple",
+                  "question": "Quelles affirmations décrivent de bonnes pratiques d'architecture avec les Threads Virtuels ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Adopter le modèle d'un thread virtuel par tâche plutôt que de recycler des threads dans un pool.",
+                      "correct": true,
+                      "rationale": "Les threads virtuels sont jetables et ultra-légers : les regrouper dans un pool est un anti-pattern."
+                    },
+                    {
+                      "text": "Remplacer les blocs synchronized par ReentrantLock autour des opérations d'E/S bloquantes.",
+                      "correct": true,
+                      "rationale": "`synchronized` peut épingler le thread virtuel à son thread porteur de l'OS lors d'un blocage, ce qu'évite `ReentrantLock`."
+                    },
+                    {
+                      "text": "Utiliser les threads virtuels en priorité pour accélérer des calculs mathématiques purs sans aucune attente.",
+                      "correct": false,
+                      "rationale": "Les threads virtuels n'apportent aucun gain sur les tâches purement CPU, ils excellent quand il y a de l'attente (entrées/sorties)."
+                    },
+                    {
+                      "text": "Créer un pool fixe de 16 threads virtuels pour limiter la consommation CPU.",
+                      "correct": false,
+                      "rationale": "On ne pool jamais les threads virtuels ; pour limiter les accès concurrents à une ressource, on utilise un sémaphore."
+                    }
+                  ],
+                  "explanation": "Les threads virtuels bousculent nos vieux réflexes : fini les pools de threads, on en crée un par tâche sans hésiter ! Et pour éviter d'immobiliser le thread porteur pendant une lecture réseau ou disque, on remplace `synchronized` par `ReentrantLock`.",
+                  "hint": "Pense à leur coût de création dérisoire et au piège de l'épinglage (pinning).",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q8",
+                  "kind": "truefalse",
+                  "question": "Lancer 500 000 threads virtuels pour gérer autant de requêtes réseau simultanées en attente est une approche tout à fait viable en Java 21.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "Puisqu'ils pèsent quelques octets et dorment hors du système d'exploitation lors des attentes, la JVM en encaisse des centaines de milliers sans faiblir."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "Contrairement aux threads de l'OS limités à quelques milliers, les threads virtuels sont conçus exactement pour cette échelle."
+                    }
+                  ],
+                  "explanation": "C'est toute la promesse du projet Loom. Un thread virtuel bloqué sur une réponse réseau libère son thread système sous-jacent, ce qui permet à une simple JVM de faire patienter un demi-million de connexions sans exploser sa mémoire.",
+                  "hint": "Rappelle-toi que ces threads sont gérés par la machine virtuelle et non par le système d'exploitation.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q9",
+                  "kind": "single",
+                  "question": "Que signifie l'expression « épinglage » (pinning) d'un thread virtuel ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le thread virtuel ne peut pas se détacher de son thread porteur (OS) lors d'un blocage.",
+                      "correct": true,
+                      "rationale": "Lors d'un épinglage, le thread porteur reste bloqué avec le thread virtuel, ce qui prive les autres tâches de ressources."
+                    },
+                    {
+                      "text": "Le thread virtuel a été arrêté de force par le Garbage Collector pour manque de mémoire.",
+                      "correct": false,
+                      "rationale": "L'épinglage concerne la liaison au thread porteur, pas un nettoyage par le ramasse-miettes."
+                    },
+                    {
+                      "text": "Le thread virtuel est assigné de façon définitive à un cœur CPU spécifique de la machine.",
+                      "correct": false,
+                      "rationale": "C'est l'affinité CPU au niveau de l'OS, ce qui n'a rien à voir avec le fonctionnement interne des threads virtuels."
+                    },
+                    {
+                      "text": "Le thread virtuel est réservé exclusivement à l'exécution d'une méthode native en mémoire hors-tas.",
+                      "correct": false,
+                      "rationale": "Bien qu'un appel natif puisse épingler un thread, ce n'est pas la définition du phénomène lui-même."
+                    }
+                  ],
+                  "explanation": "Normalement, lorsqu'un thread virtuel attend des données, la JVM le 'démonte' pour que le thread système sous-jacent travaille sur autre chose. S'il est épinglé (souvent à cause d'un vieux bloc `synchronized`), il reste agrippé au thread porteur et paralyse la file d'attente.",
+                  "hint": "Imagine une feuille de papier fixée avec une punaise au mur : elle ne peut plus être retirée pendant qu'elle attend.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q10",
+                  "kind": "single",
+                  "question": "Considère ce domaine scellé modélisant le statut d'un paiement. Pourquoi le compilateur accepte-t-il cette expression switch sans clause default ?",
+                  "code": "public sealed interface Statut permits Paye, EnAttente, Echoue {}\npublic record Paye(String transactionId) implements Statut {}\npublic record EnAttente() implements Statut {}\npublic record Echoue(String motif) implements Statut {}\n\n// Ailleurs dans le code :\nString message = switch (statut) {\n    case Paye p     -> \"Validé : \" + p.transactionId();\n    case EnAttente e -> \"En cours...\";\n    case Echoue f   -> \"Erreur : \" + f.motif();\n};",
+                  "codeLanguage": "java",
+                  "options": [
+                    {
+                      "text": "L'utilisation des flèches '->' désactive le contrôle d'exhaustivité du compilateur.",
+                      "correct": false,
+                      "rationale": "Au contraire, une expression switch exige TOUJOURS d'être exhaustive, quelle que soit la syntaxe employée."
+                    },
+                    {
+                      "text": "Le compilateur sait que toutes les sous-classes possibles de l'interface scellée sont couvertes.",
+                      "correct": true,
+                      "rationale": "Grâce au mot-clé `sealed`, la hiérarchie est finie et connue à la compilation : le switch est prouvé exhaustif sans `default`."
+                    },
+                    {
+                      "text": "La méthode compile uniquement si statut ne peut jamais contenir la valeur null à l'exécution.",
+                      "correct": false,
+                      "rationale": "Si `statut` est null, le switch lèvera une `NullPointerException` à l'exécution, mais cela n'empêche absolument pas la compilation."
+                    },
+                    {
+                      "text": "Les records dispensent systématiquement le compilateur de vérifier la clause default.",
+                      "correct": false,
+                      "rationale": "Les records ne rendent pas un switch exhaustif par magie, c'est bien la hiérarchie scellée de l'interface qui le garantit."
+                    }
+                  ],
+                  "explanation": "C'est l'alliance parfaite entre classes scellées et pattern matching ! Comme le compilateur connaît d'avance tous les héritiers autorisés de `Statut`, il vérifie par lui-même que tu n'as oublié aucun cas. Si quelqu'un ajoute un statut plus tard, le compilateur refusera de construire le projet tant que tu ne l'auras pas traité.",
+                  "hint": "Demande-toi ce que le mot-clé 'sealed' garantit sur le nombre total d'implémentations possibles.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
