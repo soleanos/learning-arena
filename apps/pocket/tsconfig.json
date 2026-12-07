@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      "@pocket/*": ["./src/*"],
+      "@/components/Providers": ["./src/lib/providers-bridge.tsx"],
+      "@/lib/client/api": ["./src/lib/noop-api.ts"],
+      "@/*": ["../web/src/*"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "vite.config.ts"],
+  "exclude": ["node_modules", "dist", "public"]
+}

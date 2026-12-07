@@ -1,0 +1,2130 @@
+{
+  "format": "arena-course",
+  "version": 1,
+  "exportedAt": "2026-12-07T08:47:29.405Z",
+  "published": {
+    "slug": "code-review-faire-grandir-le-code-et-l-equipe",
+    "authorName": null,
+    "authorAvatar": null,
+    "publishedAt": "2026-12-07T08:45:04.638Z"
+  },
+  "brief": {
+    "topic": "Code review : bonnes pratiques et encadrement d'une équipe",
+    "level": "intermediaire",
+    "goal": "Encadrer une équipe de développeurs en menant des code reviews qui font progresser le code et les personnes",
+    "timePerDay": "30 minutes",
+    "isTechnical": true,
+    "codeLanguage": null,
+    "codeExercises": "editor",
+    "language": "français",
+    "interests": null
+  },
+  "plan": {
+    "title": "Code Review : Faire Grandir le Code et l'Équipe",
+    "tagline": "Transformez vos revues de code en leviers de qualité et de montée en compétences.",
+    "description": "Un parcours concret pour mener des code reviews rigoureuses et bienveillantes. Vous apprendrez à analyser le code en profondeur, à formuler un feedback constructif et à instaurer une culture de review efficace dans votre équipe.",
+    "emoji": "🔍",
+    "color": "emerald",
+    "skills": [
+      "Analyser un code avec une grille de critères objective",
+      "Rédiger des commentaires de review constructifs",
+      "Donner un feedback qui fait progresser sans démotiver",
+      "Gérer les désaccords techniques avec diplomatie",
+      "Mettre en place un processus de review d'équipe",
+      "Mesurer et améliorer la qualité des revues"
+    ],
+    "estimatedMinutes": 360,
+    "modules": [
+      {
+        "title": "Les fondamentaux de la code review",
+        "description": "Comprendre pourquoi et comment relire du code efficacement.",
+        "emoji": "🧩",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Pourquoi reviewer du code",
+            "summary": "Objectifs de la code review : qualité, détection de bugs, partage de connaissances, cohésion d'équipe ; différence entre review bloquante et non bloquante.",
+            "gameKind": null,
+            "content": {
+              "intro": "Imaginez : un développeur pousse son code un vendredi à 18h, persuadé qu'il est parfait. Qui va l'arrêter avant que ça explose en production ? Vous. Bienvenue dans l'art de la code review 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🚨",
+                  "title": "Le code qui a failli tout casser",
+                  "markdown": "Une PME e-commerce. Un développeur ajoute une réduction de -10% sur le panier. Le code fonctionne... sur sa machine.\n\nPersonne ne relit. Ça part en production.\n\nRésultat : la réduction s'applique **deux fois** à cause d'un appel de fonction dupliqué. Des centaines de commandes bradées avant que quelqu'un ne remarque.\n\n**Le coût ?** Plusieurs milliers d'euros de marge perdue, et une nuit blanche pour corriger en urgence.\n\nUne simple relecture de 10 minutes aurait suffi à repérer le problème.\n\nC'est toute la promesse de la code review : **un deuxième regard qui coûte peu et évite beaucoup**.\n\nMais attention : la review n'est pas qu'un filet de sécurité anti-bug. C'est aussi un formidable outil pour faire grandir une équipe. On va voir pourquoi dans cette leçon."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🎯",
+                  "title": "Quatre objectifs, pas un seul",
+                  "markdown": "Beaucoup pensent que la code review ne sert qu'à chasser les bugs. C'est réducteur. Elle poursuit **quatre objectifs complémentaires** :\n\n| Objectif | Ce que ça apporte |\n|---|---|\n| **Qualité** | Code plus lisible, maintenable, cohérent avec les standards de l'équipe |\n| **Détection de bugs** | Un regard neuf repère ce que l'auteur, trop proche de son code, ne voit plus |\n| **Partage de connaissances** | Chacun apprend des choix des autres : patterns, astuces, pièges évités |\n| **Cohésion d'équipe** | Une review bien menée crée de la confiance ; mal menée, elle en détruit |\n\n**Point clé** : si vous ne reviewez que pour chasser les bugs, vous ratez 75% de la valeur de l'exercice.\n\nUne bonne review, c'est un peu comme un entraînement sportif collectif : on progresse individuellement, mais c'est le **collectif** qui en profite le plus.\n\nEt c'est justement ce rôle d'encadrant que vous allez devoir endosser : pas seulement contrôleur qualité, mais **catalyseur de progression** pour toute l'équipe."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🚦",
+                  "title": "Feu rouge ou simple panneau ?",
+                  "markdown": "Toutes les remarques de review n'ont pas le même poids. C'est comme conduire en ville :\n\n- Un **feu rouge** : vous devez vous arrêter, point final. Pas de négociation.\n- Un **panneau de conseil** (\"route sinueuse\") : vous ajustez votre conduite, mais vous pouvez continuer.\n\nEn code review, on retrouve exactement cette distinction :\n\n**Remarque bloquante** 🔴\n- Bug avéré, faille de sécurité, régression\n- Violation d'une règle critique (ex : donnée sensible non chiffrée)\n- **La review ne peut pas être approuvée tant que ce n'est pas corrigé**\n\n**Remarque non bloquante** 🟡\n- Suggestion de style, amélioration possible mais non critique\n- Question ouverte, point de discussion pour plus tard\n- **N'empêche pas la fusion du code**\n\n**Pourquoi cette distinction est cruciale pour un encadrant ?**\n\nSi vous bloquez tout avec la même sévérité, vous créez de la frustration et ralentissez toute l'équipe. Si vous ne bloquez rien, des bugs passent en production.\n\nLa compétence clé : **savoir doser**. Un bon reviewer sait dire \"ceci doit changer\" vs \"ceci pourrait changer\"."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💬",
+                  "title": "La même remarque, deux formulations",
+                  "markdown": "Regardons un cas concret pour bien distinguer bloquant et non bloquant.\n\n**Code soumis :**\n```python\ndef calculer_remise(prix, code_promo):\n    if code_promo == \"PROMO10\":\n        prix = prix * 0.9\n    return prix\n\n# Appel dans le panier\nprix_final = calculer_remise(prix_final, code)\nprix_final = calculer_remise(prix_final, code)  # appelé deux fois !\n```\n\n**Commentaire BLOQUANT :**\n> 🔴 **Bloquant** : cette fonction est appelée deux fois sur `prix_final`, ce qui applique la remise en double. C'est exactement le bug qui a coûté cher le mois dernier. À corriger avant merge.\n\n**Commentaire NON BLOQUANT :**\n> 🟡 **Suggestion** : on pourrait renommer `code_promo` en `code` pour cohérence avec le reste du fichier. Pas urgent, à voir si tu as le temps.\n\n**La nuance qui change tout** : le premier commentaire empêche la mise en production tant que non résolu. Le second est une amélioration \"nice to have\".\n\n**Conseil d'encadrant** : préfixez toujours vos remarques (🔴 Bloquant / 🟡 Suggestion) pour que l'auteur sache immédiatement quoi traiter en priorité. Ça évite les allers-retours inutiles et les malentendus."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🔬",
+                  "title": "Une pratique née dans les années 70",
+                  "markdown": "Saviez-vous que la code review existe depuis presque 50 ans ?\n\n**Michael Fagan**, ingénieur chez IBM, a formalisé en 1976 une méthode appelée **\"Fagan inspection\"**. L'idée : des relectures structurées en équipe, avec des rôles définis (modérateur, lecteur, enregistreur), pour détecter les défauts le plus tôt possible.\n\nCette méthode a montré des résultats impressionnants : détecter un bug en review coûte **bien moins cher** que le détecter en production, où il faut remonter toute la chaîne (reproduction, debug, correctif, déploiement, parfois communication client).\n\n**Aujourd'hui**, les plateformes comme GitHub ou GitLab ont industrialisé cette pratique avec les *pull requests* : plus besoin de salle de réunion, tout se passe en commentaires sur le code directement.\n\nMais le principe reste identique à celui de 1976 : **plus un problème est détecté tôt, moins il coûte cher à corriger**.\n\nC'est tout l'enjeu de votre rôle d'encadrant : installer ce réflexe de détection précoce dans la culture de votre équipe, sans pour autant recréer la lourdeur bureaucratique des inspections originelles."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du reviewer \"chasseur de bugs\"",
+                  "markdown": "L'erreur la plus fréquente chez un nouvel encadrant : **ne reviewer que pour trouver des bugs**, et ignorer les trois autres objectifs.\n\n**Symptômes de ce piège :**\n\n- Vous ne commentez que les erreurs, jamais ce qui est bien fait\n- Vous ne profitez jamais de la review pour expliquer un pattern ou partager une astuce\n- Vous traitez chaque remarque avec la même sévérité, qu'elle soit bloquante ou pas\n- Les développeurs juniors redoutent vos reviews au lieu d'y voir une opportunité d'apprendre\n\n**Conséquence concrète :** l'équipe associe la review à une sanction. Les devs commencent à soumettre du code juste avant de partir, pour \"échapper\" aux retours en direct. La confiance s'érode.\n\n**Le réflexe à adopter :**\n\n- Commencez parfois par souligner un bon choix (\"j'aime cette approche pour gérer l'erreur\")\n- Distinguez toujours clairement bloquant / non bloquant\n- Expliquez le **pourquoi** derrière chaque remarque, pas juste le **quoi**\n\nUn bon encadrant transforme chaque review en mini-formation, pas en procès. On creusera ça en détail dans le Module 3."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "📌",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Récapitulons les fondations posées dans cette première leçon :\n\n**Les quatre objectifs de la code review :**\n1. **Qualité** du code produit\n2. **Détection** précoce des bugs\n3. **Partage** de connaissances dans l'équipe\n4. **Cohésion** et confiance collective\n\n**La distinction essentielle :**\n- 🔴 **Bloquant** = empêche la mise en production, doit être corrigé\n- 🟡 **Non bloquant** = suggestion, discussion future, n'empêche pas de merger\n\n**Le piège à éviter :** réduire la review à une simple chasse aux bugs, en oubliant sa dimension humaine et pédagogique.\n\n**La prochaine étape** : nous allons détailler les **principes d'une review efficace** - comment structurer votre démarche pour qu'elle soit à la fois rigoureuse et respectueuse du temps de chacun.\n\nVous avez posé la première pierre : comprendre le **pourquoi**. La suite, c'est le **comment**."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Un développeur a écrit un code qui fonctionne mais utilise des noms de variables peu clairs. Comment qualifier cette remarque ?",
+                  "options": [
+                    "Bloquante : le code ne peut pas être mergé en l'état",
+                    "Non bloquante : c'est une suggestion d'amélioration",
+                    "Il ne faut pas faire de remarque, ce n'est pas un bug"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La lisibilité est importante mais n'empêche pas le fonctionnement du code. C'est typiquement une remarque non bloquante, à formuler comme une suggestion d'amélioration."
+                },
+                {
+                  "question": "Parmi ces quatre objectifs de la code review, lequel est souvent négligé par les reviewers débutants ?",
+                  "options": [
+                    "La détection de bugs",
+                    "Le partage de connaissances et la cohésion d'équipe",
+                    "La vérification que le code compile"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Les débutants se concentrent souvent uniquement sur la chasse aux bugs, en oubliant que la review est aussi un formidable outil de transmission de savoir et de renforcement de la confiance collective."
+                }
+              ],
+              "keyTakeaways": [
+                "La code review poursuit quatre objectifs : qualité, détection de bugs, partage de connaissances, cohésion d'équipe.",
+                "Une remarque bloquante empêche la mise en production ; une remarque non bloquante est une suggestion qui peut attendre.",
+                "Préfixer ses commentaires (🔴 Bloquant / 🟡 Suggestion) évite les malentendus et accélère les échanges.",
+                "Détecter un problème en review coûte toujours moins cher que le détecter en production.",
+                "Se limiter à la chasse aux bugs est le piège numéro un d'un reviewer débutant : il faut aussi valoriser et transmettre."
+              ],
+              "mnemonic": "QDPC : Qualité, Détection, Partage, Cohésion — les 4 piliers à ne jamais oublier avant de cliquer sur \"Approve\" !"
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Les principes d'une review efficace",
+            "summary": "Critères SMART d'une review : petite taille de PR, délai de réponse, focus sur le fond avant la forme, séparation style/logique/architecture.",
+            "gameKind": null,
+            "content": {
+              "intro": "Une PR de 1800 lignes arrive dans votre boîte de review. Vous l'ouvrez… et vous la refermez aussitôt, découragé·e. Et si la vraie compétence du reviewer, ce n'était pas de tout lire, mais de poser des règles qui rendent la review possible ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "La PR qui fait peur",
+                  "markdown": "Imaginez : un développeur travaille seul pendant trois semaines sur une fonctionnalité. Il ouvre enfin sa Pull Request : **2200 lignes modifiées**, 14 fichiers touchés, zéro description.\n\nVous, en tant que reviewer, avez deux options :\n\n- **La parcourir en diagonale** → vous ratez les bugs, vous validez par fatigue.\n- **La disséquer ligne par ligne** → 3 heures de votre journée, pour un seul retour.\n\nAucune des deux options n'est satisfaisante. Le problème n'est pas votre compétence technique : c'est que **la review a été mal préparée en amont**.\n\nUne review efficace repose sur des règles simples, fixées *avant* que le code n'arrive dans votre file d'attente. Ce sont ces règles qu'on va poser aujourd'hui : taille des PR, délai de réponse, et ordre des priorités dans vos commentaires. 🦉"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📏",
+                  "title": "La règle d'or : des petites PR",
+                  "markdown": "**Le principe le plus puissant pour des reviews de qualité : limiter la taille des Pull Requests.**\n\nLes études sur la revue de code (notamment chez Google et Microsoft) convergent vers un constat simple : au-delà d'un certain volume, l'attention du reviewer chute drastiquement — et les bugs passent inaperçus.\n\nUne fourchette raisonnable à viser :\n\n| Taille de la PR | Qualité de review attendue |\n|---|---|\n| 1 à 200 lignes | Excellente, remarques précises |\n| 200 à 400 lignes | Correcte, encore gérable |\n| 400 à 1000 lignes | Dégradée, risque de survol |\n| Plus de 1000 lignes | Quasi nulle, review de façade |\n\n**Comment l'imposer en pratique ?**\n\n- Découper les grosses fonctionnalités en PR successives (feature flags, étapes intermédiaires).\n- Séparer systématiquement le **refactoring** du **changement fonctionnel** (deux PR, deux intentions claires).\n- Fixer une norme d'équipe explicite : par exemple « toute PR > 400 lignes doit être justifiée ou découpée ».\n\nUne petite PR, c'est un cadeau que le développeur fait à son équipe : elle se lit en 15 minutes, pas en 3 heures."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "📬",
+                  "title": "Le délai de réponse, comme une boîte mail",
+                  "markdown": "Pensez à votre boîte mail professionnelle. Si un collègue vous écrit et que vous répondez **trois jours plus tard**, le sujet a souvent perdu de son urgence — ou pire, il a bloqué tout le travail en attendant.\n\nLa code review fonctionne exactement pareil : **tant qu'elle n'est pas traitée, le développeur est bloqué**. Son code attend, sa branche vieillit, son contexte mental s'évapore.\n\nUn principe SMART pour l'encadrement d'équipe : fixer un **SLA (délai de service) explicite**, par exemple :\n\n- **Première réponse en moins de 24h** (même si ce n'est qu'un \"je regarde demain matin\").\n- **Review complète en moins de 2 jours ouvrés** pour une PR de taille raisonnable.\n\nPourquoi c'est mesurable et atteignable (donc SMART) ?\n\n- C'est **Spécifique** : un chiffre clair, pas un vague \"rapidement\".\n- C'est **Mesurable** : on peut suivre le délai moyen dans l'outil (GitHub, GitLab).\n- C'est **Temporel** : une échéance précise, pas infinie.\n\nUn développeur qui attend une review devient un développeur qui ouvre une nouvelle tâche en parallèle — et perd le fil. Reviewer vite, c'est protéger la concentration de toute l'équipe."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🧩",
+                  "title": "Trois niveaux de remarques, trois priorités",
+                  "markdown": "Toutes les remarques de review ne se valent pas. Un bon reviewer **sépare mentalement trois couches** avant d'écrire un commentaire :\n\n| Niveau | Exemple de remarque | Urgence |\n|---|---|---|\n| **Architecture** | \"Cette fonction mélange logique métier et accès base de données\" | Haute — peut bloquer la PR |\n| **Logique** | \"Cette boucle ne gère pas le cas d'une liste vide\" | Haute — bug potentiel |\n| **Style** | \"Manque un espace après la virgule\" | Basse — cosmétique |\n\n**Pourquoi cette séparation change tout ?**\n\nSi vous commentez d'abord l'indentation et les noms de variables, le développeur corrige ces détails… puis découvre *ensuite* que l'architecture doit être revue en profondeur. Résultat : du temps perdu, et une frustration légitime.\n\nUn bon réflexe : traiter les remarques de style via des **outils automatisés** (linters, formatteurs) plutôt que par des commentaires humains. Cela libère votre attention pour ce qui compte vraiment : la logique et l'architecture.\n\n```text\nOrdre de priorité recommandé :\n1. Architecture (est-ce la bonne approche ?)\n2. Logique (le code fait-il ce qu'il doit faire ?)\n3. Style (lisibilité, conventions) — idéalement automatisé\n```"
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la chasse à la virgule",
+                  "markdown": "**Le piège classique : commencer sa review par la forme, parce que c'est plus facile à repérer que le fond.**\n\nUn nom de variable mal choisi, une ligne trop longue, un import inutile : ce sont des erreurs **visibles immédiatement**, qui donnent l'impression de faire une review active. Mais elles ne protègent pas contre un vrai bug de logique.\n\nConséquence fréquente :\n\n- Le reviewer passe 20 minutes sur la forme.\n- Il approuve la PR, rassuré d'avoir \"bien travaillé\".\n- Le bug de logique, lui, passe en production.\n\n**Le réflexe à adopter : toujours se poser la question du fond avant celle de la forme.**\n\n- *\"Est-ce que cette fonction fait ce qu'elle est censée faire, dans tous les cas (y compris les cas limites) ?\"*\n- *\"Est-ce que cette approche va tenir dans 6 mois, avec plus de données ou plus d'utilisateurs ?\"*\n\nCe n'est qu'une fois ces questions validées que les remarques de style ont leur place — et encore, idéalement automatisées par un linter plutôt que commentées à la main.\n\nUne astuce simple pour s'entraîner : à la première lecture d'une PR, **interdisez-vous de commenter le style**. Concentrez-vous uniquement sur la logique et l'architecture."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Les quatre piliers d'une review efficace",
+                  "markdown": "Récapitulons les critères SMART d'une review qui fonctionne :\n\n- **Petite taille de PR** : viser 200 à 400 lignes maximum pour garder une attention de qualité.\n- **Délai de réponse fixé** : un SLA explicite (ex. 24h pour un premier retour) pour ne pas bloquer l'équipe.\n- **Fond avant forme** : architecture et logique d'abord, style ensuite — et idéalement automatisé.\n- **Séparation claire des trois niveaux** : architecture, logique, style, pour prioriser ses commentaires.\n\nCes règles ne sont pas de la bureaucratie : elles sont ce qui transforme une review en moment productif plutôt qu'en épreuve de patience. 🦉\n\nLa prochaine étape ? Apprendre le **vocabulaire du reviewer** pour nommer précisément ce que vous observez."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pourquoi est-il recommandé de limiter la taille d'une Pull Request à environ 200-400 lignes ?",
+                  "options": [
+                    "Parce que les outils de review ne supportent pas plus de lignes",
+                    "Parce que l'attention et la qualité de la review chutent fortement au-delà de ce volume",
+                    "Parce que les développeurs juniors n'ont pas le droit d'écrire plus de code"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Les études sur la revue de code montrent que la capacité d'attention du reviewer baisse nettement passé un certain volume : plus la PR est grosse, plus les bugs passent inaperçus."
+                },
+                {
+                  "question": "Quel est l'ordre de priorité recommandé pour commenter une Pull Request ?",
+                  "options": [
+                    "Style, puis logique, puis architecture",
+                    "Architecture et logique d'abord, style ensuite (idéalement automatisé)",
+                    "Peu importe l'ordre, tout doit être commenté en même temps"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Commencer par l'architecture et la logique évite de faire corriger des détails de style avant de découvrir qu'il faut revoir l'approche en profondeur. Le style gagne à être géré par des outils automatisés."
+                }
+              ],
+              "keyTakeaways": [
+                "Une PR courte (200-400 lignes environ) garantit une review de meilleure qualité qu'une PR volumineuse.",
+                "Fixer un délai de réponse explicite (SLA) protège la concentration et l'avancement de toute l'équipe.",
+                "Il faut toujours traiter le fond (architecture, logique) avant la forme (style).",
+                "Les remarques de style gagnent à être automatisées par des linters plutôt que commentées manuellement.",
+                "Séparer mentalement architecture, logique et style permet de prioriser ses commentaires de review."
+              ],
+              "mnemonic": "PDF : Petite PR, Délai tenu, Fond avant forme — la recette d'une review qui ne fait pas fuir vos développeurs."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Le vocabulaire du reviewer",
+            "summary": "Associer termes (PR, diff, linter, nit, blocking comment, approve) à leurs définitions.",
+            "gameKind": "memory",
+            "content": {
+              "intro": "Avant de dégainer vos commentaires, maîtrisez le jargon du reviewer : à vos cartes, chouette équipe !",
+              "game": {
+                "kind": "memory",
+                "pairs": [
+                  {
+                    "a": "PR",
+                    "b": "Demande de fusion d'un code modifié"
+                  },
+                  {
+                    "a": "Diff",
+                    "b": "Affichage des lignes ajoutées et supprimées"
+                  },
+                  {
+                    "a": "Linter",
+                    "b": "Outil qui vérifie automatiquement le style du code"
+                  },
+                  {
+                    "a": "Nit",
+                    "b": "Remarque mineure et cosmétique, sans grande importance"
+                  },
+                  {
+                    "a": "Blocking comment",
+                    "b": "Commentaire qui empêche la fusion du code"
+                  },
+                  {
+                    "a": "Approve",
+                    "b": "Validation finale qui autorise la fusion"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "code",
+            "title": "Repérer les points à relever",
+            "summary": "Analyser un extrait de code (fonction mal nommée, duplication, absence de test) et lister les commentaires de review pertinents.",
+            "gameKind": null,
+            "content": {
+              "language": "javascript",
+              "mission": "## 🔍 Mission : la PR qui sent le brûlé\n\nVous vous souvenez de l'incident de la remise appliquée deux fois ? Cette fois, vous encadrez l'équipe et une nouvelle PR arrive sur votre bureau virtuel.\n\nVotre outil d'analyse automatique (un mini-linter maison) a déjà inspecté le code et vous donne un diagnostic sous forme d'indicateurs :\n\n```javascript\n{\n  codeDuplique: true,     // la logique de remise est copiée-collée\n  testsAbsents: true,     // aucun test ne couvre la fonction\n  nomFonctionVague: true, // la fonction s'appelle \"traiter\"\n  ligneTropLongue: false  // une ligne dépasse la largeur recommandée\n}\n```\n\nVotre travail : écrire la fonction `genererCommentaires(analyse)` qui transforme ce diagnostic en une liste de commentaires de review, prêts à être postés.\n\n**Les règles à respecter (vues dans la leçon précédente) :**\n\n- `codeDuplique` → `\"🔴 Bloquant : logique dupliquée, risque d'incohérence si un seul endroit est corrigé. À factoriser.\"`\n- `testsAbsents` → `\"🔴 Bloquant : aucun test ne couvre cette fonction. À ajouter avant merge.\"`\n- `nomFonctionVague` → `\"🟡 Suggestion : le nom de la fonction est peu explicite, pensez à un nom plus parlant.\"`\n- `ligneTropLongue` → `\"🟡 Suggestion : ligne trop longue, pensez à la découper pour la lisibilité.\"`\n\n**Règle d'or (rappelée dans la leçon) : le fond avant la forme.** Tous les commentaires 🔴 Bloquant doivent apparaître avant les commentaires 🟡 Suggestion, quel que soit leur ordre de détection dans l'objet `analyse`.\n\n**Exemple :**\n```javascript\ngenererCommentaires({ codeDuplique: true, nomFonctionVague: true })\n// -> [\n//   \"🔴 Bloquant : logique dupliquée, risque d'incohérence si un seul endroit est corrigé. À factoriser.\",\n//   \"🟡 Suggestion : le nom de la fonction est peu explicite, pensez à un nom plus parlant.\"\n// ]\n```\n\nÀ vous de coder le reviewer automatique ! 🦉",
+              "objectives": [
+                "La fonction retourne un tableau vide lorsque aucun problème n'est détecté dans l'analyse.",
+                "Chaque indicateur vrai de l'objet analyse génère le commentaire exact attendu, avec le bon préfixe (🔴 Bloquant ou 🟡 Suggestion).",
+                "Tous les commentaires bloquants apparaissent systématiquement avant les commentaires de suggestion dans le tableau retourné.",
+                "L'ordre interne à chaque groupe est respecté : duplication avant absence de tests pour les bloquants, nom vague avant ligne trop longue pour les suggestions."
+              ],
+              "files": [
+                {
+                  "name": "revue.js",
+                  "content": "// Vous êtes en train de reviewer une Pull Request.\n// Un outil d'analyse automatique a détecté certains points sur le code.\n// À vous de transformer ces constats en commentaires de review,\n// avec le bon préfixe (🔴 Bloquant / 🟡 Suggestion) et dans le bon ordre.\n\nfunction genererCommentaires(analyse) {\n  // TODO : construire un tableau de commentaires à partir de l'objet analyse\n  //\n  // Règles :\n  // - analyse.codeDuplique   -> \"🔴 Bloquant : logique dupliquée, risque d'incohérence si un seul endroit est corrigé. À factoriser.\"\n  // - analyse.testsAbsents   -> \"🔴 Bloquant : aucun test ne couvre cette fonction. À ajouter avant merge.\"\n  // - analyse.nomFonctionVague -> \"🟡 Suggestion : le nom de la fonction est peu explicite, pensez à un nom plus parlant.\"\n  // - analyse.ligneTropLongue  -> \"🟡 Suggestion : ligne trop longue, pensez à la découper pour la lisibilité.\"\n  //\n  // Important : tous les commentaires Bloquants doivent apparaître AVANT les Suggestions,\n  // et l'ordre de vérification ci-dessus doit être respecté au sein de chaque groupe.\n\n}\n\nmodule.exports = { genererCommentaires };\n",
+                  "readOnly": false
+                }
+              ],
+              "tests": "const { genererCommentaires } = require('./revue');\n\ntest('aucun problème détecté -> tableau vide', () => {\n  expect(genererCommentaires({ codeDuplique: false, testsAbsents: false, nomFonctionVague: false, ligneTropLongue: false })).toEqual([]);\n});\n\ntest('absence de tests seule -> un commentaire bloquant', () => {\n  const resultat = genererCommentaires({ testsAbsents: true });\n  expect(resultat).toHaveLength(1);\n  expect(resultat[0]).toContain('Bloquant');\n});\n\ntest('duplication et absence de tests -> bloquants dans le bon ordre', () => {\n  const resultat = genererCommentaires({ codeDuplique: true, testsAbsents: true });\n  expect(resultat).toHaveLength(2);\n  expect(resultat[0]).toContain('dupliquée');\n  expect(resultat[1]).toContain('test');\n});\n\ntest('nom de fonction vague seul -> une suggestion', () => {\n  const resultat = genererCommentaires({ nomFonctionVague: true });\n  expect(resultat).toHaveLength(1);\n  expect(resultat[0]).toContain('Suggestion');\n});\n\ntest('tous les problèmes -> bloquants avant suggestions', () => {\n  const resultat = genererCommentaires({\n    codeDuplique: true,\n    testsAbsents: true,\n    nomFonctionVague: true,\n    ligneTropLongue: true\n  });\n  expect(resultat).toHaveLength(4);\n  expect(resultat[0]).toContain('Bloquant');\n  expect(resultat[1]).toContain('Bloquant');\n  expect(resultat[2]).toContain('Suggestion');\n  expect(resultat[3]).toContain('Suggestion');\n});\n\ntest('ligne trop longue seule -> une suggestion', () => {\n  const resultat = genererCommentaires({ ligneTropLongue: true });\n  expect(resultat).toHaveLength(1);\n  expect(resultat[0]).toContain('Suggestion');\n});\n",
+              "hints": [
+                "Pensez à séparer vos commentaires en deux groupes distincts avant de les assembler : un groupe pour les bloquants, un groupe pour les suggestions.",
+                "Créez deux tableaux (par exemple bloquants et suggestions), remplissez-les un par un selon les conditions de l'objet analyse, dans l'ordre indiqué dans l'énoncé.",
+                "Terminez par retourner la concatenation des deux tableaux, bloquants en premier : [...bloquants, ...suggestions]."
+              ],
+              "solution": [
+                {
+                  "name": "revue.js",
+                  "content": "function genererCommentaires(analyse) {\n  const bloquants = [];\n  const suggestions = [];\n\n  if (analyse.codeDuplique) {\n    bloquants.push(\"🔴 Bloquant : logique dupliquée, risque d'incohérence si un seul endroit est corrigé. À factoriser.\");\n  }\n  if (analyse.testsAbsents) {\n    bloquants.push(\"🔴 Bloquant : aucun test ne couvre cette fonction. À ajouter avant merge.\");\n  }\n  if (analyse.nomFonctionVague) {\n    suggestions.push(\"🟡 Suggestion : le nom de la fonction est peu explicite, pensez à un nom plus parlant.\");\n  }\n  if (analyse.ligneTropLongue) {\n    suggestions.push(\"🟡 Suggestion : ligne trop longue, pensez à la découper pour la lisibilité.\");\n  }\n\n  return [...bloquants, ...suggestions];\n}\n\nmodule.exports = { genererCommentaires };\n",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": null
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Les réflexes du bon reviewer",
+            "summary": "Fiches rappel : checklist mentale avant de commenter une PR (contexte, tests, lisibilité, sécurité).",
+            "gameKind": null,
+            "content": {
+              "intro": "Avant de commenter la moindre ligne de code, un bon reviewer a sa petite checklist mentale, comme un pilote avant le décollage ✈️ : allons la construire ensemble !",
+              "cards": [
+                {
+                  "front": "Avant de lire le code, quelle est la toute première chose à vérifier ?",
+                  "back": "Le **contexte** : à quoi sert cette PR ? Quel problème résout-elle ? Sans contexte, impossible d'évaluer si l'approche est pertinente.",
+                  "emoji": "🧭"
+                },
+                {
+                  "front": "Deuxième réflexe : que chercher juste après le contexte ?",
+                  "back": "Les **tests** : sont-ils présents, couvrent-ils les cas limites ? Un code sans test est un code qu'on ne peut pas faire évoluer sereinement.",
+                  "emoji": "🧪"
+                },
+                {
+                  "front": "Quelle question poser sur la lisibilité d'une fonction ?",
+                  "back": "« Si je découvre ce code dans 6 mois, sans contexte, je comprends quoi fait cette fonction ? » Les noms et la structure doivent parler seuls.",
+                  "emoji": "👓"
+                },
+                {
+                  "front": "Quel réflexe de sécurité ne jamais oublier ?",
+                  "back": "Vérifier que les **données sensibles** (mots de passe, tokens, infos clients) ne sont jamais exposées en clair, loguées ou stockées sans chiffrement.",
+                  "emoji": "🔐"
+                },
+                {
+                  "front": "Dans quel ordre analyser un code : style ou logique ?",
+                  "back": "**Logique et architecture d'abord**, style ensuite. Commenter la forme avant le fond, c'est rassurant mais inutile si un bug de logique passe en production.",
+                  "emoji": "🏗️"
+                },
+                {
+                  "front": "Comment traiter idéalement les remarques de style ?",
+                  "back": "Via des **outils automatisés** (linters, formatteurs). Cela libère votre attention humaine pour l'architecture et la logique, qui comptent vraiment.",
+                  "emoji": "🤖"
+                },
+                {
+                  "front": "Quelle question poser sur les cas limites ?",
+                  "back": "« Que se passe-t-il si la liste est vide, si l'utilisateur n'existe pas, si le réseau coupe ? » Les bugs se cachent souvent dans ces angles morts.",
+                  "emoji": "🕳️"
+                },
+                {
+                  "front": "Checklist mentale en 4 mots avant de commenter une PR",
+                  "back": "**Contexte, tests, lisibilité, sécurité.** Ces quatre réflexes, dans cet ordre, évitent de se perdre dans les détails avant d'avoir vu l'essentiel.",
+                  "emoji": "✅"
+                }
+              ]
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : bases de la code review",
+            "summary": "Vérifier la compréhension des objectifs, du vocabulaire et des principes d'une review efficace.",
+            "gameKind": null,
+            "content": {
+              "intro": "Avant de foncer vers les grilles d'analyse du Module 2, faisons une halte au stand de contrôle technique : ce quiz vérifie que les fondations de la code review sont bien posées. 🦉",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Selon la leçon, quel terme désigne une remarque qui doit obligatoirement être corrigée avant que la PR soit approuvée ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Nit",
+                      "correct": false,
+                      "rationale": "Vu dans le jeu de vocabulaire, un « nit » est une remarque mineure, souvent cosmétique, jamais bloquante par définition."
+                    },
+                    {
+                      "text": "Remarque non bloquante",
+                      "correct": false,
+                      "rationale": "Une remarque non bloquante est une suggestion ou un point de discussion : elle n'empêche pas de merger le code."
+                    },
+                    {
+                      "text": "Remarque bloquante",
+                      "correct": true,
+                      "rationale": "Exact : une remarque bloquante signale un bug avéré, une faille ou une violation d'une règle critique. Elle empêche la mise en production tant qu'elle n'est pas corrigée."
+                    },
+                    {
+                      "text": "Commentaire de style",
+                      "correct": false,
+                      "rationale": "Un commentaire de style concerne la forme (indentation, nommage) et relève de la catégorie non bloquante, voire automatisable."
+                    }
+                  ],
+                  "explanation": "La remarque bloquante, c'est le feu rouge de la route : on s'arrête, on corrige, et seulement après on peut repartir. C'est elle qui protège la production des bugs et failles critiques.",
+                  "hint": "Pensez à l'analogie du feu rouge versus panneau de conseil vue dans la leçon.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Que signifie l'abréviation « PR » dans le contexte de la code review ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Production Release",
+                      "correct": false,
+                      "rationale": "La mise en production est une étape ultérieure, distincte de la demande de review."
+                    },
+                    {
+                      "text": "Pull Request",
+                      "correct": true,
+                      "rationale": "Correct : la Pull Request est la demande de fusion du code, l'objet central autour duquel se déroule la review."
+                    },
+                    {
+                      "text": "Peer Review",
+                      "correct": false,
+                      "rationale": "C'est un terme proche en sens mais ce n'est pas ce que désigne l'abréviation PR dans les outils comme GitHub ou GitLab."
+                    },
+                    {
+                      "text": "Private Repository",
+                      "correct": false,
+                      "rationale": "Un dépôt privé n'a rien à voir avec l'acte de soumettre du code à la review."
+                    }
+                  ],
+                  "explanation": "La Pull Request, c'est la boîte dans laquelle un développeur dépose son code pour que l'équipe y jette un œil avant de l'intégrer. C'est le point de départ de toute review.",
+                  "hint": "C'est le terme que vous avez associé à sa définition dans le jeu de vocabulaire du reviewer.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "truefalse",
+                  "question": "Vrai ou faux : il est recommandé de commencer sa review en commentant d'abord le style (indentation, nommage) avant d'analyser la logique et l'architecture du code.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "C'est l'inverse qui est recommandé : le style est plus facile à repérer mais ne protège pas contre les vrais bugs de logique."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Exact : la leçon insiste sur le piège de la « chasse à la virgule ». Il faut toujours traiter le fond (architecture, logique) avant la forme (style)."
+                    }
+                  ],
+                  "explanation": "Commenter le style en premier, c'est comme vérifier la couleur de la voiture avant de regarder si le moteur fonctionne. Le fond doit toujours primer, le style venant ensuite, idéalement via un linter.",
+                  "hint": "Repensez au piège du reviewer qui se sent productif en traquant les espaces manquants.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Parmi les éléments suivants, lesquels font partie des critères SMART d'une review efficace présentés dans la leçon ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Une petite taille de Pull Request (idéalement 200 à 400 lignes)",
+                      "correct": true,
+                      "rationale": "C'est le premier pilier : au-delà de ce volume, l'attention du reviewer chute drastiquement."
+                    },
+                    {
+                      "text": "Des commentaires portant uniquement sur le style du code",
+                      "correct": false,
+                      "rationale": "C'est exactement le piège à éviter : le style doit être secondaire, voire automatisé, jamais la priorité des commentaires humains."
+                    },
+                    {
+                      "text": "Une review exhaustive systématique des PR de plus de 1000 lignes",
+                      "correct": false,
+                      "rationale": "Au contraire, la leçon recommande de découper les grosses PR plutôt que de les reviewer intégralement : au-delà de 1000 lignes, la qualité de review devient quasi nulle."
+                    },
+                    {
+                      "text": "Le fond analysé avant la forme",
+                      "correct": true,
+                      "rationale": "Troisième pilier : architecture et logique d'abord, style ensuite, idéalement automatisé par un linter."
+                    },
+                    {
+                      "text": "Un délai de réponse fixé explicitement (SLA)",
+                      "correct": true,
+                      "rationale": "Deuxième pilier : un SLA comme « première réponse en moins de 24h » évite de bloquer le développeur trop longtemps."
+                    }
+                  ],
+                  "explanation": "Les quatre piliers SMART forment un cadre cohérent : petites PR, délai fixé, fond avant forme, et séparation claire des niveaux de remarques. Les deux derniers items proposés sont justement les pièges inverses à éviter.",
+                  "hint": "Relisez les quatre piliers récapitulés en fin de leçon sur les principes d'une review efficace.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Un développeur soumet une Pull Request de 2500 lignes, sans description, touchant 14 fichiers. Quelle est la meilleure pratique à adopter en tant qu'encadrant ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "L'approuver rapidement en se basant sur la confiance envers le développeur",
+                      "correct": false,
+                      "rationale": "Approuver par fatigue ou confiance aveugle, c'est exactement le piège décrit dans la leçon : une review de façade qui ne protège de rien."
+                    },
+                    {
+                      "text": "La reviewer intégralement en une seule session de plusieurs heures pour être rigoureux",
+                      "correct": false,
+                      "rationale": "Même avec de la bonne volonté, l'attention chute drastiquement au-delà de 1000 lignes : le risque de rater des bugs reste élevé malgré le temps investi."
+                    },
+                    {
+                      "text": "Demander de découper la PR en unités plus petites et cohérentes",
+                      "correct": true,
+                      "rationale": "C'est la règle d'or vue en leçon : une PR trop volumineuse doit être redécoupée pour permettre une review de qualité, plutôt que survolée ou subie pendant des heures."
+                    },
+                    {
+                      "text": "Ne commenter que le style pour gagner du temps",
+                      "correct": false,
+                      "rationale": "Se limiter au style ignore totalement le fond (architecture, logique), qui est justement ce qui doit être prioritaire."
+                    }
+                  ],
+                  "explanation": "Face à une PR gigantesque, la meilleure réponse n'est pas de courage ou de confiance aveugle : c'est de réclamer un découpage. Une petite PR, c'est un cadeau que le développeur fait à toute l'équipe.",
+                  "hint": "Repensez à la situation d'ouverture de la leçon sur les principes d'une review efficace : la PR qui fait peur.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Vous reviewez cet extrait de code qui gère le stock après une commande. Quel type de commentaire devez-vous laisser sur la ligne dupliquée ?",
+                  "code": "def appliquer_reduction(stock, quantite):\n    stock = stock - quantite\n    return stock\n\nstock_actuel = appliquer_reduction(stock_actuel, commande.quantite)\nstock_actuel = appliquer_reduction(stock_actuel, commande.quantite)  # appelée deux fois",
+                  "codeLanguage": "python",
+                  "options": [
+                    {
+                      "text": "Un commentaire bloquant, car cela soustrait deux fois la quantité et fausse le stock réel",
+                      "correct": true,
+                      "rationale": "Exact : c'est un bug de logique qui aura un impact direct en production (stock incorrect), exactement comme l'exemple de la remise appliquée en double vu en leçon. Il doit être corrigé avant merge."
+                    },
+                    {
+                      "text": "Aucun commentaire, le code fonctionne tel quel",
+                      "correct": false,
+                      "rationale": "Le code s'exécute sans erreur technique, mais produit un résultat métier incorrect : c'est précisément ce qu'un reviewer doit détecter."
+                    },
+                    {
+                      "text": "Un commentaire non bloquant, car c'est une simple question de style",
+                      "correct": false,
+                      "rationale": "Ce n'est pas une question de style : c'est un bug fonctionnel qui fausse une donnée métier critique, le stock."
+                    },
+                    {
+                      "text": "Une suggestion nit, car ce n'est pas prioritaire",
+                      "correct": false,
+                      "rationale": "Un « nit » désigne une remarque mineure et cosmétique. Ici, l'impact sur les données de stock rend la remarque hautement prioritaire, donc bloquante."
+                    }
+                  ],
+                  "explanation": "Même pattern que l'exemple de la remise appliquée en double : un appel dupliqué qui modifie une donnée métier sensible est un bug avéré, donc un commentaire bloquant s'impose, sans ambiguïté.",
+                  "hint": "Comparez avec l'exemple de la remise appliquée deux fois vu dans la première leçon du module.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Techniques d'analyse du code",
+        "description": "Développer une méthode rigoureuse pour évaluer un code.",
+        "emoji": "🔬",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Une grille d'analyse complète",
+            "summary": "Les 5 axes à vérifier : lisibilité, correction fonctionnelle, sécurité, performance, couverture de tests.",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand on ouvre une pull request de 300 lignes sans méthode, on a tendance à tiquer sur un nom de variable et à rater un énorme trou de sécurité. Avoir une grille de lecture claire change tout : elle te fait gagner du temps et rassure ton équipe.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le piège de la lecture au fil de l'eau",
+                  "markdown": "Tu ouvres une modification de code. Ton regard saute d'un fichier à l'autre. Tu corriges une virgule, tu t'attardes sur l'indentation, et au bout de vingt minutes... tu as validé sans vérifier si la fonctionnalité répondait vraiment au besoin.\n\nC'est le biais le plus fréquent en review : **notre cerveau s'accroche aux détails visibles et ignore le fond**.\n\nPour encadrer sereinement, il te faut une boussole. Pas une liste de 50 règles rigides, mais **cinq axes précis** à balayer méthodiquement avant de donner ton feu vert."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧭",
+                  "title": "Les 5 axes essentiels sous la loupe",
+                  "markdown": "Chaque relecture gagne à passer par ces cinq filtres, idéalement dans cet ordre :\n\n* **1. Correction fonctionnelle** : le code fait-il exactement ce qu'on lui demande ? Gère-t-il les cas limites (valeur nulle, liste vide) ?\n* **2. Couverture de tests** : les tests prouvent-ils que ça marche ? Protègent-ils des régressions sans être trop fragiles ?\n* **3. Sécurité** : les entrées utilisateur sont-elles vérifiées ? Y a-t-il un risque d'injection, de fuite de données ou de faille de droits ?\n* **4. Lisibilité et maintenabilité** : un collègue comprendra-t-il ce code dans six mois sans poser de question ?\n* **5. Performance** : y a-t-il une requête en boucle (problème N+1) ou une fuite mémoire évidente ?\n\nNotons l'ordre : on s'assure d'abord que le code résout le bon problème avant d'optimiser sa vitesse."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🚗",
+                  "title": "Comme le contrôle technique d'une voiture",
+                  "markdown": "Imagine inspecter une voiture d'occasion :\n\n* La **correction**, c'est de vérifier si le moteur démarre et si le volant tourne.\n* La **sécurité**, ce sont les freins et les ceintures.\n* Les **tests**, c'est l'essai sur route pour s'assurer qu'elle freine bien sous la pluie.\n* La **lisibilité**, c'est un tableau de bord clair avec des voyants compréhensibles.\n* La **performance**, c'est la consommation d'essence au 100 km.\n\nRefuser une voiture uniquement parce que l'autoradio n'est pas réglé sur ta station préférée, tout en ignorant des plaquettes de frein usées, n'aurait aucun sens. C'est pourtant ce qui arrive quand une review se résume au style d'écriture."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "🔍",
+                  "title": "Une fonction passée au crible",
+                  "markdown": "Imaginons cette fonction soumise par un développeur de ton équipe :\n\n```javascript\nfunction getUserDiscount(user) {\n  let orders = db.query(`SELECT * FROM orders WHERE user_id = ${user.id}`);\n  if (orders.length > 10) return 0.2;\n  return 0;\n}\n```\n\nVoici ce que révèle notre grille :\n\n* **Sécurité (Alerte)** : concaténation directe dans la requête SQL, faille par injection béante.\n* **Correction** : que se passe-t-il si `user` est `null` ou indéfini ? L'application plante.\n* **Performance** : `SELECT *` charge toutes les colonnes en mémoire alors qu'un simple comptage (`COUNT`) suffirait.\n* **Tests** : a-t-on testé le cas limite exact de 10 commandes (doit-on avoir 0 ou 20 %) ?\n* **Lisibilité** : la valeur `0.2` mérite une constante nommée (`LOYALTY_DISCOUNT`)."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège de la sur-optimisation prématurée",
+                  "markdown": "L'erreur la plus tentante pour un relecteur expérimenté est de bloquer sur la **performance théorique** :\n\n* « Cette boucle pourrait être écrite en assembleur pour gagner 2 microsecondes. »\n* « Pourquoi ne pas mettre un cache Redis ici ? »\n\nSi le code tourne une fois par jour sur 50 lignes, cette complexité nuit à l'équipe. La lisibilité et l'absence de bugs priment presque toujours sur une micro-optimisation.\n\n**Garde cette règle d'or** : ne demande d'optimiser que si un besoin mesuré ou un volume réel de données le justifie."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "Adopter le réflexe en équipe",
+                  "markdown": "Pour rendre cette grille vivante au quotidien sans alourdir les échanges :\n\n* **Sépare le fond de la forme** : automatise le style avec un formateur automatique (linter) pour te concentrer sur la logique.\n* **Prends du recul** : commence par lire la description de la tâche et les tests avant même de regarder l'implémentation.\n* **Reste pragmatique** : une review n'a pas pour but d'atteindre la perfection, mais de garantir un code sain, sûr et compréhensible par tous."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Lors d'une relecture, par quoi devrais-tu logiquement commencer ton analyse ?",
+                  "options": [
+                    "Vérifier si le code répond au besoin fonctionnel et si les cas limites sont gérés",
+                    "Chercher comment optimiser l'utilisation du processeur et de la mémoire",
+                    "Vérifier si l'indentation et les sauts de ligne respectent tes préférences"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Avant de peaufiner le style ou la performance, la priorité absolue est de s'assurer que le code fait ce qu'on attend de lui sans planter sur les cas limites."
+                },
+                {
+                  "question": "Un collègue propose un algorithme simple et lisible, mais tu connais une astuce complexe pour gagner 5 millisecondes sur un traitement appelé 3 fois par jour. Que fais-tu ?",
+                  "options": [
+                    "Tu exiges la réécriture pour maximiser la vitesse brute du serveur",
+                    "Tu valides le code lisible, car une micro-optimisation inutile nuit à la maintenabilité",
+                    "Tu bloques la review jusqu'à ce qu'un benchmark complet soit réalisé"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Sans enjeu de charge réel, la simplicité et la lisibilité priment toujours. Ajouter de la complexité pour un gain imperceptible fragilise l'équipe."
+                }
+              ],
+              "keyTakeaways": [
+                "Les 5 axes d'analyse sont : correction fonctionnelle, tests, sécurité, lisibilité et performance.",
+                "Le piège classique consiste à s'attarder sur le style visuel au détriment des failles de logique ou de sécurité.",
+                "Laisse les outils automatiques gérer le formatage pour réserver ton énergie aux choix d'architecture et au mentorat.",
+                "Une bonne review privilégie un code lisible et robuste plutôt qu'une optimisation prématurée."
+              ],
+              "mnemonic": "Pense au mot **ACTES** : **A**ttendu métier (correction), **C**ompréhension (lisibilité), **T**ests, **E**fficacité (performance), **S**écurité."
+            }
+          },
+          {
+            "type": "code",
+            "title": "Trouver le bug caché",
+            "summary": "Repérer dans un extrait de code la ligne contenant une faille logique ou de sécurité (ex : injection, fuite de ressource).",
+            "gameKind": null,
+            "content": {
+              "language": "javascript",
+              "mission": "En tant que lead dev, un collègue te soumet un script de synchronisation de base de données.\n\nAvant de commenter sa Pull Request, tu dois identifier avec précision les lignes problématiques en appliquant ta grille d'analyse :\n1. **Sécurité** : repérer la ligne où une requête SQL utilise une concaténation non sécurisée (`+` ou `${...}`).\n2. **Logique** : repérer la ligne où une condition autorise un montant ou une quantité invalide (par exemple autoriser un montant négatif ou égal à zéro).\n3. **Gestion des ressources** : repérer l'absence de fermeture garantie d'une ressource (connexion ouverte mais jamais libérée dans un bloc `finally`).\n\nTu vas écrire trois petites fonctions d'analyse automatique pour cibler ces lignes dans le code soumis.",
+              "objectives": [
+                "`findSqlInjectionLine(lines)` renvoie le numéro de ligne (commençant à 1) de la requête SQL vulnérable, ou `null` si aucune.",
+                "`findUncheckedAmountLine(lines)` renvoie le numéro de ligne (commençant à 1) où une condition sur un montant accepte par erreur des valeurs négatives ou nulles (`amount < 0` au lieu de `amount <= 0`), ou `null` si aucune.",
+                "`hasFinallyBlock(lines)` renvoie un booléen indiquant si un bloc `finally` est présent pour libérer les ressources ouvertes."
+              ],
+              "files": [
+                {
+                  "name": "audit.js",
+                  "content": "/**\n * Repère la ligne d'une requête SQL vulnérable à une injection.\n * Cherche une ligne contenant 'SELECT', 'UPDATE', 'INSERT' ou 'FROM'\n * combinée avec une concaténation ('+' ou interpolation '${').\n * Retourne le numéro de ligne (1-indexé) ou null.\n */\nfunction findSqlInjectionLine(lines) {\n  // TODO: parcourir les lignes et détecter l'injection\n}\n\n/**\n * Repère une condition de validation de montant erronée.\n * Cherche une ligne avec 'amount < 0' au lieu de vérifier aussi le zéro ('amount <= 0').\n * Retourne le numéro de ligne (1-indexé) ou null.\n */\nfunction findUncheckedAmountLine(lines) {\n  // TODO: parcourir les lignes et identifier la validation incomplète\n}\n\n/**\n * Vérifie si le code contient un bloc 'finally' pour nettoyer les ressources.\n * Retourne true si au moins une ligne contient 'finally', sinon false.\n */\nfunction hasFinallyBlock(lines) {\n  // TODO: vérifier la présence d'un bloc finally\n}\n\nmodule.exports = {\n  findSqlInjectionLine,\n  findUncheckedAmountLine,\n  hasFinallyBlock\n};",
+                  "readOnly": false
+                }
+              ],
+              "tests": "const { findSqlInjectionLine, findUncheckedAmountLine, hasFinallyBlock } = require('./audit');\n\ntest('détecte une injection SQL avec concaténation par plus', () => {\n  const code = [\n    'const conn = db.connect();',\n    'const query = \"SELECT * FROM users WHERE id = \" + userId;',\n    'conn.execute(query);'\n  ];\n  expect(findSqlInjectionLine(code)).toBe(2);\n});\n\ntest('détecte une injection SQL avec template string', () => {\n  const code = [\n    'function getUser(id) {',\n    '  return db.query(`SELECT * FROM clients WHERE id = ${id}`);',\n    '}'\n  ];\n  expect(findSqlInjectionLine(code)).toBe(2);\n});\n\ntest('renvoie null si la requête SQL est correctement paramétrée', () => {\n  const code = [\n    'const query = \"SELECT * FROM users WHERE id = ?\";',\n    'conn.execute(query, [userId]);'\n  ];\n  expect(findSqlInjectionLine(code)).toBeNull();\n});\n\ntest('détecte la condition montant incomplet (amount < 0)', () => {\n  const code = [\n    'function transfer(amount) {',\n    '  if (amount < 0) throw new Error(\"Montant négatif\");',\n    '  processTransfer(amount);',\n    '}'\n  ];\n  expect(findUncheckedAmountLine(code)).toBe(2);\n});\n\ntest('renvoie null si la validation du montant est stricte (amount <= 0)', () => {\n  const code = [\n    'function transfer(amount) {',\n    '  if (amount <= 0) throw new Error(\"Montant invalide\");',\n    '}'\n  ];\n  expect(findUncheckedAmountLine(code)).toBeNull();\n});\n\ntest('valide la présence d un bloc finally', () => {\n  const code = [\n    'try { run(); }',\n    'catch (e) { log(e); }',\n    'finally { conn.release(); }'\n  ];\n  expect(hasFinallyBlock(code)).toBe(true);\n});\n\ntest('signale l absence de bloc finally', () => {\n  const code = [\n    'try { run(); }',\n    'catch (e) { log(e); }'\n  ];\n  expect(hasFinallyBlock(code)).toBe(false);\n});",
+              "hints": [
+                "Pour repérer les lignes, parcours le tableau `lines` avec une boucle ou `findIndex`. Rappelle-toi que les numéros de ligne commencent à 1, alors que l'index du tableau commence à 0.",
+                "Pour l'injection SQL, teste si la ligne contient l'un des mots-clés SQL (`SELECT`, `UPDATE`, `INSERT`, `FROM`) ET contient soit `+` soit `${`.",
+                "Pour la ressource, `lines.some(line => line.includes('finally'))` permet de savoir en une ligne si la fermeture est garantie."
+              ],
+              "solution": [
+                {
+                  "name": "audit.js",
+                  "content": "function findSqlInjectionLine(lines) {\n  const sqlKeywords = ['SELECT', 'UPDATE', 'INSERT', 'FROM'];\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i];\n    const hasSql = sqlKeywords.some(kw => line.includes(kw));\n    const hasConcat = line.includes('+') || line.includes('${');\n    if (hasSql && hasConcat) {\n      return i + 1;\n    }\n  }\n  return null;\n}\n\nfunction findUncheckedAmountLine(lines) {\n  for (let i = 0; i < lines.length; i++) {\n    const line = lines[i];\n    if (line.includes('amount < 0') && !line.includes('amount <= 0')) {\n      return i + 1;\n    }\n  }\n  return null;\n}\n\nfunction hasFinallyBlock(lines) {\n  return lines.some(line => line.includes('finally'));\n}\n\nmodule.exports = {\n  findSqlInjectionLine,\n  findUncheckedAmountLine,\n  hasFinallyBlock\n};",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": null
+            }
+          },
+          {
+            "type": "game",
+            "title": "Trier les remarques",
+            "summary": "Classer des commentaires de review dans les catégories lisibilité, sécurité, performance.",
+            "gameKind": "categorize",
+            "content": {
+              "intro": "En review, bien identifier l'axe concerné aide ton équipe à comprendre immédiatement l'impact et la priorité de ton retour : trions ces remarques ensemble !",
+              "game": {
+                "kind": "categorize",
+                "prompt": "Classe chaque retour de review selon l'axe principal qu'il cible.",
+                "categories": [
+                  {
+                    "id": "sec",
+                    "label": "Sécurité",
+                    "emoji": "🛡️"
+                  },
+                  {
+                    "id": "read",
+                    "label": "Lisibilité",
+                    "emoji": "📖"
+                  },
+                  {
+                    "id": "perf",
+                    "label": "Performance",
+                    "emoji": "⚡"
+                  }
+                ],
+                "items": [
+                  {
+                    "text": "Attention, cette variable injectée dans la requête expose aux failles SQL.",
+                    "categoryId": "sec",
+                    "explanation": "L'injection de données brutes permet à un tiers de lire ou altérer la base."
+                  },
+                  {
+                    "text": "Peux-tu renommer la variable 'x' pour clarifier son rôle métier ?",
+                    "categoryId": "read",
+                    "explanation": "Un nommage explicite évite aux autres développeurs de devoir déchiffrer le code."
+                  },
+                  {
+                    "text": "Cette requête SQL est exécutée à chaque tour de boucle (problème N+1).",
+                    "categoryId": "perf",
+                    "explanation": "Multiplier les appels à la base de données ralentit fortement le temps de réponse."
+                  },
+                  {
+                    "text": "Les mots de passe sont enregistrés en clair dans les logs système.",
+                    "categoryId": "sec",
+                    "explanation": "La fuite d'identifiants confidentiels dans les journaux représente une vulnérabilité critique."
+                  },
+                  {
+                    "text": "Cette fonction de 80 lignes gagnerait à être découpée en blocs cohérents.",
+                    "categoryId": "read",
+                    "explanation": "Découper en petites fonctions réduit la charge mentale nécessaire pour comprendre le flux."
+                  },
+                  {
+                    "text": "Ce fichier volumineux de 2 Go est chargé d'un coup en mémoire.",
+                    "categoryId": "perf",
+                    "explanation": "Lire un gros volume sans flux sature la mémoire vive et risque de crasher l'application."
+                  },
+                  {
+                    "text": "Remplace ce nombre magique 86400 par une constante explicite bien nommée.",
+                    "categoryId": "read",
+                    "explanation": "Nommer une valeur brute documente directement ce qu'elle représente sans commentaire superflu."
+                  },
+                  {
+                    "text": "Pense à échapper ce texte HTML pour éviter une faille XSS.",
+                    "categoryId": "sec",
+                    "explanation": "Neutraliser les entrées utilisateur empêche l'exécution de scripts malveillants dans le navigateur."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Rédiger un commentaire constructif",
+            "summary": "Structure d'un bon commentaire : constat, impact, suggestion ; distinguer suggestion et blocage ; éviter le ton péremptoire.",
+            "gameKind": null,
+            "content": {
+              "intro": "Recevoir un commentaire sec comme « Mauvaise méthode, refais ça » peut ruiner la journée d'un développeur et fermer toute discussion. Voyons comment transformer une critique en un échange constructif qui améliore le code sans froisser l'humain.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Le piège du commentaire laconique",
+                  "markdown": "Quand on relit du code, on va souvent vite. On tape trois mots : « Pas optimisé » ou « Pourquoi cette boucle ? ».\n\nRésultat ? L'auteur ne comprend ni le vrai problème, ni comment le résoudre, et il se sent attaqué personnellement.\n\nUn commentaire de review n'est pas un verdict de juge. C'est le début d'une **discussion technique collaborative**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "La règle des trois temps : Constat, Impact, Solution",
+                  "markdown": "Pour qu'un retour soit immédiatement compris et accepté, structure-le en trois étapes simples :\n\n1. **Le constat factuel** : décris ce que tu observes sans juger l'auteur.\n2. **L'impact** : explique concrètement le risque (bug, lenteur, maintenance difficile).\n3. **La suggestion** : propose une piste claire ou une alternative.\n\nCette structure remplace le « c'est nul » par une démonstration logique et bienveillante."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "📝",
+                  "title": "Exemple concret : avant / après",
+                  "markdown": "Regardons la transformation sur un cas classique de requête en base :\n\n❌ **Brutal et flou :**\n> « Mauvaise pratique, ça va ramer en prod. »\n\n✅ **Construit et pédagogue :**\n> « Ici, la requête est exécutée à chaque tour de boucle (*constat*).\n> Avec 500 utilisateurs, cela va générer 500 appels réseau et ralentir l'affichage (*impact*).\n> On pourrait plutôt récupérer tous les utilisateurs en une seule requête en amont (*suggestion*). Qu'en penses-tu ? »"
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🚦",
+                  "title": "Clarifier l'intention : bloquant ou simple suggestion ?",
+                  "markdown": "Dans une équipe, tout le monde n'accorde pas la même importance aux détails. Pour éviter les blocages inutiles, indique clairement le niveau d'exigence de ta remarque :\n\n- **Bloquant (Request changes)** : problème de sécurité, bug avéré, rupture de contrat d'API. Le code ne peut pas partir en production tel quel.\n- **Suggestion / Optionnel (Nitpick)** : renommage d'une variable, reformulation légère, petite optimisation sans grand enjeu. Précise explicitement « *Nitpick* » ou « *Idée bonus, pas bloquant* » pour que l'auteur sache qu'il peut merger sans forcément l'appliquer."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Attaquer la personne plutôt que le code",
+                  "markdown": "Une maladresse fréquente consiste à utiliser le pronom « tu » ou « vous » de manière accusatrice : « *Tu as oublié de fermer la connexion.* »\n\nAdopte deux réflexes simples :\n- **Parle du code, pas du dev** : préfère « *La connexion reste ouverte* » plutôt que « *Tu as oublié* ».\n- **Pose des questions ouvertes** : au lieu d'ordonner « *Utilise plutôt un Set* », essaie « *Est-ce qu'un Set éviterait les doublons ici ?* ».\n\nLe questionnement invite à la réflexion partagée plutôt qu'à la soumission."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🦉",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Un bon commentaire de review combine rigueur technique et tact humain :\n\n- **Constat + Impact + Suggestion** : la recette infaillible pour être compris.\n- **Étiquette tes retours** : sépare ce qui bloque la mise en prod de ce qui relève du simple conseil.\n- **Soigne le ton** : questionne, propose, et cible toujours le code, jamais la personne."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Parmi ces trois commentaires, lequel suit au mieux la structure Constat - Impact - Suggestion ?",
+                  "options": [
+                    "« Ce calcul dans la boucle est réexécuté 1000 fois, ce qui ralentit la page. Pourrions-nous sortir la variable avant la boucle ? »",
+                    "« C'est mal écrit, tu devrais revoir la boucle pour optimiser la mémoire. »",
+                    "« Nitpick : sors cette variable de la boucle, c'est évident que ça va planter. »"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Ce commentaire décrit précisément ce qui se passe (calcul dans la boucle), la conséquence directe (ralentissement) et propose une solution concrète sous forme de question ouverte."
+                },
+                {
+                  "question": "Pourquoi est-il utile de marquer une remarque comme « Nitpick » ou « Suggestion » ?",
+                  "options": [
+                    "Pour signaler à l'auteur qu'il s'agit d'un point mineur qui n'empêche pas la validation du code.",
+                    "Pour forcer l'auteur à réécrire entièrement sa fonction avant la fin de journée.",
+                    "Pour déléguer la relecture à un développeur junior de l'équipe."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Préciser qu'un point est un 'nitpick' évite les débats sans fin sur des détails cosmétiques et libère l'auteur de l'obligation de tout modifier pour merger."
+                }
+              ],
+              "keyTakeaways": [
+                "Applique la règle des trois temps : Décris le fait, explique le risque, propose une issue.",
+                "Distingue explicitement les points bloquants (bugs, failles) des simples suggestions cosmétiques (nitpicks).",
+                "Cible toujours le code et ses effets, jamais les compétences ou la personne du développeur.",
+                "Privilégie les questions ouvertes (« Qu'en penses-tu ? ») plutôt que les impératifs péremptoires."
+              ],
+              "mnemonic": "Pense au mot CIS : Constat, Impact, Suggestion."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Vrai ou faux sur les bonnes pratiques",
+            "summary": "Affirmations chronométrées sur les pratiques de review (ex : toujours bloquer sur le style, toujours tester avant d'approuver).",
+            "gameKind": "truefalse",
+            "content": {
+              "intro": "Chrono enclenché ! 8 affirmations sur la code review, à vous de trier le bon grain de l'ivraie 🦉",
+              "game": {
+                "kind": "truefalse",
+                "secondsPerStatement": 12,
+                "statements": [
+                  {
+                    "text": "Il faut toujours bloquer une review pour une simple préférence de style de code.",
+                    "answer": false,
+                    "explanation": "Faux : le style doit être réglé par un linter automatique, pas par un blocage humain. Gardez vos munitions pour les vrais problèmes !"
+                  },
+                  {
+                    "text": "Un reviewer doit comprendre le contexte métier avant de juger la pertinence d'une solution technique.",
+                    "answer": true,
+                    "explanation": "Vrai : sans contexte, on risque de critiquer un choix pourtant justifié par une contrainte business."
+                  },
+                  {
+                    "text": "Approuver une pull request sans avoir exécuté ni lu les tests associés est une bonne pratique.",
+                    "answer": false,
+                    "explanation": "Faux : les tests sont la preuve que le code fait ce qu'il prétend. Les ignorer, c'est signer un chèque en blanc."
+                  },
+                  {
+                    "text": "Distinguer une suggestion d'un blocage dans un commentaire aide l'auteur à prioriser ses corrections.",
+                    "answer": true,
+                    "explanation": "Vrai : ça évite à l'auteur de deviner si c'est négociable ou non. Clarté = gain de temps pour tout le monde."
+                  },
+                  {
+                    "text": "Une code review efficace doit systématiquement couvrir plus de 500 lignes à la fois pour être rentable.",
+                    "answer": false,
+                    "explanation": "Faux : plus la review est longue, moins elle est attentive. Les petites PR restent bien plus faciles à analyser sérieusement."
+                  },
+                  {
+                    "text": "Signaler une faille de sécurité potentielle est toujours prioritaire sur une remarque de lisibilité.",
+                    "answer": true,
+                    "explanation": "Vrai : une faille peut coûter cher à l'entreprise, un nom de variable mal choisi, beaucoup moins."
+                  },
+                  {
+                    "text": "Un bon reviewer doit reformuler ses remarques sous forme de questions plutôt que d'affirmations péremptoires.",
+                    "answer": true,
+                    "explanation": "Vrai : « Pourquoi pas une boucle for ici ? » invite au dialogue, là où « Change ça » ferme la discussion."
+                  },
+                  {
+                    "text": "La performance du code doit toujours primer sur sa lisibilité, même dans un code métier simple.",
+                    "answer": false,
+                    "explanation": "Faux : sauf contrainte réelle, un code lisible et maintenable vaut souvent mieux qu'une micro-optimisation illisible."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : méthode d'analyse",
+            "summary": "Évaluer la capacité à identifier les problèmes et à formuler des commentaires structurés.",
+            "gameKind": null,
+            "content": {
+              "intro": "Enfilez votre casquette de détective du code : ce quiz teste votre méthode d'analyse, pas votre feeling du moment !",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Parmi ces éléments, lequel fait partie des 5 axes de la grille d'analyse d'une code review ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "La performance du code",
+                      "correct": true,
+                      "rationale": "Exact, la performance est un des 5 axes, avec lisibilité, correction fonctionnelle, sécurité et couverture de tests."
+                    },
+                    {
+                      "text": "La taille de l'équipe projet",
+                      "correct": false,
+                      "rationale": "Ce n'est pas un critère d'analyse du code lui-même, mais une donnée organisationnelle."
+                    },
+                    {
+                      "text": "La popularité du framework utilisé",
+                      "correct": false,
+                      "rationale": "Ce critère n'entre pas dans la grille d'analyse, qui se concentre sur la qualité intrinsèque du code."
+                    },
+                    {
+                      "text": "Le nombre de commits de l'auteur",
+                      "correct": false,
+                      "rationale": "La grille évalue le code produit, pas l'historique de contribution de la personne."
+                    }
+                  ],
+                  "explanation": "Les 5 axes à vérifier systématiquement sont : lisibilité, correction fonctionnelle, sécurité, performance et couverture de tests. Une grille complète évite de reviewer au hasard.",
+                  "hint": "Pensez aux critères qui concernent directement la qualité du code, pas l'équipe ou les outils.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Quelle structure est recommandée pour rédiger un commentaire de review constructif ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Impact, blocage, fermeture",
+                      "correct": false,
+                      "rationale": "Cette séquence ne propose aucune solution et termine la discussion au lieu de la faire avancer."
+                    },
+                    {
+                      "text": "Critique, ordre, sanction",
+                      "correct": false,
+                      "rationale": "Cette structure est autoritaire et ne laisse pas de place à l'explication ni à la proposition constructive."
+                    },
+                    {
+                      "text": "Constat, impact, suggestion",
+                      "correct": true,
+                      "rationale": "C'est la structure enseignée : décrire ce qu'on observe, expliquer pourquoi c'est un problème, puis proposer une solution."
+                    },
+                    {
+                      "text": "Suggestion uniquement, sans contexte",
+                      "correct": false,
+                      "rationale": "Sans constat ni impact, la personne ne comprend pas pourquoi le changement est demandé."
+                    }
+                  ],
+                  "explanation": "Constat → impact → suggestion : on décrit le fait, on explique la conséquence, puis on propose une piste. C'est la recette d'un commentaire qui fait progresser plutôt que démoraliser.",
+                  "hint": "La bonne structure commence toujours par décrire un fait observable, sans jugement.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Un développeur a choisi un style de nommage de variable différent du vôtre, sans aucun impact sur la lisibilité ou la robustesse du code. Comment formuler votre commentaire ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "En l'ignorant complètement même si vous avez un avis",
+                      "correct": false,
+                      "rationale": "On peut partager son avis, à condition de le présenter comme optionnel plutôt que de ne rien dire."
+                    },
+                    {
+                      "text": "Comme une suggestion facultative",
+                      "correct": true,
+                      "rationale": "Sans impact fonctionnel, il s'agit d'une préférence personnelle : c'est le cas typique de la suggestion non bloquante."
+                    },
+                    {
+                      "text": "En l'imposant comme une règle d'équipe définitive",
+                      "correct": false,
+                      "rationale": "Imposer une préférence personnelle comme règle absolue sans discussion d'équipe est excessif."
+                    },
+                    {
+                      "text": "Comme un blocage empêchant la fusion de la pull request",
+                      "correct": false,
+                      "rationale": "Bloquer pour une préférence stylistique sans impact réel est une erreur fréquente qui démotive sans valeur ajoutée."
+                    }
+                  ],
+                  "explanation": "Tout ce qui ne menace ni la correction, ni la sécurité, ni la maintenabilité reste une suggestion. Réserver le blocage aux vrais problèmes évite l'épuisement des relectures.",
+                  "hint": "Demandez-vous : ce point empêche-t-il le code de fonctionner correctement ou en sécurité ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "multiple",
+                  "question": "Parmi ces remarques de review, lesquelles relèvent de la catégorie sécurité ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "« Cette boucle pourrait être remplacée par un map pour plus de clarté »",
+                      "correct": false,
+                      "rationale": "C'est une remarque de lisibilité, pas de sécurité : elle concerne la forme du code, pas une vulnérabilité."
+                    },
+                    {
+                      "text": "« Le nom de variable 'x' n'est pas explicite »",
+                      "correct": false,
+                      "rationale": "C'est également une remarque de lisibilité, sans lien avec une menace de sécurité."
+                    },
+                    {
+                      "text": "« Cette requête SQL concatène l'entrée utilisateur sans échappement »",
+                      "correct": true,
+                      "rationale": "C'est une faille d'injection SQL classique, donc un problème de sécurité."
+                    },
+                    {
+                      "text": "« Le mot de passe est écrit en clair dans les logs »",
+                      "correct": true,
+                      "rationale": "Exposer un secret en clair dans les logs est une fuite d'information, donc un problème de sécurité."
+                    }
+                  ],
+                  "explanation": "Injection SQL et exposition de secrets touchent directement à la protection des données : ce sont des remarques de sécurité. Les questions de nommage ou de style relèvent elles de la lisibilité.",
+                  "hint": "Demandez-vous si l'erreur pourrait être exploitée par un attaquant ou exposer une donnée sensible.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "truefalse",
+                  "question": "Il faut toujours bloquer une pull request dès qu'une remarque de style de code, même mineure, est détectée.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Bloquer systématiquement pour du style mineur ralentit l'équipe sans justification, c'est l'inverse de la bonne pratique enseignée."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Une remarque de style mineure doit généralement rester une suggestion facultative, le blocage étant réservé aux vrais problèmes de correction, sécurité ou robustesse."
+                    }
+                  ],
+                  "explanation": "Le blocage systématique sur du style use l'énergie de l'équipe pour peu de valeur. On réserve le blocage aux problèmes qui menacent réellement le fonctionnement ou la sécurité du code.",
+                  "hint": "Repensez à la distinction entre suggestion et blocage vue dans la leçon précédente.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "En reviewant cet extrait, quel axe de la grille d'analyse est concerné par le problème principal ?",
+                  "code": "def get_user(user_id):\n    query = \"SELECT * FROM users WHERE id = '\" + user_id + \"'\"\n    cursor.execute(query)\n    return cursor.fetchone()",
+                  "codeLanguage": "python",
+                  "options": [
+                    {
+                      "text": "Lisibilité",
+                      "correct": false,
+                      "rationale": "Le code est plutôt lisible ; le vrai souci n'est pas la clarté mais la vulnérabilité introduite par la concatération."
+                    },
+                    {
+                      "text": "Couverture de tests",
+                      "correct": false,
+                      "rationale": "Le code pourrait être testé sans révéler ce problème, car l'injection dépend de la valeur fournie en entrée, pas de l'absence de tests."
+                    },
+                    {
+                      "text": "Performance",
+                      "correct": false,
+                      "rationale": "Cette fonction n'a pas de problème de performance évident : la requête reste simple et unitaire."
+                    },
+                    {
+                      "text": "Sécurité",
+                      "correct": true,
+                      "rationale": "La concaténation directe de user_id dans la requête SQL ouvre la porte à une injection SQL, un problème de sécurité majeur."
+                    }
+                  ],
+                  "explanation": "Construire une requête SQL par concatenation de chaînes avec une entrée utilisateur permet à un attaquant d'injecter du SQL arbitraire. Il faut utiliser des requêtes paramétrées pour corriger ce problème de sécurité.",
+                  "hint": "Regardez comment la variable user_id est insérée dans la requête SQL.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Encadrer et faire grandir l'équipe",
+        "description": "Utiliser la review comme outil de mentorat et de communication.",
+        "emoji": "🤝",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Le feedback qui fait avancer",
+            "summary": "Principes du feedback bienveillant et ferme : factuel, orienté solution, séparer la personne du code, valoriser les progrès.",
+            "gameKind": null,
+            "content": {
+              "intro": "Un commentaire de review peut faire grandir un développeur... ou le faire fuir vers une autre boîte. Quelle est la différence entre un feedback qui motive et un feedback qui démoralise ? Suivez-moi, on décortique ça. 🦉",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎯",
+                  "title": "Deux commentaires, deux destins",
+                  "markdown": "Imaginez deux reviewers face au même bug.\n\n**Reviewer A** écrit : *\"Ce code est n'importe quoi, c'est du grand classique chez toi.\"*\n\n**Reviewer B** écrit : *\"Cette fonction retourne `null` si la liste est vide (ligne 42), ce qui va faire planter l'appelant. On pourrait retourner une liste vide par défaut, qu'en penses-tu ?\"*\n\nMême bug. Même gravité. Mais un seul de ces deux commentaires va être lu, compris, corrigé **et retenu pour la prochaine fois**.\n\nLe second developpeur va probablement :\n- comprendre exactement où est le problème,\n- comprendre pourquoi c'est un problème,\n- avoir une piste pour le résoudre,\n- ne pas se sentir jugé en tant que personne.\n\nLe premier, lui, va surtout retenir qu'on l'a vexé. Le bug ? Il sera corrigé à contrecœur, sans rien apprendre.\n\nLa code review n'est pas un tribunal où l'on juge des personnes. C'est un outil de **transmission**. Et comme tout outil, il se manie avec une technique précise. C'est justement ce qu'on va apprendre aujourd'hui : comment transformer un commentaire en véritable levier de progression, sans jamais perdre en exigence."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧩",
+                  "title": "Les 4 piliers du feedback FORT",
+                  "markdown": "Un feedback qui fait avancer repose sur **quatre principes** simples à retenir, mais faciles à oublier sous la pression d'un deadline.\n\n**1. Factuel**\nOn décrit ce qu'on observe, pas ce qu'on suppose. \"Cette variable n'est jamais réassignée\" plutôt que \"tu n'as pas réfléchi à ce code\".\n\n**2. Orienté solution**\nUn problème sans piste, c'est une porte fermée. On accompagne la critique d'une suggestion, ou au moins d'une question qui oriente : \"Et si on extrayait cette logique dans une fonction dédiée ?\"\n\n**3. Séparer la personne du code**\nLe code a des défauts. Pas la personne. On dit \"cette fonction est difficile à tester\", jamais \"tu écris du code difficile à tester\". Une nuance de mots, un monde de différence dans la réception.\n\n**4. Valoriser les progrès**\nUn feedback qui ne pointe que les erreurs donne l'impression qu'on ne fait jamais rien de bien. Signaler ce qui est réussi — une bonne nomenclature, un test bien pensé — ancre les bonnes pratiques et équilibre la balance.\n\n| Principe | Mauvais réflexe | Bon réflexe |\n|---|---|---|\n| Factuel | \"C'est du code sale\" | \"Cette méthode fait 120 lignes\" |\n| Solution | \"Ça ne marche pas\" | \"On pourrait valider l'input avant\" |\n| Personne/code | \"Tu es négligent\" | \"Cette partie manque de gestion d'erreur\" |\n| Progrès | Silence sur le positif | \"Bonne idée d'avoir isolé ce cas limite\" |\n\nCes quatre piliers ne s'opposent pas à l'exigence. Ils la rendent **efficace**."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "👨‍🍳",
+                  "title": "Le chef cuisinier, pas le critique gastronomique assassin",
+                  "markdown": "Pensez à un **chef de cuisine** qui forme un jeune commis.\n\nLe mauvais chef goûte le plat et lâche : *\"C'est immangeable, tu ne sais pas cuisiner.\"* Le commis se décourage, ne sait pas quoi changer, et recommence probablement la même erreur demain.\n\nLe bon chef, lui, goûte et dit : *\"La sauce est trop salée, tu as dû doubler la quantité de sel par rapport à la recette. La prochaine fois, goûte à mi-cuisson. Sinon, ta cuisson de la viande est parfaite, continue comme ça.\"*\n\nRemarquez la structure :\n- **le fait** (trop salé),\n- **la cause probable** (dosage),\n- **la solution** (goûter en cours de route),\n- **le compliment ciblé** (la cuisson).\n\nUn reviewer agit exactement comme ce second chef. Le code, c'est le plat. Le développeur, c'est le commis en formation. On ne juge jamais la personne sur un plat raté — on l'aide à comprendre **pourquoi** c'est raté et **comment** l'améliorer la prochaine fois.\n\nEt comme un bon chef ne note que les plats, jamais les cuisiniers eux-mêmes, un bon reviewer commente des lignes de code, jamais des compétences supposées. La nuance change tout : elle transforme une sanction en leçon."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💬",
+                  "title": "Avant / après : la transformation d'un commentaire",
+                  "markdown": "Voici un cas réel de review, reformulé selon nos quatre piliers.\n\n**Commentaire original (à éviter) :**\n```\nCe code est bancal, encore une fonction fourre-tout.\nIl faudrait revoir ta façon de structurer.\n```\n\nProblèmes : pas factuel (\"bancal\" ne dit rien de précis), pas de solution concrète, attaque la personne (\"ta façon de structurer\"), zéro valorisation.\n\n**Version reformulée (feedback FORT) :**\n```\nCette fonction gère à la fois la validation, l'appel\nréseau et la mise en forme du résultat (lignes 15-48).\nÇa la rend difficile à tester isolément.\n\nQu'en penses-tu si on séparait ces trois responsabilités\nen trois fonctions distinctes ? Ça faciliterait les tests\nunitaires qu'on vient de mettre en place.\n\nPar ailleurs, le nommage des variables est très clair,\nça a facilité ma lecture du reste du fichier.\n```\n\nRegardez la différence :\n- **Factuel** : on cite des lignes précises et un comportement observable.\n- **Solution** : une piste concrète (séparer les responsabilités) reliée à un objectif commun (les tests).\n- **Personne/code** : on parle de \"cette fonction\", jamais de \"toi\".\n- **Progrès** : le compliment final sur le nommage n'est pas gratuit, il est ciblé et vrai.\n\nMême contenu critique, réception radicalement différente."
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "💡",
+                  "title": "SBI : un modèle emprunté au management",
+                  "markdown": "Le modèle **SBI** (Situation – Behavior – Impact, soit Situation – Comportement – Impact) est une technique de feedback popularisée par le Center for Creative Leadership, un institut américain spécialisé en leadership. Elle est largement utilisée en management, et elle s'applique remarquablement bien à la code review.\n\nLe principe : structurer chaque remarque en trois temps.\n\n- **Situation** : où et quand ? *\"Dans la fonction `calculerTotal`, ligne 23...\"*\n- **Behavior (comportement)** : quoi, concrètement ? *\"...la boucle recalcule la TVA à chaque itération...\"*\n- **Impact** : quelle conséquence ? *\"...ce qui multiplie le temps de traitement par le nombre d'articles.\"*\n\nCette structure force naturellement à être **factuel** (on décrit un fait situé) et évite l'attaque personnelle, puisqu'on ne parle jamais de l'intention ou du caractère de la personne, seulement d'un comportement observable et de sa conséquence.\n\nLe fun fact : cette méthode a été conçue à l'origine pour des retours entre managers et salariés, pas pour du code. Mais elle fonctionne presque mieux en review, parce que le code est encore plus \"factuel\" qu'un comportement humain : une ligne, un fichier, un résultat mesurable. Difficile de se perdre dans l'interprétation quand on peut littéralement pointer le numéro de ligne."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du \"sandwich\" mal exécuté",
+                  "markdown": "Beaucoup de reviewers ont entendu parler de la technique du \"sandwich\" : un compliment, une critique, un compliment. Bien utilisée, elle équilibre le feedback. Mal utilisée, elle devient contre-productive.\n\n**Les pièges classiques à éviter :**\n\n- **Le compliment vide de sens.** \"C'est globalement pas mal\" avant une liste de dix critiques détaillées : la personne sent l'artifice et ne retient que les reproches.\n- **La critique noyée dans le flou.** \"Il y a quelques trucs à revoir\" sans préciser quoi : frustrant, car rien n'est actionnable.\n- **Le \"mais\" qui annule tout.** \"C'est bien écrit, **mais** l'architecture est à refaire entièrement\" : le \"mais\" efface mentalement tout ce qui précède. Mieux vaut \"et\" ou deux phrases séparées.\n- **Trop de reviews, zéro reconnaissance.** Si chaque review ne contient que des points à corriger, même formulés poliment, le développeur finit par associer la review à une punition récurrente.\n- **La fausse question.** \"Tu ne penses pas que ce serait mieux comme ça ?\" est une affirmation déguisée en question. Si vous avez un avis tranché, dites-le clairement, avec vos arguments.\n\nLe bon réflexe : la valorisation doit être **spécifique et sincère**, pas une formule de politesse automatique collée en début de commentaire."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "📌",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Le feedback qui fait avancer repose sur un équilibre entre **exigence** et **respect**, jamais sur un compromis entre les deux.\n\n**Les 4 piliers à appliquer systématiquement :**\n\n1. **Factuel** — on décrit des lignes, des comportements observables, pas des impressions.\n2. **Orienté solution** — chaque critique s'accompagne d'une piste ou d'une question ouverte.\n3. **Personne ≠ code** — on commente \"cette fonction\", jamais \"toi\".\n4. **Valoriser les progrès** — un point positif précis et sincère, pas une formule creuse.\n\n**L'outil concret à garder sous la main :** le modèle **SBI** (Situation, Behavior, Impact) pour structurer n'importe quelle remarque difficile à formuler.\n\n**Le piège numéro un :** le faux compliment suivi d'un \"mais\" qui efface tout ce qui précède.\n\nUn bon reviewer n'est pas celui qui trouve le plus de bugs. C'est celui dont les remarques sont **comprises, appliquées, et retenues** pour la prochaine fois. La semaine prochaine, on verra comment adapter cette posture quand un désaccord technique s'installe — et comment transformer un conflit en opportunité de mentorat."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Lequel de ces commentaires respecte le principe \"séparer la personne du code\" ?",
+                  "options": [
+                    "\"Tu es trop brouillon dans ta façon de coder.\"",
+                    "\"Cette fonction mélange plusieurs responsabilités, ce qui la rend difficile à tester.\"",
+                    "\"Encore un code bâclé, comme d'habitude.\"",
+                    "\"Ce code est n'importe quoi.\""
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La seconde formulation décrit un défaut du code (\"cette fonction\") sans jamais juger la personne qui l'a écrit. Les autres options attaquent directement le développeur plutôt que son travail."
+                },
+                {
+                  "question": "À quoi sert principalement le modèle SBI (Situation – Behavior – Impact) en code review ?",
+                  "options": [
+                    "À calculer automatiquement un score de qualité du code",
+                    "À structurer un commentaire de façon factuelle en reliant un comportement précis à sa conséquence concrète",
+                    "À remplacer complètement les outils d'analyse statique de code",
+                    "À décider qui doit reviewer quel fichier dans l'équipe"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Le modèle SBI aide à formuler un feedback en trois temps : où/quand (Situation), quoi concrètement (Behavior), et quelle conséquence (Impact). Cela force à rester factuel et évite les jugements sur la personne."
+                }
+              ],
+              "keyTakeaways": [
+                "Un feedback efficace est factuel : il décrit des lignes et des comportements observables, pas des impressions générales.",
+                "Chaque critique doit s'accompagner d'une piste de solution ou d'une question ouverte, sinon elle n'est pas actionnable.",
+                "On commente toujours le code (\"cette fonction\"), jamais la personne (\"tu\"), pour garder la review constructive.",
+                "Valoriser les progrès doit être spécifique et sincère, pas une formule de politesse automatique.",
+                "Le modèle SBI (Situation, Behavior, Impact) est un outil fiable pour structurer n'importe quel commentaire délicat."
+              ],
+              "mnemonic": "Un feedback FORT : Factuel, Orienté solution, Respecte la personne (en visant le code), Tourné vers les progrès. Pensez-y comme un chef qui goûte le plat, jamais le cuisinier."
+            }
+          },
+          {
+            "type": "game",
+            "title": "Les étapes d'une review réussie",
+            "summary": "Remettre dans l'ordre les étapes d'une review : lecture du contexte, analyse, commentaires, échange, validation.",
+            "gameKind": "order",
+            "content": {
+              "intro": "Une review efficace suit une partition bien précise. À toi d'accorder les violons en remettant chaque étape à sa juste place !",
+              "game": {
+                "kind": "order",
+                "prompt": "Remets dans l'ordre chronologique les 5 étapes d'une code review réussie :",
+                "items": [
+                  "S'imprégner du contexte (lire le ticket et l'intention de la pull request)",
+                  "Analyser le code en profondeur (architecture, logique métier et tests)",
+                  "Rédiger des retours constructifs (factuels et orientés solution)",
+                  "Échanger avec l'auteur (discuter des arbitrages et vérifier les ajustements)",
+                  "Valider et approuver la modification une fois les doutes levés"
+                ],
+                "explanation": "Pour accompagner un développeur sans précipitation, chaque étape s'appuie logiquement sur la précédente :\n\n1. **Le contexte** : sans comprendre le problème métier à résoudre, impossible de juger si la solution technique est la bonne.\n2. **L'analyse** : on étudie la logique d'ensemble et les tests avant de traquer les petits détails.\n3. **La rédaction** : on applique le feedback FORT (factuel, orienté solution, séparant la personne du code).\n4. **L'échange** : la review est un dialogue. L'auteur répond, clarifie ses choix et applique les corrections convenues.\n5. **La validation** : c'est l'aboutissement naturel une fois que tout le monde est aligné."
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Formulations à éviter et à privilégier",
+            "summary": "Fiches comparant phrases maladroites et reformulations constructives pour les commentaires de review.",
+            "gameKind": null,
+            "content": {
+              "intro": "8 phrases toxiques à bannir de vos reviews, et leurs remplaçantes bienveillantes 🦉",
+              "cards": [
+                {
+                  "front": "❌ \"Ce code est n'importe quoi\"",
+                  "back": "✅ \"Cette fonction retourne null si la liste est vide (ligne 42), ce qui plante l'appelant.\" Un fait précis vaut mille jugements vagues.",
+                  "emoji": "🎯"
+                },
+                {
+                  "front": "❌ \"Tu n'as pas réfléchi à ce code\"",
+                  "back": "✅ \"Cette variable n'est jamais réassignée.\" On décrit l'observation, jamais l'intention supposée de la personne.",
+                  "emoji": "🔍"
+                },
+                {
+                  "front": "❌ \"Ça ne marche pas\"",
+                  "back": "✅ \"On pourrait valider l'input avant l'appel réseau ?\" Une critique sans piste de solution est une porte fermée.",
+                  "emoji": "🚪"
+                },
+                {
+                  "front": "❌ \"Tu es négligent\"",
+                  "back": "✅ \"Cette partie manque de gestion d'erreur.\" On juge le code, jamais la personne : une fonction a des défauts, pas un humain.",
+                  "emoji": "🧑‍💻"
+                },
+                {
+                  "front": "❌ \"C'est bien écrit, mais l'architecture est à refaire\"",
+                  "back": "✅ Évitez le \"mais\" qui annule tout le compliment précédent. Préférez deux phrases séparées, ou \"et\".",
+                  "emoji": "⚖️"
+                },
+                {
+                  "front": "❌ \"Tu ne penses pas que ce serait mieux comme ça ?\"",
+                  "back": "✅ Si vous avez un avis tranché, dites-le avec vos arguments. La fausse question est une affirmation déguisée, et ça se sent.",
+                  "emoji": "🎭"
+                },
+                {
+                  "front": "❌ \"C'est globalement pas mal\" (avant 10 critiques)",
+                  "back": "✅ Un compliment spécifique et sincère, par exemple sur un nommage clair. Le compliment vide sonne comme un artifice qu'on oublie vite.",
+                  "emoji": "🍯"
+                },
+                {
+                  "front": "Structure SBI, c'est quoi ?",
+                  "back": "**S**ituation (où/quand) + **B**ehavior (quel comportement observé) + **I**mpact (quelle conséquence). Un modèle emprunté au management, parfait pour les remarques délicates.",
+                  "emoji": "🧩"
+                }
+              ]
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "Gérer les désaccords et mentorer",
+            "summary": "Techniques pour désamorcer un conflit technique, savoir lâcher du lest, utiliser la review pour transmettre des compétences aux juniors.",
+            "gameKind": null,
+            "content": {
+              "intro": "Une pull request innocente peut déclencher une guerre de tranchées en commentaires. Comment transformer un désaccord technique en moment de mentorat plutôt qu'en bataille d'ego ?",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🔥",
+                  "title": "La PR qui part en vrille",
+                  "markdown": "Dix-huit heures. Une pull request anodine sur un algorithme de tri. Premier commentaire : \"Je ne suis pas d'accord avec cette approche.\" Réponse : \"C'est pourtant la plus performante.\" Trois échanges plus tard, deux développeurs s'écrivent des pavés de texte, chacun convaincu d'avoir raison, et le troisième membre de l'équipe regarde la scène sans oser intervenir.\n\nCe scénario, vous l'avez probablement déjà vécu. **Un désaccord technique mal géré coûte cher** :\n\n- du temps (la PR traîne, les autres tickets attendent),\n- de la confiance (le junior n'ose plus proposer d'idées),\n- de la qualité (par lassitude, on finit par merger n'importe comment).\n\nEt pourtant, ce même désaccord, bien encadré, peut devenir **le meilleur moment d'apprentissage de la semaine**. La différence ne tient pas au sujet du débat, mais à la façon de le mener.\n\nAlors, comment désamorcer sans désarmer ? Et comment transformer cette tension en occasion de faire grandir quelqu'un ? C'est exactement ce qu'on va outiller maintenant."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🧭",
+                  "title": "Cinq réflexes pour désamorcer un conflit technique",
+                  "markdown": "Un désaccord qui dégénère suit presque toujours le même schéma : affirmation, contre-affirmation, escalade. Voici comment casser cette spirale.\n\n**1. Reformulez en question, pas en jugement**\nAu lieu de \"Ta solution est mauvaise\", demandez : \"Qu'est-ce qui t'a fait choisir cette approche ?\" Vous obtenez du contexte, et l'autre ne se sent pas attaqué.\n\n**2. Appuyez-vous sur un référentiel commun**\nConvention de code, ADR (*Architecture Decision Record*), style guide d'équipe. Le débat ne devient plus \"ton avis contre le mien\", mais \"ce que l'équipe a collectivement décidé\".\n\n**3. Proposez un test plutôt qu'une opinion**\n\"Et si on mesurait la perf réelle avant de trancher ?\" Les faits calment les egos mieux que les arguments.\n\n**4. Time-boxez le débat écrit**\nPassé 10 minutes d'échanges en commentaires, basculez en appel ou en message direct. L'écrit amplifie les tensions, la voix les apaise.\n\n**5. Sachez lâcher du lest**\nToutes les batailles ne valent pas la peine. Distinguez :\n\n| Type d'enjeu | Exemple | Faut-il insister ? |\n|---|---|---|\n| Structurant | sécurité, architecture, dette technique | Oui |\n| Cosmétique | nommage, style, formatage | Rarement |\n\nSe battre sur tout épuise votre crédibilité de reviewer."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🗺️",
+                  "title": "Le GPS et les deux itinéraires",
+                  "markdown": "Imaginez deux itinéraires GPS vers la même destination. Le vôtre passe par l'autoroute, celui du collègue par une départementale un peu plus lente mais sans péage. **Les deux arrivent à bon port.**\n\nUn désaccord technique ressemble souvent à ça : deux chemins différents vers le même objectif (code qui fonctionne, lisible, maintenable). Si l'itinéraire du développeur arrive à destination, sans détour dangereux (bug, faille de sécurité, dette critique), **pourquoi imposer absolument le vôtre ?**\n\nLe reviewer n'est pas le conducteur unique autorisé à choisir la route. Il est plutôt comme un copilote expérimenté : il signale les dangers réels (\"attention, ce pont est fermé\" = ce code va créer un bug en prod), mais il n'a pas besoin de dicter chaque virage.\n\nÀ l'inverse, pensez à l'arbitre de football. Il applique le règlement, pas sa préférence personnelle pour telle équipe. **Un bon reviewer tranche selon des règles partagées (le référentiel d'équipe), pas selon son goût du jour.**\n\nCette posture change tout : vous passez de \"j'ai raison parce que je suis senior\" à \"voici pourquoi cette route comporte un risque objectif\". Le ton baisse, l'écoute remonte."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "💬",
+                  "title": "Avant / après : un commentaire qui mentore vraiment",
+                  "markdown": "Voici un désaccord réel, en deux versions.\n\n**Version qui envenime :**\n```text\nNon, ta boucle imbriquée est inefficace. Utilise un Map comme je t'ai déjà dit de faire.\n```\nRésultat : le junior se sent jugé, se referme, et merge sans comprendre pourquoi.\n\n**Version qui mentore :**\n```text\nJ'ai une question sur la boucle imbriquée lignes 24-31 :\navec 10 000 éléments, on tombe en complexité O(n²).\n\nAs-tu envisagé un Map pour l'indexation ? Je te montre\nun micro-exemple si ça t'aide :\n\nconst index = new Map(items.map(i => [i.id, i]));\n\nCurieux de savoir si tu avais une contrainte que je ne vois pas !\n```\n\nLa différence tient à trois choses :\n\n- **le fait** (complexité O(n²)) remplace le jugement (\"inefficace\"),\n- **une question** ouvre la porte à un échange, pas à une soumission,\n- **une proposition concrète** transmet la compétence au lieu de simplement corriger.\n\nSi le junior répond \"j'avais une contrainte de compatibilité navigateur\", vous apprenez quelque chose aussi. **Le mentorat circule dans les deux sens.**"
+                },
+                {
+                  "kind": "funfact",
+                  "emoji": "🤓",
+                  "title": "Le syndrome de l'abri à vélo",
+                  "markdown": "Il existe un terme pour désigner ces débats interminables sur des détails sans enjeu réel : le **\"bikeshedding\"**.\n\nL'expression vient de la **loi de la trivialité de Parkinson**, formulée par l'historien naval britannique Cyril Northcote Parkinson en 1957. Son exemple : un comité doit approuver la construction d'une centrale nucléaire (projet complexe, personne ne comprend vraiment les détails techniques) et, dans la même réunion, la construction d'un abri à vélos pour le personnel.\n\nRésultat ? La centrale est validée en quelques minutes, faute de compétences pour la contester. **L'abri à vélos, lui, déclenche vingt minutes de débat passionné** sur la couleur du toit, parce que tout le monde a un avis sur un sujet simple.\n\nEn code review, c'est exactement ce qui se passe quand une PR complexe sur l'architecture passe sans un mot, mais qu'un débat de quinze messages éclate sur le nommage d'une variable.\n\n**Le réflexe à adopter** : si vous sentez un débat s'éterniser sur un point mineur, demandez-vous \"est-ce qu'on fait du bikeshedding ?\" Souvent, la réponse honnête permet de clore le sujet en une phrase."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du mentor qui corrige à la place",
+                  "markdown": "Un piège classique chez les reviewers expérimentés : **vouloir bien faire en corrigeant soi-même le code**, plutôt que de laisser le développeur essayer.\n\n```text\n\"Laisse, je corrige directement, ça ira plus vite.\"\n```\n\nSur le moment, ça paraît efficace. À long terme, c'est un désastre de mentorat :\n\n- **le junior n'apprend rien** : il voit la solution, pas le raisonnement qui y mène,\n- **il n'ose plus proposer** : pourquoi essayer si le senior reprend toujours la main ?,\n- **vous devenez un goulot d'étranglement** : toutes les décisions finissent par passer par vous.\n\nLe bon réflexe : **indiquer le problème, pas la solution complète**, et laisser la personne chercher.\n\n```text\nCette fonction gère trois responsabilités différentes\n(validation, calcul, affichage). Peux-tu regarder comment\nla scinder ? Je suis dispo si tu veux en discuter avant\nde retoucher.\n```\n\nAutre piège lié : **l'autorité implicite qui écrase le débat**. Un junior n'ose souvent pas contredire un senior, même quand il a raison. Si vous sentez une hésitation, posez explicitement la question : \"Tu as l'air pas totalement convaincu, dis-moi ce qui te gêne.\" Cette ouverture vaut plus que n'importe quel argument technique."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🏁",
+                  "title": "Ce qu'il faut retenir",
+                  "markdown": "Gérer un désaccord en review, c'est un exercice d'équilibriste entre rigueur technique et intelligence relationnelle.\n\n**Les cinq réflexes à garder sous la main :**\n\n1. **Reformuler en question** plutôt qu'en jugement, pour comprendre avant de trancher.\n2. **S'appuyer sur un référentiel commun** (style guide, ADR) pour sortir du conflit de personnes.\n3. **Tester plutôt qu'argumenter** quand c'est possible : les faits calment les egos.\n4. **Time-boxer les débats écrits**, basculer à l'oral si ça s'enlise.\n5. **Lâcher du lest sur les enjeux cosmétiques**, insister uniquement sur les enjeux structurants.\n\n**Et côté mentorat :**\n\n- Indiquez le problème, laissez chercher la solution.\n- Attention au bikeshedding : un débat interminable sur un détail trivial cache souvent l'absence d'enjeu réel.\n- Un junior silencieux n'est pas forcément convaincu : donnez-lui explicitement la permission de contester.\n\nUn bon reviewer n'est pas celui qui gagne tous les débats. C'est celui qui en sort avec une équipe plus compétente et plus confiante qu'avant la discussion."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Un désaccord porte uniquement sur le nommage d'une variable, sans impact sur la sécurité ni la performance. Quelle attitude privilégier ?",
+                  "options": [
+                    "Imposer votre convention car vous êtes le reviewer senior",
+                    "Accepter la proposition du développeur, l'enjeu étant cosmétique",
+                    "Bloquer la PR jusqu'à obtenir un accord unanime"
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Les enjeux cosmétiques (nommage, style) ne justifient pas un bras de fer. Réservez votre énergie de reviewer aux enjeux structurants comme la sécurité ou l'architecture."
+                },
+                {
+                  "question": "Que désigne le terme \"bikeshedding\" en référence à la loi de la trivialité de Parkinson ?",
+                  "options": [
+                    "La tendance à débattre longuement de détails triviaux plutôt que des enjeux importants",
+                    "Une technique pour reformuler un commentaire de review",
+                    "Un outil de mesure automatique de la qualité du code"
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "L'exemple historique de Parkinson montre qu'un comité valide vite un projet complexe incompris, mais débat longuement d'un sujet simple comme la couleur d'un abri à vélos. En review, repérez ce schéma pour ne pas vous épuiser sur des détails mineurs."
+                }
+              ],
+              "keyTakeaways": [
+                "Distinguez toujours enjeux structurants (sécurité, architecture) et enjeux de goût (style, nommage) avant de vous engager dans un débat.",
+                "Un référentiel commun (style guide, ADR) transforme un conflit de personnes en question collective déjà tranchée.",
+                "Reformuler en question plutôt qu'en jugement ouvre le dialogue au lieu de le fermer.",
+                "Mentorer, c'est indiquer le problème et laisser chercher la solution, pas corriger à la place de l'autre.",
+                "Un silence de junior n'est pas un accord : donnez-lui explicitement l'autorisation de contester."
+              ],
+              "mnemonic": "Face à un désaccord, pensez RRL : Référentiel commun, Reformulation en question, Lâcher-prise sur le cosmétique (sauf si la prod est en feu, là on négocie moins)."
+            }
+          },
+          {
+            "type": "code",
+            "title": "Réécrire un commentaire maladroit",
+            "summary": "Transformer des commentaires de review agressifs ou vagues en retours constructifs et actionnables.",
+            "gameKind": null,
+            "content": {
+              "language": "javascript",
+              "mission": "## Contexte\n\nVous encadrez une petite équipe de développement. Un reviewer un peu speed a laissé des commentaires de code review... disons **énergiques**. Trop vagues, trop secs, parfois carrément blessants. Votre mission : construire une fonction qui **détecte et reformule** ces commentaires maladroits en feedback constructif, selon les 4 piliers vus en cours (factuel, orienté solution, séparer personne/code, valoriser).\n\n## Ce qu'il faut faire\n\nComplétez `transformerCommentaire(commentaire)` dans `review.js` :\n\n1. Si le commentaire contient le mot `\"tu\"` ou `\"ton\"` ou `\"ta\"` (insensible à la casse), on considère qu'il **attaque la personne** plutôt que le code : la fonction doit retourner `\"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\"`\n2. Si le commentaire est **trop vague** (moins de 20 caractères, espaces compris), la fonction doit retourner `\"Reformulation nécessaire : précisez la ligne et le comportement observé.\"`\n3. Sinon, le commentaire est jugé correct : la fonction doit retourner `\"Commentaire acceptable.\"`\n\nComplétez aussi `compterProblemes(commentaires)` qui reçoit un tableau de commentaires et retourne le **nombre** de commentaires qui nécessitent une reformulation (donc qui ne sont pas acceptables).\n\n### Exemples\n\n```js\ntransformerCommentaire(\"Ce code est n'importe quoi\")\n// -> \"Commentaire acceptable.\" (pas de tu/ton/ta, pas vague)\n\ntransformerCommentaire(\"Ton code est nul\")\n// -> \"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\"\n\ntransformerCommentaire(\"Bizarre\")\n// -> \"Reformulation nécessaire : précisez la ligne et le comportement observé.\"\n\ncompterProblemes([\"Ton code est nul\", \"Bizarre\", \"Cette fonction retourne null ligne 42, à corriger\"])\n// -> 2\n```",
+              "objectives": [
+                "La fonction transformerCommentaire détecte correctement les attaques personnelles (tu/ton/ta, insensible à la casse)",
+                "La fonction transformerCommentaire détecte correctement les commentaires trop vagues (moins de 20 caractères)",
+                "Un commentaire factuel et suffisamment long est jugé acceptable",
+                "La fonction compterProblemes retourne le bon nombre de commentaires à reformuler sur un tableau"
+              ],
+              "files": [
+                {
+                  "name": "review.js",
+                  "content": "// Transforme un commentaire de review en diagnostic.\n// Règles :\n// 1. Si le commentaire contient \"tu\", \"ton\" ou \"ta\" (insensible à la casse)\n//    -> \"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\"\n// 2. Sinon, si le commentaire fait moins de 20 caractères (espaces compris)\n//    -> \"Reformulation nécessaire : précisez la ligne et le comportement observé.\"\n// 3. Sinon\n//    -> \"Commentaire acceptable.\"\nfunction transformerCommentaire(commentaire) {\n  // TODO: implémenter la logique ci-dessus\n}\n\n// Reçoit un tableau de commentaires et retourne le nombre\n// de commentaires qui nécessitent une reformulation.\nfunction compterProblemes(commentaires) {\n  // TODO: utiliser transformerCommentaire pour chaque commentaire\n}\n\nmodule.exports = { transformerCommentaire, compterProblemes };\n",
+                  "readOnly": false
+                }
+              ],
+              "tests": "const { transformerCommentaire, compterProblemes } = require('./review');\n\ntest('attaque personnelle avec \"ton\"', () => {\n  expect(transformerCommentaire(\"Ton code est nul\")).toBe(\"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\");\n});\n\ntest('attaque personnelle avec \"Tu\" en majuscule', () => {\n  expect(transformerCommentaire(\"Tu n'as pas réfléchi\")).toBe(\"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\");\n});\n\ntest('attaque personnelle avec \"ta\"', () => {\n  expect(transformerCommentaire(\"Revois ta façon de structurer le code\")).toBe(\"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\");\n});\n\ntest('commentaire trop vague', () => {\n  expect(transformerCommentaire(\"Bizarre\")).toBe(\"Reformulation nécessaire : précisez la ligne et le comportement observé.\");\n});\n\ntest('commentaire factuel et suffisamment long accepté', () => {\n  expect(transformerCommentaire(\"Cette fonction retourne null ligne 42, à corriger\")).toBe(\"Commentaire acceptable.\");\n});\n\ntest('commentaire sans tu/ton/ta mais court quand meme', () => {\n  expect(transformerCommentaire(\"C'est n'importe quoi\")).toBe(\"Commentaire acceptable.\");\n});\n\ntest('compterProblemes compte bien les commentaires a reformuler', () => {\n  expect(compterProblemes([\"Ton code est nul\", \"Bizarre\", \"Cette fonction retourne null ligne 42, à corriger\"])).toBe(2);\n});\n\ntest('compterProblemes sur tableau sans probleme', () => {\n  expect(compterProblemes([\"Cette méthode fait 120 lignes, on la découpe ?\"])).toBe(0);\n});\n",
+              "hints": [
+                "Utilisez une expression régulière ou une recherche de sous-chaîne en minuscules pour détecter \"tu\", \"ton\" ou \"ta\" dans le commentaire, par exemple via commentaire.toLowerCase().includes(...).",
+                "Attention à l'ordre des conditions : vérifiez d'abord l'attaque personnelle, puis la longueur avec commentaire.length < 20.",
+                "Pour compterProblemes, parcourez le tableau avec filter ou reduce, en comparant le résultat de transformerCommentaire à \"Commentaire acceptable.\" pour savoir s'il faut incrémenter le compteur."
+              ],
+              "solution": [
+                {
+                  "name": "review.js",
+                  "content": "function transformerCommentaire(commentaire) {\n  const texte = commentaire.toLowerCase();\n  const contientAttaquePersonnelle = /\\btu\\b|\\bton\\b|\\bta\\b/.test(texte);\n\n  if (contientAttaquePersonnelle) {\n    return \"Reformulation nécessaire : évitez de vous adresser à la personne, parlez du code.\";\n  }\n\n  if (commentaire.length < 20) {\n    return \"Reformulation nécessaire : précisez la ligne et le comportement observé.\";\n  }\n\n  return \"Commentaire acceptable.\";\n}\n\nfunction compterProblemes(commentaires) {\n  return commentaires.filter(\n    (commentaire) => transformerCommentaire(commentaire) !== \"Commentaire acceptable.\"\n  ).length;\n}\n\nmodule.exports = { transformerCommentaire, compterProblemes };\n",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": null
+            }
+          },
+          {
+            "type": "quiz",
+            "title": "Quiz : communication et mentorat",
+            "summary": "Vérifier la maîtrise du feedback constructif et de la gestion des désaccords.",
+            "gameKind": null,
+            "content": {
+              "intro": "Une PR qui dégénère en pavés de texte à 18h, ça vous rappelle quelque chose ? Vérifions que votre feedback et votre diplomatie de reviewer sont au point.",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Parmi les quatre piliers du feedback FORT, lequel correspond à « décrire ce qu'on observe plutôt que ce qu'on suppose » ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Orienté solution",
+                      "correct": false,
+                      "rationale": "Ce pilier concerne le fait d'accompagner chaque critique d'une piste ou d'une question, pas la description du constat lui-même."
+                    },
+                    {
+                      "text": "Valoriser les progrès",
+                      "correct": false,
+                      "rationale": "Ce pilier consiste à signaler ce qui est réussi, ce qui est différent de décrire un problème de façon factuelle."
+                    },
+                    {
+                      "text": "Factuel",
+                      "correct": true,
+                      "rationale": "Exact : ce pilier consiste à s'appuyer sur des lignes et des comportements observables, pas sur des impressions ou des suppositions."
+                    },
+                    {
+                      "text": "Séparer la personne du code",
+                      "correct": false,
+                      "rationale": "Ce pilier vise à ne jamais juger l'auteur, mais il ne porte pas sur la nature factuelle de l'observation."
+                    }
+                  ],
+                  "explanation": "« Factuel » veut dire pointer un numéro de ligne, un comportement mesurable — pas une impression du type « ce code est bancal ». C'est la base sur laquelle les trois autres piliers s'appuient.",
+                  "hint": "Repensez à la différence entre « cette variable n'est jamais réassignée » et « tu n'as pas réfléchi ».",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "truefalse",
+                  "question": "Pour garder une review constructive, un bon reviewer commente le code plutôt que la personne : il dit « cette fonction est difficile à tester » plutôt que « tu écris du code difficile à tester ».",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": true,
+                      "rationale": "C'est exactement le pilier « séparer la personne du code » : on juge le code, jamais l'individu, pour éviter que la critique soit vécue comme une attaque personnelle."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": false,
+                      "rationale": "Incorrect : le module insiste précisément sur cette distinction, qui change radicalement la réception du feedback."
+                    }
+                  ],
+                  "explanation": "Une nuance de mots, un monde de différence : parler de « cette fonction » plutôt que de « toi » garde la porte ouverte au dialogue au lieu de braquer la personne.",
+                  "hint": "Relisez l'exemple du module sur une fonction difficile à tester.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "single",
+                  "question": "Que signifie l'acronyme SBI, cette technique emprunté au management pour structurer un feedback délicat ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Situation – Bénéfice – Interprétation",
+                      "correct": false,
+                      "rationale": "Le modèle exclut volontairement l'interprétation : il force à rester sur un comportement constatable, pas sur une supposition."
+                    },
+                    {
+                      "text": "Solution – Bénéfice – Impact",
+                      "correct": false,
+                      "rationale": "Cette formulation inverse l'ordre logique : le modèle part d'un constat, pas d'une solution déjà trouvée."
+                    },
+                    {
+                      "text": "Synthèse – Bénéfice – Interaction",
+                      "correct": false,
+                      "rationale": "Cet acronyme ne correspond à aucune des trois lettres du modèle SBI présenté dans le module."
+                    },
+                    {
+                      "text": "Situation – Behavior – Impact",
+                      "correct": true,
+                      "rationale": "Exact : on décrit où/quand (Situation), le comportement observé (Behavior), puis la conséquence concrète (Impact)."
+                    },
+                    {
+                      "text": "Situation – Bilan – Intention",
+                      "correct": false,
+                      "rationale": "Le modèle ne cherche jamais à deviner une intention : c'est justement ce qu'il permet d'éviter, en restant sur des faits observables."
+                    }
+                  ],
+                  "explanation": "Le modèle SBI, popularisé par le Center for Creative Leadership, force à rester factuel : une situation précise, un comportement observé, un impact mesurable. Difficile de dériver vers le jugement personnel avec cette structure.",
+                  "hint": "Les trois lettres correspondent à où/quand, quoi, et quelle conséquence.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Quel est le principal piège de la technique du « sandwich » (compliment-critique-compliment) quand elle est mal exécutée ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le sandwich impose de formuler exactement trois critiques distinctes",
+                      "correct": false,
+                      "rationale": "Le sandwich alterne compliment et critique, mais rien n'impose un nombre fixe de critiques."
+                    },
+                    {
+                      "text": "Il faut toujours commencer par la critique la plus sévère",
+                      "correct": false,
+                      "rationale": "Le module ne recommande jamais d'ordre strict basé sur la sévérité ; le problème vient de la sincérité et de la formulation, pas de l'ordre des critiques."
+                    },
+                    {
+                      "text": "Le sandwich interdit totalement de mentionner les points positifs",
+                      "correct": false,
+                      "rationale": "C'est l'inverse : le sandwich repose justement sur l'inclusion de points positifs, à condition qu'ils soient sincères et spécifiques."
+                    },
+                    {
+                      "text": "Le mot « mais » entre le compliment et la critique efface mentalement le compliment",
+                      "correct": true,
+                      "rationale": "Exact : « c'est bien écrit, mais l'architecture est à refaire » annule psychologiquement tout ce qui précède le « mais »."
+                    }
+                  ],
+                  "explanation": "Le « mais » agit comme une gomme mentale : tout ce qui le précède disparaît de la mémoire du lecteur. Mieux vaut séparer les deux idées par deux phrases, ou utiliser « et ».",
+                  "hint": "Pensez à la phrase « c'est bien écrit, mais l'architecture est à refaire ».",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "multiple",
+                  "question": "Parmi ces réflexes, lesquels sont recommandés pour désamorcer un désaccord technique en review ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Time-boxer le débat écrit et basculer à l'oral si ça traîne",
+                      "correct": true,
+                      "rationale": "Exact : l'écrit amplifie les tensions, un appel ou un échange de visu les apaise généralement plus vite."
+                    },
+                    {
+                      "text": "S'appuyer sur un référentiel commun comme une convention d'équipe ou un ADR",
+                      "correct": true,
+                      "rationale": "Exact : cela transforme le débat de « ton avis contre le mien » en « ce que l'équipe a décidé ensemble »."
+                    },
+                    {
+                      "text": "Reformuler en question plutôt qu'en jugement",
+                      "correct": true,
+                      "rationale": "Exact : demander « qu'est-ce qui t'a fait choisir cette approche ? » obtient du contexte sans attaquer."
+                    },
+                    {
+                      "text": "Poursuivre l'échange écrit indéfiniment jusqu'à ce que l'un des deux cède",
+                      "correct": false,
+                      "rationale": "Faux : c'est l'inverse du conseil donné, qui recommande de limiter dans le temps l'échange écrit pour éviter l'escalade."
+                    },
+                    {
+                      "text": "Affirmer sa position de senior pour trancher rapidement le débat",
+                      "correct": false,
+                      "rationale": "Faux : le module insiste au contraire sur le fait de trancher selon des règles partagées, pas selon un statut hiérarchique."
+                    }
+                  ],
+                  "explanation": "Reformuler en question, s'appuyer sur un référentiel commun et limiter le débat écrit dans le temps : trois leviers simples pour casser la spirale affirmation / contre-affirmation / escalade.",
+                  "hint": "Il y a cinq réflexes dans le module ; trois d'entre eux apparaissent ici parmi les bonnes réponses.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q6",
+                  "kind": "single",
+                  "question": "Dans l'analogie du GPS et du copilote expérimenté, que symbolise le « pont fermé » que le reviewer signale au développeur ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le fait que le code du collègue soit nécessairement plus lent à exécuter",
+                      "correct": false,
+                      "rationale": "Faux : l'analogie du GPS illustre justement que deux itinéraires différents peuvent tous les deux arriver à bon port sans problème de performance."
+                    },
+                    {
+                      "text": "Une préférence de style personnelle du reviewer",
+                      "correct": false,
+                      "rationale": "Faux : l'analogie distingue justement les enjeux structurants (le pont fermé) des préférences cosmétiques, qui ne méritent pas d'insister."
+                    },
+                    {
+                      "text": "Un enjeu cosmétique comme le nommage des variables",
+                      "correct": false,
+                      "rationale": "Faux : le nommage est précisément classé comme un enjeu cosmétique dans le module, sur lequel il est rarement utile d'insister."
+                    },
+                    {
+                      "text": "Un risque technique réel, comme un bug ou une faille de sécurité que l'itinéraire choisi va créer",
+                      "correct": true,
+                      "rationale": "Exact : le pont fermé représente un danger objectif et vérifiable sur la route choisie, pas une simple divergence de goût."
+                    }
+                  ],
+                  "explanation": "Le pont fermé, c'est le vrai danger : un bug en prod, une faille de sécurité, une dette critique. Le reviewer-copilote le signale sans pour autant dicter chaque virage de l'itinéraire choisi par le conducteur.",
+                  "hint": "Pensez à ce qui distingue un enjeu structurant d'un enjeu cosmétique dans le tableau du module.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "title": "Instaurer une culture de review d'équipe",
+        "description": "Industrialiser et faire vivre un processus de review durable.",
+        "emoji": "🏗️",
+        "steps": [
+          {
+            "type": "lesson",
+            "title": "Un processus de review structuré",
+            "summary": "Mettre en place checklist, SLA de réponse, règles de taille de PR, outils (linters, CI, templates de PR).",
+            "gameKind": null,
+            "content": {
+              "intro": "As-tu déjà vu une demande de revue de 2 000 lignes traîner pendant trois semaines sans que personne n'ose l'ouvrir ? Pour éviter ce calvaire, il ne suffit pas de demander aux gens de faire des efforts : il faut un cadre clair et partagé.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🎬",
+                  "title": "Le syndrome du « LGTM » aveugle",
+                  "markdown": "Il y a un adage bien connu dans notre métier :\n\n> *« Montre 10 lignes de code à un collègue, il trouvera 5 défauts. Montre-lui 1 000 lignes, il répondra simplement \"LGTM\" (Looks good to me). »*\n\nSans cadre de travail précis, la relecture devient vite une corvée. Les grosses demandes s'empilent, les discussions dérivent sur des virgules mal placées, et le code finit par être validé à l'aveugle par fatigue.\n\nPour protéger l'énergie de l'équipe et garder un code sain, nous devons **définir des règles du jeu claires et acceptées par tous**."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🤖",
+                  "title": "Règle 1 : Laisser les machines faire le sale boulot",
+                  "markdown": "La première règle d'or pour assainir vos revues : **un humain ne devrait jamais commenter ce qu'un robot peut vérifier seul**.\n\nAvant même qu'un collègue ne pose les yeux sur le code, vos outils doivent déjà avoir fait le tri :\n\n- **Le formateur automatique et le linter** : ils tranchent les débats d'espaces, de guillemets ou de variables inutilisées.\n- **L'intégration continue (CI)** : elle compile le projet, lance les tests automatisés et vérifie l'absence de failles connues.\n\nSi le voyant de la CI est rouge, la revue ne démarre pas. Cela épargne des dizaines de commentaires futiles et garde la discussion concentrée sur l'architecture et la logique métier."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🍕",
+                  "title": "Règle 2 : Découper en portions digestes",
+                  "markdown": "Imagine qu'on te serve une pizza géante de quatre mètres de diamètre en te demandant d'en vérifier chaque grain de sel : tu vas vite abandonner.\n\nC'est la même chose pour une modification de code :\n\n- **La taille idéale** se situe entre **200 et 400 lignes modifiées au maximum**.\n- Au-delà, l'attention humaine s'effondre en moins de 30 minutes.\n\nEncourage ton équipe à découper les grands chantiers en petits morceaux indépendants : une première demande pour préparer la base de données, une deuxième pour la logique métier, et une dernière pour l'interface visuelle. Tout le monde y gagne en sérénité."
+                },
+                {
+                  "kind": "example",
+                  "emoji": "📝",
+                  "title": "Règle 3 : Le guide de voyage (Template et Checklist)",
+                  "markdown": "Quand un développeur soumet son travail, il doit faciliter la vie de son relecteur. Un simple **modèle de description (PR template)** évite bien des devinettes :\n\n```markdown\n## Pourquoi ce changement ?\n(Expliquer le problème résolu ou le besoin utilisateur)\n\n## Comment tester ?\n1. Se connecter avec un compte admin\n2. Cliquer sur 'Exporter les factures'\n\n## Points d'attention particuliers\n(Ex: impact possible sur les performances de la base)\n```\n\nEn parallèle, une **courte checklist d'équipe** (tests écrits, documentation à jour, pas de secrets en clair) sert de filet de sécurité avant de cliquer sur « Demander une relecture »."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "⏱️",
+                  "title": "Règle 4 : Se mettre d'accord sur le tempo (SLA)",
+                  "markdown": "Rien ne bloque plus l'élan d'un collègue que d'attendre deux jours un premier retour. C'est pourquoi l'équipe doit convenir d'un **délai de réponse maximal** (souvent appelé SLA, pour *Service Level Agreement*).\n\nUn bon rythme courant :\n- **Un premier retour sous 24h ouvrées** (même si c'est pour dire : *« Vu, je m'en occupe demain matin »*).\n- Des moments réservés dans la journée (par exemple en arrivant le matin ou juste après le déjeuner) pour relire le travail des autres au calme.\n\nL'idée n'est pas d'interrompre son travail en plein milieu d'une tâche complexe, mais de ne jamais laisser un collègue dans le flou."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le piège du goulot d'étranglement",
+                  "markdown": "L'erreur classique quand on structure ce processus est d'exiger que **le lead dev valide absolument tout**.\n\nRésultat garanti :\n- Le lead dev croule sous les notifications et devient le frein numéro un du projet.\n- Le reste de l'équipe perd son autonomie et ne se sent plus responsable de la qualité globale.\n\nPréfère une règle plus équilibrée : **une relecture par n'importe quel pair**, et une deuxième relecture spécialisée uniquement sur les zones très sensibles (sécurité, paiements, socle technique)."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🎯",
+                  "title": "En résumé : les 4 piliers d'un flux serein",
+                  "markdown": "Pour passer de revues pénibles à une routine fluide et formatrice, retiens ces quatre piliers :\n\n| Pilier | Action concrète |\n| :--- | :--- |\n| **1. Automatiser** | Linters et CI passent toujours avant les yeux humains. |\n| **2. Calibrer** | Limiter les demandes à moins de 400 lignes modifiées. |\n| **3. Cadrer** | Imposer un template de description et une checklist simple. |\n| **4. Rythmer** | Viser un premier retour sous 24h ouvrées, sans tout centraliser sur une seule personne. |"
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Pendant une relecture, tu remarques plusieurs indentations irrégulières et des guillemets doubles au lieu de simples. Quelle est la meilleure approche d'équipe ?",
+                  "options": [
+                    "Configurer un outil de formatage automatique (comme Prettier) dans la CI pour ne plus jamais avoir à en discuter.",
+                    "Refuser la demande en laissant un commentaire poli sur chaque ligne mal indentée.",
+                    "Ajouter une ligne sur l'indentation dans la checklist manuelle des relecteurs."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "La règle d'or est de ne jamais perdre de temps humain sur ce qu'un outil automatisé peut vérifier ou corriger en une fraction de seconde."
+                },
+                {
+                  "question": "Pourquoi recommande-t-on de limiter une demande de revue à 200-400 lignes ?",
+                  "options": [
+                    "Parce que l'attention baisse rapidement et les relecteurs finissent par approuver sans détecter les vrais bugs.",
+                    "Parce que les serveurs Git refusent les modifications de plus de 500 lignes.",
+                    "Pour forcer les développeurs à écrire moins de code dans leurs fonctionnalités."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Au-delà de quelques centaines de lignes, la charge mentale est trop lourde : le relecteur survole le code et passe à côté des problèmes de fond."
+                }
+              ],
+              "keyTakeaways": [
+                "Les robots d'abord : formateurs et tests automatisés doivent valider le code avant toute intervention humaine.",
+                "Petites portions : une revue efficace dépasse rarement 200 à 400 lignes de modifications.",
+                "Contexte offert : un template de PR clair évite aux relecteurs de perdre du temps à deviner l'objectif.",
+                "Délai partagé : viser un premier retour sous 24 heures maintient la fluidité de toute l'équipe sans bloquer les tâches."
+              ],
+              "mnemonic": "Pense à la méthode **PACT** : **P**etites revues (≤ 400 lignes), **A**utomatisation d'abord (CI/linter), **C**ontexte clair (template), **T**empo garanti (réponse sous 24h)."
+            }
+          },
+          {
+            "type": "lesson",
+            "title": "La culture de review à l'échelle",
+            "summary": "Rotation des reviewers, revues à plusieurs niveaux, mesure de la qualité (temps de cycle, taux de bugs post-merge).",
+            "gameKind": null,
+            "content": {
+              "intro": "Quand une équipe passe de trois à dix développeurs, le réflexe classique est de tout faire valider par le lead technique. Résultat : un goulot d'étranglement géant et une équipe ralentie.",
+              "sections": [
+                {
+                  "kind": "hook",
+                  "emoji": "🚦",
+                  "title": "Le piège de la relecture centralisée",
+                  "markdown": "Au début d'un projet, confier toutes les relectures au développeur le plus expérimenté semble rassurant. Mais très vite, la réalité rattrape tout le monde :\n\n- **Le lead s'épuise** sous une montagne de demandes en attente.\n- **L'équipe attend** des heures, voire des jours, pour fusionner le moindre changement.\n- **Le savoir reste concentré** dans la tête d'une seule personne.\n\nFaire grandir une équipe, ce n'est pas multiplier le travail du lead. C'est transformer la revue de code en un **réflexe collectif** où chacun participe activement."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "🔄",
+                  "title": "La rotation des relecteurs",
+                  "markdown": "Pour éviter les silos, le savoir technique doit circuler. La meilleure approche consiste à instaurer une **rotation des relecteurs** :\n\n- **Casser les binômes habituels** : si Alice et Bob relisent toujours le code de l'autre, personne ne sait ce qu'ils fabriquent.\n- **Faire relire les juniors par les juniors** : ils posent souvent d'excellentes questions de clarté que les experts n'osent plus formuler.\n- **Faire relire du code senior par un junior** : c'est un accélérateur d'apprentissage redoutable, sans pression de devoir tout maîtriser.\n\nEn pratique, tu peux utiliser un outil d'attribution automatique par roulement (*round-robin*) dans GitHub ou GitLab pour répartir la charge équitablement."
+                },
+                {
+                  "kind": "analogy",
+                  "emoji": "🔍",
+                  "title": "Le filtre à deux niveaux",
+                  "markdown": "Imagine un restaurant gastronomique : un premier commis vérifie que les légumes sont bien lavés et taillés avant que le chef ne goûte la sauce finale.\n\nEn revue de code à l'échelle, c'est le même principe avec **la revue à deux niveaux** :\n\n1. **Niveau 1 (le pair)** : un collègue vérifie la logique métier, la lisibilité, la présence des tests et le respect des conventions.\n2. **Niveau 2 (le référent)** : un expert du domaine ou de l'architecture valide l'impact global sur le système, la sécurité ou la performance.\n\nGrâce au premier niveau, le référent n'a plus à pointer des fautes de frappe ou des tests manquants. Il se concentre sur les enjeux stratégiques."
+                },
+                {
+                  "kind": "concept",
+                  "emoji": "📊",
+                  "title": "Mesurer la santé du processus sans fliquer",
+                  "markdown": "Pour savoir si tes revues fonctionnent sans surveiller les gens, regarde **l'écoulement du travail** plutôt que le nombre de commentaires postés :\n\n- **Le temps de première réponse** : combien d'heures s'écoulent avant qu'un collègue ne jette un œil ? L'idéal se situe sous la barre des 4 à 6 heures ouvrées.\n- **Le temps de cycle complet** : le délai entre la création de la demande et sa fusion en production. S'il dépasse 2 jours, les branches sont probablement trop grosses.\n- **Le taux d'anomalies après fusion** : des régressions apparaissent-elles souvent juste après la mise en ligne ? C'est le signe de revues trop superficielles."
+                },
+                {
+                  "kind": "pitfall",
+                  "emoji": "⚠️",
+                  "title": "Le danger des faux indicateurs",
+                  "markdown": "Attention à la **loi de Goodhart** : dès qu'une mesure devient un objectif chiffré, elle perd toute sa valeur.\n\nVoici deux pièges fréquents :\n\n- **Compter le nombre de commentaires** : cela pousse à chipoter sur des virgules pour gonfler les statistiques, ce qui frustre tout le monde.\n- **Viser un temps de validation record à tout prix** : l'équipe clique alors sur « Approuver » sans lire le code, juste pour faire baisser le compteur.\n\nUtilise toujours les métriques comme un **thermomètre d'équipe**, jamais comme une note individuelle d'évaluation."
+                },
+                {
+                  "kind": "recap",
+                  "emoji": "🌱",
+                  "title": "En résumé",
+                  "markdown": "Pour faire passer la relecture à l'échelle :\n\n- **Fais tourner les personnes** pour diffuser les connaissances et éviter les goulots d'étranglement.\n- **Sépare les responsabilités** avec un premier regard entre pairs puis, si nécessaire, une validation d'architecture.\n- **Surveille le rythme global** (temps d'attente, taille des lots) plutôt que la performance individuelle."
+                }
+              ],
+              "quickChecks": [
+                {
+                  "question": "Quel est le principal avantage de faire relire le code d'un développeur senior par un développeur junior ?",
+                  "options": [
+                    "Décharger totalement le senior de ses responsabilités de relecture.",
+                    "Diffuser les connaissances et permettre au junior de monter rapidement en compétences.",
+                    "Vérifier que le senior n'a pas commis de fautes de frappe."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "La relecture croisée est l'un des meilleurs outils de mentorat : le junior découvre de bonnes pratiques et apprend à poser des questions sans complexe."
+                },
+                {
+                  "question": "Pourquoi mesurer le nombre de commentaires par revue est-il une mauvaise idée ?",
+                  "options": [
+                    "Parce que cela pousse à poster des remarques futiles pour gonfler artificiellement les chiffres.",
+                    "Parce que les outils comme GitHub ne permettent pas de compter les commentaires.",
+                    "Parce qu'une bonne revue de code ne doit jamais comporter plus d'un commentaire."
+                  ],
+                  "correctIndex": 0,
+                  "explanation": "Mesurer le volume incite au pinaillage inutile. Mieux vaut suivre la vitesse globale de traitement et la stabilité du code livré."
+                }
+              ],
+              "keyTakeaways": [
+                "La rotation des relecteurs empêche l'isolement du savoir et évite d'épuiser le lead technique.",
+                "La revue à deux niveaux permet de séparer la relecture métier/qualité par les pairs de la validation d'architecture.",
+                "Le temps de première réponse et le temps de cycle mesurent la fluidité du processus sans fliquer les individus.",
+                "Un bon processus de review ne cherche pas à surveiller, mais à rendre l'équipe autonome et sereine."
+              ],
+              "mnemonic": "Pense à la règle des 3 R : Rotation (tout le monde relit), Relais (du pair vers l'expert), Rythme (suivre le temps d'attente, pas les fautes)."
+            }
+          },
+          {
+            "type": "code",
+            "title": "Construire une checklist de review",
+            "summary": "Rédiger une checklist de review structurée couvrant tests, sécurité, lisibilité et documentation.",
+            "gameKind": null,
+            "content": {
+              "language": "javascript",
+              "mission": "Pour aider ton équipe à mener des revues sereines sans rien oublier d'essentiel, tu décides de mettre en place une **checklist d'équipe standardisée** sous forme d'outil automatisé.\n\nCet outil servira de garde-fou avant chaque fusion (merge) et s'articule autour de 4 piliers indispensables vus ensemble :\n- **`tests`** : vérification de la couverture et du comportement attendu.\n- **`security`** : protection contre les fuites de secrets ou les failles courantes.\n- **`readability`** : clarté du code, nommage explicite et découpage logique.\n- **`documentation`** : explications à jour pour les collègues futurs.\n\nTon objectif est de compléter la définition de la checklist par défaut, la fonction qui valide sa structure, et le moteur qui évalue les réponses d'un relecteur.",
+              "objectives": [
+                "Définir `DEFAULT_CHECKLIST` avec au moins un élément pour chacune des 4 catégories requises (`tests`, `security`, `readability`, `documentation`).",
+                "Compléter `validateChecklistStructure(checklist)` pour vérifier la présence des 4 catégories.",
+                "Compléter `evaluateReview(checklist, answers)` pour déterminer si le merge est autorisé (`canMerge`), lister les points bloquants (`blockingIssues`), et calculer le taux de conformité (`completionRate`)."
+              ],
+              "files": [
+                {
+                  "name": "checklist.js",
+                  "content": "const REQUIRED_CATEGORIES = ['tests', 'security', 'readability', 'documentation'];\n\n/**\n * Checklist par défaut de l'équipe.\n * Chaque élément contient :\n * - id: identifiant unique (string)\n * - category: 'tests' | 'security' | 'readability' | 'documentation'\n * - label: description du critère (string)\n * - critical: indique si ce point bloque obligatoirement la PR (boolean)\n */\nconst DEFAULT_CHECKLIST = [\n  // TODO: Définir au moins un critère pour chacune des 4 catégories requises\n  // Astuce : les critères de 'security' et 'tests' gagnent souvent à être marqués 'critical: true'\n];\n\n/**\n * Vérifie qu'une checklist couvre bien l'ensemble des 4 catégories obligatoires.\n * @param {Array<{ id: string, category: string, label: string, critical: boolean }>} checklist\n * @returns {boolean}\n */\nfunction validateChecklistStructure(checklist) {\n  // TODO: Retourner true si la checklist contient au moins un critère pour CHAQUE catégorie requise\n}\n\n/**\n * Évalue les réponses d'un relecteur par rapport à la checklist.\n * @param {Array} checklist - Liste des critères\n * @param {Object} answers - Réponses sous forme { [id]: boolean }\n * @returns {{ canMerge: boolean, blockingIssues: string[], completionRate: number }}\n */\nfunction evaluateReview(checklist, answers) {\n  if (!validateChecklistStructure(checklist)) {\n    throw new Error('Checklist invalide : catégories manquantes');\n  }\n\n  // TODO:\n  // 1. Lister les libellés (labels) des critères critiques non validés (answers[id] !== true)\n  // 2. Déterminer si le merge est autorisé (aucun critère critique manquant)\n  // 3. Calculer le completionRate (pourcentage d'items répondus à true, arrondi à l'entier avec Math.round)\n  // Ex: si 3 critères sur 4 sont à true -> Math.round((3 / 4) * 100) = 75\n}\n\nmodule.exports = {\n  REQUIRED_CATEGORIES,\n  DEFAULT_CHECKLIST,\n  validateChecklistStructure,\n  evaluateReview,\n};",
+                  "readOnly": false
+                }
+              ],
+              "tests": "const { REQUIRED_CATEGORIES, DEFAULT_CHECKLIST, validateChecklistStructure, evaluateReview } = require('./checklist');\n\ntest('DEFAULT_CHECKLIST contient au moins un élément pour chaque catégorie requise', () => {\n  expect(validateChecklistStructure(DEFAULT_CHECKLIST)).toBe(true);\n});\n\ntest('validateChecklistStructure rejette une checklist incomplète', () => {\n  const incomplete = [\n    { id: 't1', category: 'tests', label: 'Tests écrits', critical: true },\n    { id: 's1', category: 'security', label: 'Pas de token', critical: true },\n  ];\n  expect(validateChecklistStructure(incomplete)).toBe(false);\n  expect(validateChecklistStructure([])).toBe(false);\n});\n\ntest('evaluateReview lève une erreur si la checklist ne respecte pas les 4 catégories', () => {\n  expect(() => evaluateReview([], {})).toThrow('Checklist invalide : catégories manquantes');\n});\n\ntest('evaluateReview autorise le merge si tous les critères sont validés', () => {\n  const answers = {};\n  DEFAULT_CHECKLIST.forEach((item) => {\n    answers[item.id] = true;\n  });\n\n  const result = evaluateReview(DEFAULT_CHECKLIST, answers);\n  expect(result.canMerge).toBe(true);\n  expect(result.blockingIssues).toEqual([]);\n  expect(result.completionRate).toBe(100);\n});\n\ntest('evaluateReview bloque le merge si un critère critique est absent ou faux', () => {\n  const criticalItem = DEFAULT_CHECKLIST.find((item) => item.critical);\n  expect(criticalItem).toBeTruthy();\n\n  const answers = {};\n  DEFAULT_CHECKLIST.forEach((item) => {\n    answers[item.id] = item.id !== criticalItem.id;\n  });\n\n  const result = evaluateReview(DEFAULT_CHECKLIST, answers);\n  expect(result.canMerge).toBe(false);\n  expect(result.blockingIssues).toContain(criticalItem.label);\n});\n\ntest('evaluateReview autorise le merge si seul un critère non critique est false', () => {\n  const checklist = [\n    { id: 't1', category: 'tests', label: 'Tests ok', critical: true },\n    { id: 's1', category: 'security', label: 'Sécurité ok', critical: true },\n    { id: 'r1', category: 'readability', label: 'Lisibilité ok', critical: false },\n    { id: 'd1', category: 'documentation', label: 'Doc ok', critical: false },\n  ];\n\n  const answers = {\n    t1: true,\n    s1: true,\n    r1: false,\n    d1: true,\n  };\n\n  const result = evaluateReview(checklist, answers);\n  expect(result.canMerge).toBe(true);\n  expect(result.blockingIssues).toEqual([]);\n  expect(result.completionRate).toBe(75);\n});",
+              "hints": [
+                "Pour `validateChecklistStructure`, vérifie avec `REQUIRED_CATEGORIES.every(...)` que chaque catégorie apparaît au moins une fois parmi les `item.category` de la checklist transmise.",
+                "Pour `blockingIssues`, filtre les critères qui ont `item.critical === true` et dont la réponse `answers[item.id]` n'est pas `true`, puis récupère leurs labels.",
+                "Pour le taux `completionRate`, compte combien d'éléments de la checklist ont `answers[item.id] === true`, divise par `checklist.length`, multiplie par 100 et applique `Math.round()`."
+              ],
+              "solution": [
+                {
+                  "name": "checklist.js",
+                  "content": "const REQUIRED_CATEGORIES = ['tests', 'security', 'readability', 'documentation'];\n\n/**\n * Checklist par défaut de l'équipe.\n * Chaque élément contient :\n * - id: identifiant unique (string)\n * - category: 'tests' | 'security' | 'readability' | 'documentation'\n * - label: description du critère (string)\n * - critical: indique si ce point bloque obligatoirement la PR (boolean)\n */\nconst DEFAULT_CHECKLIST = [\n  {\n    id: 'tests-coverage',\n    category: 'tests',\n    label: 'Des tests unitaires ou d intégration couvrent le nouveau comportement',\n    critical: true,\n  },\n  {\n    id: 'sec-no-secrets',\n    category: 'security',\n    label: 'Aucun secret, token ou clé API en clair dans le code',\n    critical: true,\n  },\n  {\n    id: 'read-naming',\n    category: 'readability',\n    label: 'Le nommage est clair et le code est découpé sans complexité inutile',\n    critical: false,\n  },\n  {\n    id: 'doc-updated',\n    category: 'documentation',\n    label: 'La documentation (README, Swagger ou docstring) est à jour',\n    critical: false,\n  },\n];\n\n/**\n * Vérifie qu'une checklist couvre bien l'ensemble des 4 catégories obligatoires.\n * @param {Array<{ id: string, category: string, label: string, critical: boolean }>} checklist\n * @returns {boolean}\n */\nfunction validateChecklistStructure(checklist) {\n  if (!Array.isArray(checklist) || checklist.length === 0) {\n    return false;\n  }\n\n  const categoriesInChecklist = new Set(checklist.map((item) => item.category));\n  return REQUIRED_CATEGORIES.every((requiredCat) => categoriesInChecklist.has(requiredCat));\n}\n\n/**\n * Évalue les réponses d'un relecteur par rapport à la checklist.\n * @param {Array} checklist - Liste des critères\n * @param {Object} answers - Réponses sous forme { [id]: boolean }\n * @returns {{ canMerge: boolean, blockingIssues: string[], completionRate: number }}\n */\nfunction evaluateReview(checklist, answers) {\n  if (!validateChecklistStructure(checklist)) {\n    throw new Error('Checklist invalide : catégories manquantes');\n  }\n\n  const blockingIssues = [];\n  let validCount = 0;\n\n  checklist.forEach((item) => {\n    const isAccepted = answers && answers[item.id] === true;\n    if (isAccepted) {\n      validCount += 1;\n    } else if (item.critical) {\n      blockingIssues.push(item.label);\n    }\n  });\n\n  const canMerge = blockingIssues.length === 0;\n  const completionRate = Math.round((validCount / checklist.length) * 100);\n\n  return {\n    canMerge,\n    blockingIssues,\n    completionRate,\n  };\n}\n\nmodule.exports = {\n  REQUIRED_CATEGORIES,\n  DEFAULT_CHECKLIST,\n  validateChecklistStructure,\n  evaluateReview,\n};",
+                  "readOnly": false
+                }
+              ],
+              "expectedOutput": null
+            }
+          },
+          {
+            "type": "game",
+            "title": "Les mots clés de la review d'équipe",
+            "summary": "Retrouver des termes (SLA, template, rotation, CI, checklist) à partir de leur définition et de lettres mélangées.",
+            "gameKind": "anagram",
+            "content": {
+              "intro": "Avant l'examen final, un dernier échauffement : saurez-vous démasquer ces 5 termes essentiels à toute culture de review d'équipe qui tourne rond ?",
+              "game": {
+                "kind": "anagram",
+                "words": [
+                  {
+                    "word": "CHECKLIST",
+                    "clue": "Liste structurée de points à vérifier systématiquement avant de valider une revue."
+                  },
+                  {
+                    "word": "ROTATION",
+                    "clue": "Pratique consistant à faire tourner les reviewers pour éviter qu'un seul expert centralise tout le savoir."
+                  },
+                  {
+                    "word": "TEMPLATE",
+                    "clue": "Modèle préformaté qu'on remplit pour décrire une pull request de façon standardisée."
+                  },
+                  {
+                    "word": "INTEGRATION",
+                    "clue": "Processus automatisé qui compile et teste le code à chaque modification, souvent désigné par un sigle de deux lettres en anglais."
+                  },
+                  {
+                    "word": "ENGAGEMENT",
+                    "clue": "Niveau convenu entre équipes précisant le délai maximal pour traiter une demande, souvent désigné par un sigle de trois lettres."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "type": "flashcards",
+            "title": "Indicateurs de qualité de review",
+            "summary": "Fiches sur les métriques utiles : temps de review, taux d'approbation, bugs échappés, taux de commentaires non résolus.",
+            "gameKind": null,
+            "content": {
+              "intro": "Mesurer, c'est progresser : ces indicateurs vont transformer vos reviews en vraie science (presque) exacte !",
+              "cards": [
+                {
+                  "front": "Qu'est-ce que le 'time to first review' ?",
+                  "back": "Délai entre l'ouverture d'une PR et le premier commentaire du reviewer. Un indicateur clé de réactivité d'équipe. Trop long = goulot d'étranglement, frustration garantie.",
+                  "emoji": "⏱️"
+                },
+                {
+                  "front": "Qu'est-ce que le 'cycle time' en review ?",
+                  "back": "Temps total entre l'ouverture d'une PR et son merge. Inclut reviews, allers-retours et corrections. Un cycle long freine toute l'équipe et signale souvent des PR trop grosses.",
+                  "emoji": "🔄"
+                },
+                {
+                  "front": "Que mesure le taux de bugs échappés ?",
+                  "back": "Proportion de bugs découverts en production malgré la review. Révèle les angles morts de votre processus : tests manquants, checklist incomplète, fatigue du reviewer.",
+                  "emoji": "🐛"
+                },
+                {
+                  "front": "Pourquoi surveiller le taux de commentaires non résolus ?",
+                  "back": "Des remarques laissées sans réponse signalent un dialogue rompu ou un désaccord évité. Un taux élevé nuit à la qualité réelle du code mergé.",
+                  "emoji": "💬"
+                },
+                {
+                  "front": "Qu'indique un taux d'approbation très élevé (ex: 95%+) ?",
+                  "back": "Attention : cela peut signifier des reviews trop rapides et superficielles plutôt qu'un code parfait. Croisez toujours avec d'autres métriques avant de conclure.",
+                  "emoji": "✅"
+                },
+                {
+                  "front": "Pourquoi suivre la taille moyenne des PR ?",
+                  "back": "Des PR volumineuses ralentissent la review et augmentent les erreurs manquées. Viser des PR petites et fréquentes améliore mécaniquement la qualité des retours.",
+                  "emoji": "📏"
+                },
+                {
+                  "front": "Quel est le risque de piloter uniquement par la vitesse ?",
+                  "back": "Optimiser seulement le cycle time peut pousser à des reviews bâclées. Toujours équilibrer rapidité et profondeur d'analyse : vitesse sans rigueur, c'est une fausse victoire.",
+                  "emoji": "⚖️"
+                },
+                {
+                  "front": "Comment utiliser ces indicateurs en équipe ?",
+                  "back": "Pas pour noter les personnes, mais pour ajuster le processus : revoir la checklist, rééquilibrer la charge, former sur les angles morts récurrents. La métrique sert l'amélioration continue.",
+                  "emoji": "📊"
+                }
+              ]
+            }
+          },
+          {
+            "type": "boss",
+            "title": "Examen final : encadrer une équipe en review",
+            "summary": "Cas pratique complet : analyser une PR, rédiger des commentaires, gérer un désaccord et proposer un processus d'équipe.",
+            "gameKind": null,
+            "content": {
+              "intro": "Le Boss Final vous attend : un Lead Dev légendaire surnommé « Le Gardien du Merge », réputé pour recaler toute review bâclée. Dix épreuves, difficulté croissante, pour prouver que vous savez encadrer une équipe en review. Prêt·e à affronter le gardien ?",
+              "questions": [
+                {
+                  "id": "q1",
+                  "kind": "single",
+                  "question": "Parmi ces objectifs, lequel ne fait PAS partie des quatre finalités d'une code review ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Détecter les bugs avant la production",
+                      "correct": false,
+                      "rationale": "C'est l'un des quatre objectifs reconnus de la review."
+                    },
+                    {
+                      "text": "Remplacer les tests automatisés",
+                      "correct": true,
+                      "rationale": "La review complète les tests, elle ne les remplace jamais : ce n'est pas un objectif enseigné."
+                    },
+                    {
+                      "text": "Renforcer la cohésion d'équipe",
+                      "correct": false,
+                      "rationale": "La review contribue bien à la cohésion d'équipe."
+                    },
+                    {
+                      "text": "Partager les connaissances dans l'équipe",
+                      "correct": false,
+                      "rationale": "C'est aussi un objectif central de la review."
+                    }
+                  ],
+                  "explanation": "La review vise la qualité, la détection de bugs, le partage de connaissances et la cohésion d'équipe. Les tests automatisés restent indispensables en complément, pas en remplacement.",
+                  "hint": "Revoyez les quatre piliers posés dès la première leçon du parcours.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q2",
+                  "kind": "single",
+                  "question": "Un reviewer écrit : « 🟡 On pourrait extraire cette logique dans une fonction dédiée, à voir plus tard. » Que signifie ce préfixe ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Le code contient une faille de sécurité",
+                      "correct": false,
+                      "rationale": "Rien n'indique un enjeu de sécurité ici."
+                    },
+                    {
+                      "text": "La remarque est une suggestion non bloquante",
+                      "correct": true,
+                      "rationale": "Le préfixe 🟡 indique une amélioration souhaitable mais qui n'empêche pas la mise en production."
+                    },
+                    {
+                      "text": "Le commentaire doit être ignoré",
+                      "correct": false,
+                      "rationale": "Une suggestion reste une remarque à considérer, pas à ignorer."
+                    },
+                    {
+                      "text": "La remarque est bloquante pour le merge",
+                      "correct": false,
+                      "rationale": "Le rouge 🔴 signale le bloquant, pas le jaune."
+                    }
+                  ],
+                  "explanation": "Préfixer ses commentaires évite les malentendus : 🔴 bloque le merge, 🟡 propose une amélioration qui peut attendre. C'est un réflexe simple qui fluidifie énormément les échanges.",
+                  "hint": "Pensez au code couleur appris dans le premier module.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q3",
+                  "kind": "truefalse",
+                  "question": "Une PR de 1500 lignes est généralement aussi facile à reviewer sérieusement qu'une PR de 300 lignes.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Une PR volumineuse dilue l'attention du reviewer et fait baisser la qualité de la review."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Une PR courte (200-400 lignes environ) garantit une review de meilleure qualité qu'une PR volumineuse, comme vu dans les principes d'une review efficace."
+                    }
+                  ],
+                  "explanation": "Plus une PR est longue, plus le reviewer perd en vigilance : la fatigue cognitive favorise les oublis. D'où l'intérêt de découper son travail en petites PR.",
+                  "hint": "Rappelez-vous la taille de PR recommandée dans le module 2.",
+                  "difficulty": 1
+                },
+                {
+                  "id": "q4",
+                  "kind": "single",
+                  "question": "Quel est l'intérêt principal de fixer un SLA (délai de réponse) sur les reviews dans une équipe ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Forcer les développeurs à écrire plus de tests",
+                      "correct": false,
+                      "rationale": "Le SLA concerne le délai de traitement des reviews, pas les tests."
+                    },
+                    {
+                      "text": "Remplacer la checklist de review",
+                      "correct": false,
+                      "rationale": "Le SLA et la checklist sont deux outils complémentaires, pas interchangeables."
+                    },
+                    {
+                      "text": "Supprimer le besoin de commentaires détaillés",
+                      "correct": false,
+                      "rationale": "Le SLA porte sur le délai, pas sur la qualité ou la quantité des commentaires."
+                    },
+                    {
+                      "text": "Protéger la concentration et l'avancement de toute l'équipe",
+                      "correct": true,
+                      "rationale": "Un délai explicite évite que les PR traînent indéfiniment et bloquent le travail des autres."
+                    }
+                  ],
+                  "explanation": "Sans délai clair, une PR peut attendre des jours, bloquant tout le monde en aval. Le SLA protège à la fois la concentration du reviewer et le flux de travail de l'équipe.",
+                  "hint": "Pensez à ce qui se passe quand une PR traîne trop longtemps sans réponse.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q5",
+                  "kind": "single",
+                  "question": "Un reviewer veut structurer un commentaire délicat avec le modèle SBI. Que signifie le « B » ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Bloquant, le niveau de priorité",
+                      "correct": false,
+                      "rationale": "Le niveau de priorité se note avec les préfixes 🔴/🟡, pas avec SBI."
+                    },
+                    {
+                      "text": "Bénéfice attendu de la correction",
+                      "correct": false,
+                      "rationale": "Ce n'est pas la définition du B dans le modèle SBI."
+                    },
+                    {
+                      "text": "Behavior, le comportement ou le code observé",
+                      "correct": true,
+                      "rationale": "SBI = Situation, Behavior, Impact. Le Behavior décrit factuellement ce qui a été fait, sans jugement."
+                    },
+                    {
+                      "text": "Bienveillance envers la personne",
+                      "correct": false,
+                      "rationale": "La bienveillance est un principe général, pas une lettre du modèle SBI."
+                    }
+                  ],
+                  "explanation": "Le modèle SBI enchaîne Situation (contexte), Behavior (comportement observé) et Impact (conséquence). Il permet de rester factuel même sur un sujet sensible.",
+                  "hint": "Les trois lettres viennent de l'anglais : Situation, ..., Impact.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q6",
+                  "kind": "multiple",
+                  "question": "Parmi ces caractéristiques, lesquelles rendent un commentaire de review réellement constructif ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Il décrit des lignes et comportements observables",
+                      "correct": true,
+                      "rationale": "Un feedback efficace est factuel, ancré sur le code réel, pas sur une impression vague."
+                    },
+                    {
+                      "text": "Il commente le code, jamais la personne",
+                      "correct": true,
+                      "rationale": "Dire « cette fonction » plutôt que « tu » garde la review constructive et non personnelle."
+                    },
+                    {
+                      "text": "Il utilise des formules de politesse automatiques pour valoriser systématiquement",
+                      "correct": false,
+                      "rationale": "La valorisation doit être spécifique et sincère, pas une formule automatique qui perd son sens."
+                    },
+                    {
+                      "text": "Il s'accompagne d'une piste de solution ou d'une question ouverte",
+                      "correct": true,
+                      "rationale": "Une critique sans piste d'action n'aide pas la personne à progresser."
+                    }
+                  ],
+                  "explanation": "Un bon commentaire est factuel, actionnable et centré sur le code. La valorisation, elle, doit rester sincère et précise pour garder sa valeur motivante.",
+                  "hint": "Relisez les principes du feedback qui fait avancer, trois sont vrais, un seul est un piège.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q7",
+                  "kind": "single",
+                  "question": "Deux développeurs s'opposent sur le nommage d'une variable depuis dix minutes. Quelle action de mentor est la plus pertinente ?",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Renvoyer au style guide ou à l'ADR existant pour clore le débat sur une base commune",
+                      "correct": true,
+                      "rationale": "Un référentiel commun transforme un conflit de personnes en question déjà tranchée collectivement."
+                    },
+                    {
+                      "text": "Laisser le débat durer car le nommage est toujours un enjeu structurant",
+                      "correct": false,
+                      "rationale": "Le nommage relève généralement d'un enjeu de goût, pas d'un enjeu structurant comme la sécurité."
+                    },
+                    {
+                      "text": "Trancher soi-même en imposant son choix personnel",
+                      "correct": false,
+                      "rationale": "Imposer un avis personnel ne résout pas le fond et crée de la frustration."
+                    },
+                    {
+                      "text": "Reformuler le désaccord en jugement pour clarifier qui a raison",
+                      "correct": false,
+                      "rationale": "Juger ferme le dialogue ; c'est la reformulation en question qui l'ouvre."
+                    }
+                  ],
+                  "explanation": "Distinguer enjeux structurants et enjeux de goût évite de s'épuiser sur du nommage. Un style guide ou un ADR partagé permet de trancher sans conflit de personnes.",
+                  "hint": "Pensez à l'outil qui transforme un débat personnel en décision collective déjà actée.",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q8",
+                  "kind": "truefalse",
+                  "question": "Bien mentorer un développeur junior signifie corriger le code à sa place dès qu'un problème est détecté.",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Vrai",
+                      "correct": false,
+                      "rationale": "Corriger à la place de l'autre prive le junior de l'apprentissage par la recherche."
+                    },
+                    {
+                      "text": "Faux",
+                      "correct": true,
+                      "rationale": "Mentorer, c'est indiquer le problème et laisser chercher la solution, pas corriger à la place de l'autre."
+                    }
+                  ],
+                  "explanation": "Le mentorat efficace guide sans faire le travail à la place de l'autre. C'est en cherchant la solution que le junior progresse réellement.",
+                  "hint": "Qui doit trouver la solution : le reviewer ou la personne reviewée ?",
+                  "difficulty": 2
+                },
+                {
+                  "id": "q9",
+                  "kind": "multiple",
+                  "question": "Quels éléments font partie d'un processus de review d'équipe structuré et durable ? (plusieurs réponses)",
+                  "code": null,
+                  "codeLanguage": null,
+                  "options": [
+                    {
+                      "text": "Une rotation des reviewers pour partager la charge et les connaissances",
+                      "correct": true,
+                      "rationale": "Faire tourner les reviewers évite les silos et diffuse la connaissance du code."
+                    },
+                    {
+                      "text": "Un seul reviewer unique et permanent pour garantir la cohérence",
+                      "correct": false,
+                      "rationale": "Un reviewer unique crée un silo de connaissance et un goulot d'étranglement ; la rotation est préférée."
+                    },
+                    {
+                      "text": "Un SLA de réponse explicite pour les reviews",
+                      "correct": true,
+                      "rationale": "Le SLA garantit que les PR ne restent pas bloquées indéfiniment."
+                    },
+                    {
+                      "text": "Une checklist couvrant tests, sécurité, lisibilité et documentation",
+                      "correct": true,
+                      "rationale": "La checklist structure la review et évite d'oublier des points essentiels."
+                    }
+                  ],
+                  "explanation": "Un processus durable combine checklist, SLA, templates de PR et rotation des reviewers. Un reviewer unique permanent est justement le piège à éviter pour la culture à l'échelle.",
+                  "hint": "Trois éléments viennent du module sur le processus structuré, un seul casse la logique de rotation.",
+                  "difficulty": 3
+                },
+                {
+                  "id": "q10",
+                  "kind": "single",
+                  "question": "Vous reviewez cette fonction. Quel commentaire de review est le plus approprié ?",
+                  "code": "function getUser(id) {\n  const query = \"SELECT * FROM users WHERE id = \" + id;\n  return db.execute(query);\n}",
+                  "codeLanguage": "javascript",
+                  "options": [
+                    {
+                      "text": "🔴 Bloquant : la concaténation directe de `id` dans la requête SQL expose à une injection SQL. Utilise une requête paramétrée pour corriger ça.",
+                      "correct": true,
+                      "rationale": "Factuel, priorise le fond sur la forme, préfixé en bloquant, et propose une piste de solution concrète."
+                    },
+                    {
+                      "text": "Tu ne sais pas sécuriser une requête SQL, il faut te former.",
+                      "correct": false,
+                      "rationale": "Commente la personne et non le code, sans indiquer de solution concrète."
+                    },
+                    {
+                      "text": "🟡 Suggestion : renomme `query` en `sqlQuery` pour plus de clarté.",
+                      "correct": false,
+                      "rationale": "Remarque de style mineure qui passe à côté du vrai problème, plus grave, de sécurité."
+                    },
+                    {
+                      "text": "Ce code est mal écrit, revois ta copie.",
+                      "correct": false,
+                      "rationale": "Jugement vague sur la personne, non actionnable, sans piste de solution."
+                    }
+                  ],
+                  "explanation": "Le vrai problème ici est une faille d'injection SQL, un enjeu de fond bien plus grave qu'un souci de nommage. Un bon commentaire la signale comme bloquante, reste factuel sur le code, et propose une piste de correction.",
+                  "hint": "Cherchez d'abord le problème de fond avant de penser au style, et restez factuel sur le code, pas sur la personne.",
+                  "difficulty": 3
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
